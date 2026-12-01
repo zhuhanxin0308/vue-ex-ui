@@ -1,18 +1,19 @@
 import { expect, test, type Locator } from '@playwright/test';
 
-// 把误差限在亚像素内，可识别缩放错误地作用于角落位移造成的轻微漂移。
-const pixelTolerance = 0.1;
-
 async function geometry(locator: Locator) {
   return locator.evaluate(async element => {
     // 等待按压过渡完成，测量用户长按后真正命中的区域。
     await Promise.all(element.getAnimations().map(animation => animation.finished));
     const rect = element.getBoundingClientRect();
+    const { left, top, right, bottom } = element.parentElement!.getBoundingClientRect();
     return {
       x: rect.x + rect.width / 2,
       y: rect.y + rect.height / 2,
       width: rect.width,
       height: rect.height,
+      anchor: { left, top, right, bottom },
+      // WebKit 将变换参考框两边吸附到设备像素，宽高的舍入差经 50% 位移后最多为半个设备像素。
+      maxAnchorError: 0.5 / window.devicePixelRatio,
     };
   });
 }
@@ -25,21 +26,17 @@ test.beforeEach(async ({ page }) => {
 for (const position of ['top-left', 'top-right', 'bottom-left', 'bottom-right']) {
   test(`带偏移的 ${position} 徽章按下时保持锚点，松开只激活一次`, async ({ page }) => {
     const badge = page.getByRole('button', { name: position });
-    const anchor = (await badge.locator('..').boundingBox())!;
     const before = await geometry(badge);
-    const cornerX = position.endsWith('right') ? anchor.x + anchor.width : anchor.x;
-    const cornerY = position.startsWith('bottom') ? anchor.y + anchor.height : anchor.y;
-    expect(Math.abs(before.x - (cornerX + 48))).toBeLessThan(pixelTolerance);
-    expect(Math.abs(before.y - (cornerY - 32))).toBeLessThan(pixelTolerance);
+    const cornerX = position.endsWith('right') ? before.anchor.right : before.anchor.left;
+    const cornerY = position.startsWith('bottom') ? before.anchor.bottom : before.anchor.top;
+    expect(Math.abs(before.x - (cornerX + 48))).toBeLessThanOrEqual(before.maxAnchorError);
+    expect(Math.abs(before.y - (cornerY - 32))).toBeLessThanOrEqual(before.maxAnchorError);
 
     await page.mouse.move(before.x, before.y);
     await page.mouse.down();
     const pressed = await geometry(badge);
     await page.mouse.up();
-    expect.soft(Math.abs(pressed.x - before.x)).toBeLessThan(pixelTolerance);
-    expect.soft(Math.abs(pressed.y - before.y)).toBeLessThan(pixelTolerance);
-    expect.soft(pressed.width).toBeCloseTo(before.width, 1);
-    expect.soft(pressed.height).toBeCloseTo(before.height, 1);
+    expect(pressed).toEqual(before);
     await expect(page.getByLabel('激活次数')).toHaveText('1');
   });
 }
@@ -58,11 +55,18 @@ test('静态徽章按下时保持尺寸和坐标，独立徽章可由鼠标、�
   const clicks = page.getByLabel('激活次数');
   await button.click();
   await expect(clicks).toHaveText('1');
-  await button.press('Enter');
+  // 从前一个可交互徽章用 Tab 进入，确保焦点来源与真实键盘导航一致。
+  await page.getByRole('button', { name: 'bottom-right' }).focus();
+  await page.keyboard.press('Tab');
+  const keyboardFocus = button.and(page.locator(':focus-visible'));
+  await expect(keyboardFocus).toBeFocused();
+  await expect(keyboardFocus).toHaveCSS('outline-style', 'solid');
+  await page.keyboard.press('Enter');
   await expect(clicks).toHaveText('2');
   await page.keyboard.down('Space');
-  await expect(button).toBeFocused();
-  await expect(button).toHaveCSS('outline-style', 'solid');
+  await expect(keyboardFocus).toBeFocused();
+  await expect(keyboardFocus).toHaveCSS('outline-style', 'solid');
+  await expect(clicks).toHaveText('2');
   await page.keyboard.up('Space');
   await expect(clicks).toHaveText('3');
 });
