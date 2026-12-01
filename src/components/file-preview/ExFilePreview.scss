@@ -134,7 +134,7 @@
 
     &:not(:disabled):hover {
       background: var(--ex-color-primary-alpha-60);
-      box-shadow: 0 0 20px var(--ex-color-primary-alpha-50);
+      box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
     }
   }
 

@@ -174,7 +174,7 @@
     border-color: var(--ex-color-success-alpha-30);
     box-shadow:
       var(--ex-shadow-xl),
-      0 0 10px var(--ex-color-success-alpha-20);
+      0 0 10px var(--ex-glow-color, var(--ex-color-success-alpha-20));
 
     .ex-notification__title {
       color: var(--ex-color-success);
@@ -190,7 +190,7 @@
     border-color: var(--ex-color-warning-alpha-30);
     box-shadow:
       var(--ex-shadow-xl),
-      0 0 10px var(--ex-color-warning-alpha-20);
+      0 0 10px var(--ex-glow-color, var(--ex-color-warning-alpha-20));
 
     .ex-notification__title {
       color: var(--ex-color-warning);
@@ -206,7 +206,7 @@
     border-color: var(--ex-color-error-alpha-30);
     box-shadow:
       var(--ex-shadow-xl),
-      0 0 10px var(--ex-color-error-alpha-20);
+      0 0 10px var(--ex-glow-color, var(--ex-color-error-alpha-20));
 
     .ex-notification__title {
       color: var(--ex-color-error);

@@ -126,6 +126,8 @@ describe('ExChart', () => {
           '--ex-color-text-secondary': '#334455',
           '--ex-color-bg-elevated': '#abcdef',
           '--ex-color-border-secondary': '#6789ab',
+          '--ex-color-success': '#336655',
+          '--ex-color-error': '#aa4455',
         },
       },
       slots: {
@@ -141,6 +143,13 @@ describe('ExChart', () => {
     const option = main.setOption.mock.calls.at(-1)?.[0];
     expect(theme.title.textStyle.color).toBe('#112233');
     expect(theme.pie.itemStyle.borderColor).toBe('#abcdef');
+    expect(theme).toHaveProperty('categoryAxis.splitLine.lineStyle.color', '#6789ab');
+    expect(theme).toHaveProperty('candlestick.itemStyle', {
+      color: '#336655',
+      color0: '#aa4455',
+      borderColor: '#336655',
+      borderColor0: '#aa4455',
+    });
     expect(option.legend.textStyle.color).toBe('#112233');
     expect(option.legend.pageTextStyle.color).toBe('#334455');
     expect(option.tooltip.backgroundColor).toBe('#abcdef');

@@ -44,7 +44,7 @@
   // ── 主题 ──────────────────────────────────────────────────────────
   &--theme-neon {
     border-color: var(--ex-color-neon-blue-500);
-    box-shadow: 0 0 20px var(--ex-color-primary-alpha-20);
+    box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
 
     .ex-code__header {
       background: linear-gradient(
@@ -178,7 +178,7 @@
       background: var(--ex-color-bg-hover);
       border-color: var(--ex-color-neon-blue-500);
       color: var(--ex-color-neon-blue-500);
-      box-shadow: 0 0 10px rgba(var(--ex-color-neon-blue-500-rgb), 0.3);
+      box-shadow: 0 0 10px var(--ex-glow-color, rgba(var(--ex-color-neon-blue-500-rgb), 0.3));
     }
 
     &:focus-visible {
@@ -197,7 +197,7 @@
       &:hover {
         border-color: var(--ex-color-success);
         color: var(--ex-color-success);
-        box-shadow: 0 0 10px rgba(var(--ex-color-success-rgb), 0.3);
+        box-shadow: 0 0 10px var(--ex-glow-color, rgba(var(--ex-color-success-rgb), 0.3));
       }
     }
   }

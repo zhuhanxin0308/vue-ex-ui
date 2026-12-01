@@ -111,8 +111,8 @@ defineExpose({ focus: () => rootRef.value?.focus() });
     box-shadow: inset 0 0 0 2px var(--ex-color-primary-alpha-50);
   }
   &.is-selected {
-    background: var(--ex-color-primary-alpha-20);
-    color: var(--ex-color-primary);
+    background: var(--ex-color-primary-alpha-10);
+    color: var(--ex-color-primary-hover);
   }
   &.is-disabled {
     color: var(--ex-color-text-disabled);
@@ -139,7 +139,7 @@ defineExpose({ focus: () => rootRef.value?.focus() });
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-control);
   border-radius: var(--ex-radius-sm);
   background: var(--ex-color-bg-secondary);
   &.is-checked,
@@ -181,7 +181,7 @@ defineExpose({ focus: () => rootRef.value?.focus() });
   font-size: var(--ex-text-xs);
 }
 .ex-tree-select__retry {
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-control);
   border-radius: var(--ex-radius-sm);
   color: var(--ex-color-primary);
   background: var(--ex-color-bg-secondary);

@@ -363,7 +363,7 @@ defineExpose<ExBackTopExposed>({
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-control);
   background: var(--ex-color-bg-secondary);
   color: var(--ex-color-text-secondary);
   box-shadow: var(--ex-shadow-md);
@@ -379,7 +379,7 @@ defineExpose<ExBackTopExposed>({
   &:hover {
     color: var(--ex-color-primary);
     border-color: var(--ex-color-primary);
-    box-shadow: 0 6px 16px var(--ex-color-primary-alpha-30);
+    box-shadow: 0 6px 16px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     transform: translateY(-2px);
   }
 

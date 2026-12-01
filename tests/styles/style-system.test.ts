@@ -181,7 +181,7 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
       css.match(/\.ex-button--text,\s*\.ex-button--link\s*\{([\s\S]*?)\}/)?.[1] ?? '';
 
     expect(ghostBlock).toContain('--ex-button-bg: var(--ex-color-primary-alpha-05)');
-    expect(ghostBlock).toContain('--ex-button-border: var(--ex-color-primary-alpha-40)');
+    expect(ghostBlock).toContain('--ex-button-border: var(--ex-color-border-control)');
     expect(ghostBlock).not.toContain('border-width: 0');
     expect(textBlock).toContain('overflow: visible');
     expect(textBlock).toContain('border-width: 0');
@@ -318,11 +318,10 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
   it('两个主题都覆盖组件实际依赖的语义变量', () => {
     const css = compile("@use 'src/styles/index';");
 
-    expect(css).toContain('--ex-color-accent-alpha-10: rgba(255, 59, 209, 0.1)');
-    expect(css).toContain('--ex-color-neon-blue-alpha-08: rgba(41, 171, 226, 0.08)');
-    expect(css).toContain('--ex-color-primary-alpha-80: rgba(41, 171, 226, 0.8)');
-    expect(css).toContain('--ex-color-primary-alpha-08: rgba(41, 171, 226, 0.08)');
-    expect(css).toContain('--ex-color-secondary-alpha-50: rgba(168, 107, 255, 0.5)');
+    expect(css).toContain('--ex-color-accent-alpha-10: rgba(var(--ex-color-accent-rgb), 0.1)');
+    expect(css).toContain(
+      '--ex-color-neon-blue-alpha-08: rgba(var(--ex-color-neon-blue-500-rgb), 0.08)'
+    );
     expect(css).toContain('--ex-color-border: var(--ex-color-border-primary)');
     expect(css).toContain('--ex-color-neon-blue-300: #72c8ef');
     expect(css).toContain('--ex-color-neon-blue-300: #5a9be7');
@@ -451,10 +450,14 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
       }
     `);
 
-    expect(css).toContain('filter: drop-shadow(0 0 8px var(--ex-color-neon-pink-alpha-30))');
-    expect(css).toContain('filter: drop-shadow(0 0 5px var(--ex-color-error-alpha-30))');
-    expect(css).not.toContain('box-shadow: 0 0 10px var(--ex-color-neon-pink-alpha-30)');
-    expect(css).not.toContain('box-shadow: 0 0 5px var(--ex-color-error-alpha-30)');
+    expect(css).toContain('border-color: var(--ex-color-border-focus)');
+    expect(css).toContain(
+      'filter: drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-30)))'
+    );
+    expect(css).toContain(
+      'filter: drop-shadow(0 0 5px var(--ex-glow-color, var(--ex-color-error-alpha-30)))'
+    );
+    expect(css).not.toContain('box-shadow:');
   });
 
   it('切角组件统一补全 45° 斜面描边并使用 drop-shadow 替代被裁切的阴影', () => {
@@ -567,7 +570,7 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     expect(drawerCss).toContain('.ex-drawer-wrapper[data-theme=light]');
     expect(drawerCss).not.toContain('invert(1)');
     expect(breadcrumbItemCss).toMatch(
-      /\.ex-breadcrumb-item--last\s+\.ex-breadcrumb-item__text-wrapper\s*\{[\s\S]*?box-shadow:\s*0 0 5px var\(--ex-color-neon-blue-alpha-30\);/
+      /\.ex-breadcrumb-item--last\s+\.ex-breadcrumb-item__text-wrapper\s*\{[\s\S]*?box-shadow:\s*0 0 5px var\(--ex-glow-color, var\(--ex-color-neon-blue-alpha-30\)\);/
     );
   });
 
@@ -605,6 +608,6 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     expect(wrapperCss).toContain('border: 0;');
     expect(wrapperCss).toContain('background: transparent;');
     expect(inputCss).toContain('height: var(--ex-tag-input-action-size);');
-    expect(inputCss).toContain('border: 1px solid var(--ex-color-border-primary);');
+    expect(inputCss).toContain('border: 1px solid var(--ex-color-border-control);');
   });
 });

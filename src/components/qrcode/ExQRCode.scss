@@ -31,21 +31,21 @@
   &--success {
     &.ex-qrcode--bordered {
       border-color: var(--ex-color-success);
-      box-shadow: 0 0 10px var(--ex-color-success-alpha-30);
+      box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-success-alpha-30));
     }
   }
 
   &--warning {
     &.ex-qrcode--bordered {
       border-color: var(--ex-color-warning);
-      box-shadow: 0 0 10px var(--ex-color-warning-alpha-30);
+      box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-warning-alpha-30));
     }
   }
 
   &--danger {
     &.ex-qrcode--bordered {
       border-color: var(--ex-color-danger);
-      box-shadow: 0 0 10px var(--ex-color-error-alpha-30);
+      box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-error-alpha-30));
     }
   }
 

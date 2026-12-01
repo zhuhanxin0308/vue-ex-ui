@@ -256,20 +256,15 @@
   animation: ex-gradient-shift 3s ease-in-out infinite !important;
 }
 
-.text-glow-blue {
-  color: var(--ex-color-neon-blue-500) !important;
-  text-shadow:
-    0 0 5px var(--ex-color-neon-blue-alpha-30),
-    0 0 10px var(--ex-color-neon-blue-alpha-30),
-    0 0 15px var(--ex-color-neon-blue-alpha-30) !important;
-}
-
-.text-glow-pink {
-  color: var(--ex-color-neon-pink-500) !important;
-  text-shadow:
-    0 0 5px var(--ex-color-neon-pink-alpha-30),
-    0 0 10px var(--ex-color-neon-pink-alpha-30),
-    0 0 15px var(--ex-color-neon-pink-alpha-30) !important;
+@each $hue in 'blue', 'pink' {
+  .text-glow-#{$hue} {
+    $ink: var(--ex-glow-color, var(--ex-color-neon-#{$hue}-alpha-30));
+    color: var(--ex-color-neon-#{$hue}-500) !important;
+    text-shadow:
+      0 0 5px $ink,
+      0 0 10px $ink,
+      0 0 15px $ink !important;
+  }
 }
 
 .text-gaming {

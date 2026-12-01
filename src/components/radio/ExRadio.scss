@@ -60,7 +60,7 @@
     flex-shrink: 0;
     width: 18px;
     height: 18px;
-    border: 2px solid var(--ex-color-text-tertiary);
+    border: 2px solid var(--ex-color-border-control);
     border-radius: 50%;
     background: transparent;
     @include safe-transition(all);
@@ -79,12 +79,8 @@
 
     // 选中状态 - 霓虹蓝渐变
     &--checked {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-blue-500),
-        var(--ex-color-neon-blue-600)
-      );
-      border-color: var(--ex-color-neon-blue-500);
+      background: linear-gradient(135deg, var(--ex-color-primary), var(--ex-color-primary-hover));
+      border-color: var(--ex-color-primary);
       @include optimized-neon-glow('blue', 'sm');
 
       &::before {
@@ -230,6 +226,7 @@
   // ============================================================================
 
   &--error {
+    --ex-radio-hover-color: var(--ex-color-danger-hover);
     .ex-radio__box {
       border-color: var(--ex-color-error);
 
@@ -245,21 +242,23 @@
   }
 
   &--success {
+    --ex-radio-hover-color: var(--ex-color-success-hover);
     .ex-radio__box {
       &.ex-radio__box--checked {
-        background: linear-gradient(135deg, var(--ex-color-success), var(--ex-color-success-mid));
+        background: linear-gradient(135deg, var(--ex-color-success), var(--ex-color-success-hover));
         border-color: var(--ex-color-success);
-        box-shadow: 0 0 10px var(--ex-color-success-alpha-30);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-success-alpha-30));
       }
     }
   }
 
   &--warning {
+    --ex-radio-hover-color: var(--ex-color-warning-hover);
     .ex-radio__box {
       &.ex-radio__box--checked {
         background: linear-gradient(135deg, var(--ex-color-warning), var(--ex-color-warning));
         border-color: var(--ex-color-warning);
-        box-shadow: 0 0 10px var(--ex-color-warning-alpha-30);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-warning-alpha-30));
       }
     }
   }
@@ -285,8 +284,8 @@
     }
 
     .ex-radio__label-text {
-      color: var(--ex-color-neon-blue-400);
-      text-shadow: 0 0 8px var(--ex-color-neon-blue-alpha-20);
+      color: var(--ex-radio-hover-color, var(--ex-color-primary-hover));
+      text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
     }
   }
 
@@ -295,12 +294,11 @@
     @include hover-capable {
       .ex-radio__wrapper:hover {
         .ex-radio__box {
-          border-color: var(--ex-color-neon-pink-400);
+          border-color: var(--ex-radio-hover-color, var(--ex-color-primary-hover));
           transform: scale(1.05);
 
           &:not(.ex-radio__box--checked) {
-            background: var(--ex-color-neon-pink-alpha-05);
-            @include optimized-neon-glow('pink', 'sm');
+            @include optimized-neon-glow('blue', 'sm');
           }
 
           &.ex-radio__box--checked {
@@ -309,7 +307,7 @@
         }
 
         .ex-radio__label-text {
-          color: var(--ex-color-neon-pink-400);
+          color: var(--ex-radio-hover-color, var(--ex-color-primary-hover));
         }
       }
     }

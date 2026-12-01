@@ -154,8 +154,8 @@ const readThemeStyle = (): ChartThemeStyle => {
   const theme = globalConfig.theme.value;
   const palette = controlPalette();
   return {
-    base: resolveChartTheme(theme, chartRef.value, themeOverrides.value),
-    neonGlow: globalConfig.neonEffect.value ? theme : undefined,
+    base: resolveChartTheme(theme, chartRef.value, themeOverrides.value, palette),
+    neonGlow: globalConfig.neonEffect.value ? palette.glow : undefined,
     controls: {
       toolbox: props.showToolbox ? createDefaultToolbox(theme, t, palette) : {},
       legend: props.showLegend ? createDefaultLegend(theme, palette) : {},
@@ -436,8 +436,8 @@ const updateChart = (theme = readThemeStyle()) => {
       : [];
 
     // 应用霓虹发光效果（使用全局配置）
-    if (globalConfig.neonEffect.value) {
-      mergedOption = applyNeonGlow(mergedOption, globalConfig.theme.value);
+    if (theme.neonGlow) {
+      mergedOption = applyNeonGlow(mergedOption, globalConfig.theme.value, theme.neonGlow);
     }
 
     // 设置配置：notMerge 保证声明式 option 为完整状态，series 减少时不残留旧系列
@@ -645,25 +645,15 @@ const setOption = (
 };
 
 const showLoading = (type?: string, opts?: object) => {
-  const light = globalConfig.theme.value === 'light';
+  const palette = controlPalette();
   const defaultOpts = {
     text: props.loadingText || t('chart.loading'),
-    color: resolveChartColor(
-      chartRef.value,
-      '--ex-color-primary',
-      light ? '#1668dc' : '#00f0ff',
-      themeOverrides.value
-    ),
-    textColor: resolveChartColor(
-      chartRef.value,
-      '--ex-color-text-primary',
-      light ? '#1a2332' : '#e6f0ff',
-      themeOverrides.value
-    ),
+    color: palette.accent,
+    textColor: palette.text,
     maskColor: resolveChartColor(
       chartRef.value,
       '--ex-color-bg-surface',
-      light ? '#ffffff' : '#0f1720',
+      globalConfig.theme.value === 'light' ? '#ffffff' : '#0f1720',
       themeOverrides.value
     ),
     zlevel: 0,
@@ -741,9 +731,9 @@ watch(
 // 加载状态由模板中的 ExLoading 遮罩统一呈现，避免与 echarts 原生 loading 双重叠加；
 // showLoading/hideLoading 仍作为公开方法保留，供需要时手动调用。
 
-// 语言和主题复用同一份已应用快照，仅更新当前实例中仍由组件管理的字段。
+// 语言、主题与局部样式复用已应用快照，等待 DOM 更新后再读取真实取色结果。
 watch(
-  [() => globalConfig.theme.value, themeOverrides, locale],
+  [() => globalConfig.theme.value, themeOverrides, () => props.style, locale],
   () => {
     if (!chartInstance.value || !appliedThemeStyle) return;
     try {

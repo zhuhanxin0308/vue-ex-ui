@@ -1,6 +1,33 @@
 // ExUI Theme Base Variables
 // 所有主题共享的基础变量，减少重复定义
 
+@use 'sass:color';
+@use 'sass:math';
+
+// 在每个主题边界重新生成引用，Provider 和浮层的通道覆盖会在本地解析。
+$semantic-stops: 5 8 10 15 20 30 40 50 60 80;
+
+@mixin alpha-scale($name, $stops, $channel: $name) {
+  @each $stop in $stops {
+    $suffix: $stop;
+    @if $stop < 10 {
+      $suffix: '0#{$stop}';
+    }
+    $alpha: math.div($stop, 100);
+    --ex-color-#{$name}-alpha-#{$suffix}: rgba(var(--ex-color-#{$channel}-rgb), #{$alpha});
+  }
+}
+
+// 以一份色值生成实色、通道和透明度，兼容不支持相对颜色语法的浏览器。
+@mixin theme-color($name, $color, $stops: ()) {
+  $red: color.channel($color, 'red');
+  $green: color.channel($color, 'green');
+  $blue: color.channel($color, 'blue');
+  --ex-color-#{$name}-rgb: #{$red}, #{$green}, #{$blue};
+  --ex-color-#{$name}: rgb(var(--ex-color-#{$name}-rgb));
+  @include alpha-scale($name, $stops);
+}
+
 // ============================================================================
 // 共享的基础颜色变量（所有主题通用）
 // ============================================================================
@@ -35,13 +62,6 @@
   --ex-color-black-alpha-80: rgba(0, 0, 0, 0.8);
   --ex-color-black-alpha-90: rgba(0, 0, 0, 0.9);
 
-  // 赛博朋克视觉辅助色：所有暗色主题共享，保证组件纹理和色差效果一致
-  --ex-color-cyber-green: #00ff88;
-  --ex-color-cyber-magenta: #ff00ff;
-  --ex-color-cyber-cyan: #00d4ff;
-  --ex-color-cyber-green-rgb: 0, 255, 136;
-  --ex-color-cyber-magenta-rgb: 255, 0, 255;
-  --ex-color-cyber-cyan-rgb: 0, 212, 255;
   // 終端文字效果使用獨立的墨綠背景與青綠文字，避免改變一般語義色。
   --ex-color-terminal-text: #14fdce;
   --ex-color-terminal-text-rgb: 20, 253, 206;
@@ -81,48 +101,39 @@
 // ============================================================================
 
 @mixin theme-status-colors {
-  // Success
-  --ex-color-success-alpha-05: rgba(16, 185, 129, 0.05);
-  --ex-color-success-alpha-08: rgba(16, 185, 129, 0.08);
-  --ex-color-success-alpha-10: rgba(16, 185, 129, 0.1);
-  --ex-color-success-alpha-15: rgba(16, 185, 129, 0.15);
-  --ex-color-success-alpha-20: rgba(16, 185, 129, 0.2);
-  --ex-color-success-alpha-30: rgba(16, 185, 129, 0.3);
-  --ex-color-success-alpha-40: rgba(16, 185, 129, 0.4);
-  --ex-color-success-alpha-50: rgba(16, 185, 129, 0.5);
-  --ex-color-success-alpha-60: rgba(16, 185, 129, 0.6);
-  --ex-color-success-alpha-80: rgba(16, 185, 129, 0.8);
+  // 旧色阶名称仍可独立覆盖；缺省时跟随语义主色和强调色。
+  --ex-color-neon-blue-500: var(--ex-color-primary);
+  --ex-color-neon-blue-500-rgb: var(--ex-color-primary-rgb);
+  --ex-color-neon-pink-500: var(--ex-color-accent);
+  --ex-color-neon-pink-500-rgb: var(--ex-color-accent-rgb);
+  @include alpha-scale(neon-blue, 5 8 10 15 20 25 30 40 50 60 80, neon-blue-500);
+  @include alpha-scale(neon-pink, 5 10 15 20 30 40, neon-pink-500);
 
-  // Warning
-  --ex-color-warning-alpha-05: rgba(245, 158, 11, 0.05);
-  --ex-color-warning-alpha-08: rgba(245, 158, 11, 0.08);
-  --ex-color-warning-alpha-10: rgba(245, 158, 11, 0.1);
-  --ex-color-warning-alpha-15: rgba(245, 158, 11, 0.15);
-  --ex-color-warning-alpha-20: rgba(245, 158, 11, 0.2);
-  --ex-color-warning-alpha-30: rgba(245, 158, 11, 0.3);
-  --ex-color-warning-alpha-40: rgba(245, 158, 11, 0.4);
-  --ex-color-warning-alpha-50: rgba(245, 158, 11, 0.5);
-  --ex-color-warning-alpha-60: rgba(245, 158, 11, 0.6);
+  --ex-color-info: var(--ex-color-primary);
+  --ex-color-info-rgb: var(--ex-color-primary-rgb);
+  --ex-color-info-hover: var(--ex-color-primary-hover);
+  --ex-color-info-active: var(--ex-color-primary-active);
+  @include alpha-scale(info, $semantic-stops);
+  --ex-color-danger: var(--ex-color-error);
 
-  // Error/Danger
-  --ex-color-error-alpha-05: rgba(239, 68, 68, 0.05);
-  --ex-color-error-alpha-08: rgba(239, 68, 68, 0.08);
-  --ex-color-error-alpha-10: rgba(239, 68, 68, 0.1);
-  --ex-color-error-alpha-15: rgba(239, 68, 68, 0.15);
-  --ex-color-error-alpha-20: rgba(239, 68, 68, 0.2);
-  --ex-color-error-alpha-30: rgba(239, 68, 68, 0.3);
-  --ex-color-error-alpha-40: rgba(239, 68, 68, 0.4);
-  --ex-color-error-alpha-50: rgba(239, 68, 68, 0.5);
-  --ex-color-error-alpha-60: rgba(239, 68, 68, 0.6);
-  --ex-color-error-alpha-80: rgba(239, 68, 68, 0.8);
+  --ex-color-border: var(--ex-color-border-primary);
+  --ex-color-border-subtle: var(--ex-color-border-primary);
+  --ex-color-border-focus: var(--ex-color-primary);
+  --ex-color-border-hover: var(--ex-color-primary-hover);
+
+  --ex-gradient-primary: linear-gradient(
+    135deg,
+    var(--ex-color-primary),
+    var(--ex-color-secondary)
+  );
+  --ex-gradient-secondary: linear-gradient(
+    135deg,
+    var(--ex-color-secondary),
+    var(--ex-color-accent)
+  );
 
   --ex-color-error-light: #f56c6c;
   --ex-color-error-light-alpha-90: rgba(245, 108, 108, 0.9);
-
-  // 状态色 RGB 通道（与上方 alpha 取值一致）
-  --ex-color-success-rgb: 16, 185, 129;
-  --ex-color-warning-rgb: 245, 158, 11;
-  --ex-color-error-rgb: 239, 68, 68;
 
   // 渐变中间色
   --ex-color-success-mid: #059669;
@@ -136,8 +147,19 @@
 }
 
 // ============================================================================
-// 主题切换过渡动画（所有主题通用）
+// 高对比度偏好与主题切换过渡（所有主题通用）
 // ============================================================================
+
+// 与基础色处在相同主题边界和优先级，让显式品牌覆盖依然有效。
+@mixin theme-high-contrast {
+  @media (prefers-contrast: more) {
+    --ex-color-border-primary: var(--ex-color-text-primary);
+    --ex-color-border-secondary: var(--ex-color-border-primary);
+    --ex-color-border-control: var(--ex-color-border-primary);
+    --ex-shadow-neon-sm: 0 0 0 2px var(--ex-color-primary);
+    --ex-shadow-neon-md: 0 0 0 3px var(--ex-color-primary);
+  }
+}
 
 @mixin theme-transition {
   :where([class^='ex-'], [class*=' ex-'], .ex-app, .ex-config-provider) {

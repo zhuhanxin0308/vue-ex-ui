@@ -1,191 +1,72 @@
-// Light Theme for ExUI - "日光终端"
-// 明亮主题 - 白底 + 深色文字，发光收敛为柔和投影，适合后台/文档等场景。
-//
-// 设计要点：
-// 1) 品牌色/状态色均取「深饱和」值，保证在白底上作为链接/文字也满足 WCAG AA。
-// 2) 填充按钮的文字墨色（--ex-button-ink-on-bright）改为白色——因为本主题的填充
-//    色较深，白字对比度充足；其余主题仍沿用深色墨（霓虹灯管式）。
-// 3) 霓虹发光（--ex-shadow-neon-*）收敛为中性柔和投影，避免白底上的廉价光晕。
-
+// 日光终端主题。实心操作使用白字，容器保持明亮，外发光收敛为柔和投影。
 @use './base' as *;
 
 [data-theme='light'],
 .ex-theme-light {
   color-scheme: light;
-
-  @include theme-transition;
   @include theme-common-colors;
   @include theme-status-colors;
 
-  // ========== 主色调（深饱和蓝，链接/文字在白底达标）==========
-  --ex-color-primary: #1668dc;
+  @include theme-color(primary, #1668dc, $semantic-stops);
   --ex-color-primary-hover: #0e57c2;
   --ex-color-primary-active: #0a45a0;
+  --ex-button-ink-on-bright: #ffffff;
 
-  // ========== 次要色（深紫）==========
-  --ex-color-secondary: #6645c9;
+  @include theme-color(secondary, #6645c9, $semantic-stops);
   --ex-color-secondary-hover: #553aa8;
   --ex-color-secondary-active: #452f8c;
+  --ex-color-secondary-on-soft: var(--ex-color-secondary-active);
+  @include theme-color(accent, #c2298a, 10 20);
 
-  // ========== 强调色（品红）==========
-  --ex-color-accent: #c2298a;
-  --ex-color-accent-alpha-10: rgba(194, 41, 138, 0.1);
-  --ex-color-accent-alpha-20: rgba(194, 41, 138, 0.2);
-
-  // ========== 背景色系（白 → 浅灰）==========
-  --ex-color-bg-primary: #ffffff;
-  --ex-color-bg-secondary: #f5f7fa;
-  --ex-color-bg-tertiary: #eef1f5;
-  --ex-color-bg-surface: #f5f7fa;
-  --ex-color-bg-elevated: #ffffff;
-  --ex-color-bg-hover: #f0f3f7;
-  --ex-color-bg-active: #e6ebf2;
-
-  // 赛博朋克纹理只服务于暗色主题，浅色主题保持清晰的文档阅读体验
-  --ex-cyber-grid-opacity: 0.035;
-  --ex-cyber-scanline-opacity: 0.012;
-
-  // ========== 文本色系（深色）==========
-  --ex-color-text-primary: #1a2332;
-  --ex-color-text-secondary: #5a6b7d;
-  // 说明文字也需要适配三级浅灰底，不能只按白底校验。
-  --ex-color-text-tertiary: #5f6f84;
-  --ex-color-text-disabled: #b3bdc9;
-  --ex-color-text-inverse: #ffffff;
-
-  // ========== 边框色系（浅灰）==========
-  --ex-color-border-primary: #d9e0e8;
-  --ex-color-border-secondary: #c4cdd8;
-  --ex-color-border-focus: #1668dc;
-  --ex-color-border-hover: #c2298a;
-  --ex-color-border: var(--ex-color-border-primary);
-
-  // ========== 状态色系（深饱和，白字达标）==========
-  --ex-color-success: #18794e;
+  @include theme-color(success, #18794e, $semantic-stops);
   --ex-color-success-hover: #0f5f3d;
   --ex-color-success-active: #0a4a2f;
-
-  --ex-color-warning: #ad5700;
+  @include theme-color(warning, #ad5700, $semantic-stops);
   --ex-color-warning-hover: #8f4700;
   --ex-color-warning-active: #743a00;
-
-  --ex-color-error: #cb2a2a;
-  --ex-color-danger: #cb2a2a;
+  @include theme-color(error, #cb2a2a, $semantic-stops);
   --ex-color-danger-hover: #ad1f1f;
   --ex-color-danger-active: #8f1717;
 
-  --ex-color-info: var(--ex-color-primary);
-  --ex-color-info-hover: #0e57c2;
-  --ex-color-info-active: #0a45a0;
+  @include theme-color(bg-primary, #ffffff, 30 50 80 90 95 98);
+  @include theme-color(bg-secondary, #f5f7fa, 30 50 80);
+  @include theme-color(bg-tertiary, #eff2f6, 30 50);
+  --ex-color-bg-surface: var(--ex-color-bg-primary);
+  --ex-color-bg-surface-rgb: var(--ex-color-bg-primary-rgb);
+  @include alpha-scale(bg-surface, 80);
+  --ex-color-bg-elevated: var(--ex-color-bg-primary);
+  --ex-color-bg-hover: #f0f3f7;
+  --ex-color-bg-active: #e6ebf2;
 
-  // ========== 填充按钮墨色：本主题用白字 ==========
-  --ex-button-ink-on-bright: #ffffff;
+  --ex-color-text-primary: #1a2332;
+  --ex-color-text-secondary: #3f4f63;
+  --ex-color-text-tertiary: #5f6f84;
+  --ex-color-text-disabled: #b3bdc9;
+  --ex-color-text-inverse: #ffffff;
+  --ex-color-border-primary: #d9e0e8;
+  --ex-color-border-secondary: #c4cdd8;
+  --ex-color-border-control: #768699;
 
-  // 浅色主题状态透明色与语义色保持一致
-  --ex-color-success-alpha-15: rgba(24, 121, 78, 0.15);
-  --ex-color-success-alpha-40: rgba(24, 121, 78, 0.4);
-  --ex-color-warning-alpha-15: rgba(173, 87, 0, 0.15);
-  --ex-color-warning-alpha-40: rgba(173, 87, 0, 0.4);
-  --ex-color-error-alpha-15: rgba(203, 42, 42, 0.15);
-  --ex-color-error-alpha-40: rgba(203, 42, 42, 0.4);
+  @include theme-color(cyber-green, #297c61);
+  @include theme-color(cyber-magenta, #a54e83);
+  @include theme-color(cyber-cyan, #378096);
+  --ex-cyber-grid-opacity: 0.035;
+  --ex-cyber-scanline-opacity: 0.012;
+  --ex-color-neon-blue-300: #5a9be7;
+  --ex-color-neon-blue-400: #347fdf;
+  --ex-color-neon-blue-600: #0e57c2;
+  --ex-color-neon-pink-400: #d14aa0;
+  --ex-color-neon-pink-600: #a71f75;
 
-  // ========== 渐变定义 ==========
-  --ex-gradient-primary: linear-gradient(135deg, #1668dc 0%, #6645c9 100%);
-  --ex-gradient-secondary: linear-gradient(135deg, #6645c9 0%, #c2298a 100%);
-  // 白底下极轻的氛围（几乎不可见，避免突兀）
   --ex-gradient-bg:
-    radial-gradient(circle at 20% 80%, rgba(22, 104, 220, 0.04) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(102, 69, 201, 0.03) 0%, transparent 50%);
+    radial-gradient(circle at 20% 80%, rgba(var(--ex-color-primary-rgb), 0.04), transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(var(--ex-color-secondary-rgb), 0.03), transparent 50%);
 
-  // ========== 阴影系统（中性柔和投影，替代霓虹发光）==========
+  --ex-glow-color: rgba(16, 24, 40, 0.1);
   --ex-shadow-neon-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.06);
   --ex-shadow-neon-md: 0 4px 12px rgba(16, 24, 40, 0.1), 0 2px 4px rgba(16, 24, 40, 0.06);
   --ex-shadow-neon-lg: 0 12px 28px rgba(16, 24, 40, 0.12), 0 4px 8px rgba(16, 24, 40, 0.06);
 
-  // ========== 特殊颜色（组件使用）==========
-  --ex-color-neon-blue-300: #5a9be7;
-  --ex-color-neon-blue-500: #1668dc;
-  --ex-color-neon-blue-400: #347fdf;
-  --ex-color-neon-blue-600: #0e57c2;
-  --ex-color-neon-pink-400: #d14aa0;
-  --ex-color-neon-pink-500: #c2298a;
-  --ex-color-neon-pink-600: #a71f75;
-
-  // ========== 主色透明度 ==========
-  --ex-color-primary-alpha-05: rgba(22, 104, 220, 0.05);
-  --ex-color-primary-alpha-08: rgba(22, 104, 220, 0.08);
-  --ex-color-primary-alpha-10: rgba(22, 104, 220, 0.1);
-  --ex-color-primary-alpha-15: rgba(22, 104, 220, 0.15);
-  --ex-color-primary-alpha-20: rgba(22, 104, 220, 0.2);
-  --ex-color-primary-alpha-30: rgba(22, 104, 220, 0.3);
-  --ex-color-primary-alpha-40: rgba(22, 104, 220, 0.4);
-  --ex-color-primary-alpha-50: rgba(22, 104, 220, 0.5);
-  --ex-color-primary-alpha-60: rgba(22, 104, 220, 0.6);
-  --ex-color-primary-alpha-80: rgba(22, 104, 220, 0.8);
-
-  // ========== 次要色透明度 ==========
-  --ex-color-secondary-alpha-05: rgba(102, 69, 201, 0.05);
-  --ex-color-secondary-alpha-08: rgba(102, 69, 201, 0.08);
-  --ex-color-secondary-alpha-10: rgba(102, 69, 201, 0.1);
-  --ex-color-secondary-alpha-15: rgba(102, 69, 201, 0.15);
-  --ex-color-secondary-alpha-20: rgba(102, 69, 201, 0.2);
-  --ex-color-secondary-alpha-30: rgba(102, 69, 201, 0.3);
-  --ex-color-secondary-alpha-40: rgba(102, 69, 201, 0.4);
-  --ex-color-secondary-alpha-50: rgba(102, 69, 201, 0.5);
-  --ex-color-secondary-alpha-60: rgba(102, 69, 201, 0.6);
-  --ex-color-secondary-alpha-80: rgba(102, 69, 201, 0.8);
-
-  // ========== 霓虹蓝透明度（= 主色）==========
-  --ex-color-neon-blue-alpha-05: rgba(22, 104, 220, 0.05);
-  --ex-color-neon-blue-alpha-08: rgba(22, 104, 220, 0.08);
-  --ex-color-neon-blue-alpha-10: rgba(22, 104, 220, 0.1);
-  --ex-color-neon-blue-alpha-15: rgba(22, 104, 220, 0.15);
-  --ex-color-neon-blue-alpha-20: rgba(22, 104, 220, 0.2);
-  --ex-color-neon-blue-alpha-25: rgba(22, 104, 220, 0.25);
-  --ex-color-neon-blue-alpha-30: rgba(22, 104, 220, 0.3);
-  --ex-color-neon-blue-alpha-40: rgba(22, 104, 220, 0.4);
-  --ex-color-neon-blue-alpha-50: rgba(22, 104, 220, 0.5);
-  --ex-color-neon-blue-alpha-60: rgba(22, 104, 220, 0.6);
-  --ex-color-neon-blue-alpha-80: rgba(22, 104, 220, 0.8);
-
-  // ========== 霓虹粉透明度（= 强调色）==========
-  --ex-color-neon-pink-alpha-05: rgba(194, 41, 138, 0.05);
-  --ex-color-neon-pink-alpha-10: rgba(194, 41, 138, 0.1);
-  --ex-color-neon-pink-alpha-15: rgba(194, 41, 138, 0.15);
-  --ex-color-neon-pink-alpha-20: rgba(194, 41, 138, 0.2);
-  --ex-color-neon-pink-alpha-30: rgba(194, 41, 138, 0.3);
-  --ex-color-neon-pink-alpha-40: rgba(194, 41, 138, 0.4);
-
-  // ========== 背景色透明度（白底）==========
-  --ex-color-bg-primary-alpha-30: rgba(255, 255, 255, 0.3);
-  --ex-color-bg-primary-alpha-50: rgba(255, 255, 255, 0.5);
-  --ex-color-bg-primary-alpha-80: rgba(255, 255, 255, 0.8);
-  --ex-color-bg-primary-alpha-90: rgba(255, 255, 255, 0.9);
-  --ex-color-bg-primary-alpha-95: rgba(255, 255, 255, 0.95);
-  --ex-color-bg-primary-alpha-98: rgba(255, 255, 255, 0.98);
-
-  --ex-color-bg-secondary-alpha-30: rgba(245, 247, 250, 0.3);
-  --ex-color-bg-secondary-alpha-50: rgba(245, 247, 250, 0.5);
-  --ex-color-bg-secondary-alpha-80: rgba(245, 247, 250, 0.8);
-
-  --ex-color-bg-tertiary-alpha-30: rgba(238, 241, 245, 0.3);
-  --ex-color-bg-tertiary-alpha-50: rgba(238, 241, 245, 0.5);
-
-  --ex-color-bg-surface-alpha-80: rgba(245, 247, 250, 0.8);
-
-  // ========== Info 透明度 ==========
-  --ex-color-info-alpha-05: rgba(22, 104, 220, 0.05);
-  --ex-color-info-alpha-10: rgba(22, 104, 220, 0.1);
-  --ex-color-info-alpha-20: rgba(22, 104, 220, 0.2);
-  --ex-color-info-alpha-30: rgba(22, 104, 220, 0.3);
-  --ex-color-info-alpha-40: rgba(22, 104, 220, 0.4);
-  --ex-color-info-alpha-60: rgba(22, 104, 220, 0.6);
-  --ex-color-info-alpha-80: rgba(22, 104, 220, 0.8);
-
-  // ========== RGB 格式变量 ==========
-  --ex-color-bg-primary-rgb: 255, 255, 255;
-  --ex-color-bg-secondary-rgb: 245, 247, 250;
-  --ex-color-bg-tertiary-rgb: 238, 241, 245;
-  --ex-color-neon-blue-500-rgb: 22, 104, 220;
-  --ex-color-neon-pink-500-rgb: 194, 41, 138;
+  @include theme-high-contrast;
+  @include theme-transition;
 }

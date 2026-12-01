@@ -10,8 +10,11 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
 
 .ex-typography {
   --ex-typography-variant-size: var(--ex-text-base);
-  --ex-typography-chromatic-left: rgba(var(--ex-color-cyber-magenta-rgb), 0.52);
-  --ex-typography-chromatic-right: rgba(var(--ex-color-cyber-cyan-rgb), 0.52);
+  --ex-typography-chromatic-left: var(
+    --ex-glow-color,
+    rgba(var(--ex-color-cyber-magenta-rgb), 0.52)
+  );
+  --ex-typography-chromatic-right: var(--ex-glow-color, rgba(var(--ex-color-cyber-cyan-rgb), 0.52));
   --ex-typography-chromatic-opacity: 0.18;
   // 终端效果必须在只引入组件样式时仍然可见，因此保留独立的本地回退值。
   --ex-typography-terminal-color: var(
@@ -59,8 +62,16 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
   text-rendering: optimizeLegibility;
   // 所有文本层级共享低强度静态色差，保证正文也属于同一套赛博朋克视觉语言。
   text-shadow:
-    -1px 0 rgba(var(--ex-color-cyber-magenta-rgb), var(--ex-typography-chromatic-opacity)),
-    1px 0 rgba(var(--ex-color-cyber-cyan-rgb), var(--ex-typography-chromatic-opacity));
+    -1px 0
+      var(
+        --ex-glow-color,
+        rgba(var(--ex-color-cyber-magenta-rgb), var(--ex-typography-chromatic-opacity))
+      ),
+    1px 0
+      var(
+        --ex-glow-color,
+        rgba(var(--ex-color-cyber-cyan-rgb), var(--ex-typography-chromatic-opacity))
+      );
   transition:
     color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
     text-shadow var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out);
@@ -81,7 +92,7 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
     text-shadow:
       -2px 0 var(--ex-typography-chromatic-left),
       2px 0 var(--ex-typography-chromatic-right),
-      0 0 18px var(--ex-color-primary-alpha-30);
+      0 0 18px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     animation: ex-cyber-glitch 4s steps(1, end) infinite;
   }
 
@@ -97,7 +108,7 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
     text-shadow:
       -1px 0 var(--ex-typography-chromatic-left),
       1px 0 var(--ex-typography-chromatic-right),
-      0 0 12px var(--ex-color-primary-alpha-30);
+      0 0 12px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 
   &--title {
@@ -248,14 +259,17 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
     letter-spacing: var(--ex-tracking-wide);
     text-transform: uppercase;
     text-shadow:
-      -2px 0 var(--ex-color-cyber-magenta),
-      2px 0 var(--ex-color-cyber-cyan),
-      0 0 18px var(--ex-color-primary-alpha-30);
+      -2px 0 var(--ex-glow-color, var(--ex-color-cyber-magenta)),
+      2px 0 var(--ex-glow-color, var(--ex-color-cyber-cyan)),
+      0 0 18px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     animation: ex-cyber-glitch 4s steps(1, end) infinite;
   }
 
   // CRT 终端屏幕由输出内容和三层装饰层组成，保持插槽文本的语义不变。
   &--terminal {
+    // 终端自带独立暗色屏幕，不继承外部亮色页面的中性辉光。
+    --ex-glow-color: initial;
+
     position: relative;
     isolation: isolate;
     display: block;
@@ -415,14 +429,14 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
   }
 
   &--glitch::before {
-    text-shadow: -2px 0 var(--ex-color-cyber-magenta);
+    text-shadow: -2px 0 var(--ex-glow-color, var(--ex-color-cyber-magenta));
     transform: translate3d(-1px, 0, 0);
     clip-path: inset(100% 0 0 0);
     animation: ex-typography-glitch-before 4s steps(1, end) infinite;
   }
 
   &--glitch::after {
-    text-shadow: 2px 0 var(--ex-color-cyber-cyan);
+    text-shadow: 2px 0 var(--ex-glow-color, var(--ex-color-cyber-cyan));
     transform: translate3d(1px, 0, 0);
     clip-path: inset(100% 0 0 0);
     animation: ex-typography-glitch-after 4s steps(1, end) infinite;
@@ -438,9 +452,9 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
 
   &--glow {
     text-shadow:
-      0 0 5px var(--ex-typography-glow-color, currentColor),
-      0 0 10px var(--ex-typography-glow-color, currentColor),
-      0 0 15px var(--ex-typography-glow-color, currentColor);
+      0 0 5px var(--ex-typography-glow-color, var(--ex-glow-color, currentColor)),
+      0 0 10px var(--ex-typography-glow-color, var(--ex-glow-color, currentColor)),
+      0 0 15px var(--ex-typography-glow-color, var(--ex-glow-color, currentColor));
   }
 
   // 不支持文字裁剪渐变的浏览器仍需保持正文可读，同时兼容仅支持前缀属性的浏览器。

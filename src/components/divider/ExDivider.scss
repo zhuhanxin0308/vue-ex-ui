@@ -153,7 +153,7 @@
 
     &:not(.ex-divider--plain) .ex-divider__content {
       color: var(--ex-color-neon-blue-500);
-      text-shadow: 0 0 8px var(--ex-color-neon-blue-alpha-30);
+      text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-30));
     }
   }
 

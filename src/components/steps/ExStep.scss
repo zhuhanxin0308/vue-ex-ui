@@ -88,7 +88,7 @@
     color: var(--ex-color-text-inverse);
     background: var(--ex-color-primary);
     border-color: var(--ex-color-primary);
-    box-shadow: 0 0 10px var(--ex-color-neon-blue-alpha-30);
+    box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-30));
   }
 
   &--finish &__icon {

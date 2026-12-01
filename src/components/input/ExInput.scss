@@ -5,7 +5,7 @@
   --ex-input-control-padding: var(--ex-input-padding-x-md, var(--ex-spacing-4));
   --ex-input-control-font-size: var(--ex-text-base);
   --ex-input-action-width: var(--ex-input-action-width-md, 36px);
-  --ex-input-border-color: var(--ex-color-border-primary);
+  --ex-input-border-color: var(--ex-color-border-control);
   --ex-input-background: var(--ex-color-bg-secondary);
 
   box-sizing: border-box;
@@ -80,7 +80,7 @@
   color: var(--ex-color-primary);
   font-family: var(--ex-font-mono);
   font-weight: var(--ex-font-bold);
-  text-shadow: 0 0 6px var(--ex-color-primary-alpha-30);
+  text-shadow: 0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
 }
 
 .ex-input__control {
@@ -266,7 +266,7 @@
 }
 
 .ex-input--ghost {
-  --ex-input-border-color: var(--ex-color-border-primary);
+  --ex-input-border-color: var(--ex-color-border-control);
   --ex-input-background: transparent;
 }
 
@@ -319,7 +319,7 @@
   }
 
   .ex-input__inner {
-    filter: drop-shadow(0 0 4px var(--ex-color-error-alpha-20));
+    filter: drop-shadow(0 0 4px var(--ex-glow-color, var(--ex-color-error-alpha-20)));
   }
 
   .ex-input__word-limit {
@@ -425,7 +425,14 @@
 }
 
 @media (hover: hover) {
-  .ex-input:not(.ex-input--disabled):not(.ex-input--focused) .ex-input__wrapper:hover {
+  .ex-input:not(
+      .ex-input--disabled,
+      .ex-input--focused,
+      .ex-input--success,
+      .ex-input--warning,
+      .ex-input--error
+    )
+    .ex-input__wrapper:hover {
     --ex-input-border-color: var(--ex-color-primary-hover);
 
     .ex-input__inner,
@@ -437,7 +444,7 @@
 
   .ex-input__action:hover {
     background: var(--ex-color-primary-alpha-10);
-    color: var(--ex-color-primary);
+    color: var(--ex-color-primary-hover);
   }
 }
 

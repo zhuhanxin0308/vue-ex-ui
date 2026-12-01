@@ -48,7 +48,7 @@
 
   // 格子（统一赛博切角轮廓与 45° 斜切面描边，保留三级边框满足 >= 3:1 对比度）
   &__cell {
-    --ex-verification-cell-border: var(--ex-color-text-tertiary);
+    --ex-verification-cell-border: var(--ex-color-border-control);
 
     @include flex-center;
     width: 48px;
@@ -202,7 +202,7 @@
 
   &--ghost {
     .ex-verification-code__cell {
-      --ex-verification-cell-border: var(--ex-color-text-tertiary);
+      --ex-verification-cell-border: var(--ex-color-border-control);
       background: transparent;
       border-color: var(--ex-verification-cell-border);
 
@@ -223,7 +223,7 @@
 
   &--filled {
     .ex-verification-code__cell {
-      --ex-verification-cell-border: var(--ex-color-text-tertiary);
+      --ex-verification-cell-border: var(--ex-color-border-control);
       background: var(--ex-color-bg-tertiary);
       border-color: var(--ex-verification-cell-border);
 

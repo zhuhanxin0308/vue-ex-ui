@@ -11,6 +11,7 @@
   --ex-button-border-hover: var(--ex-color-primary);
   --ex-button-bevel-color: var(--ex-button-border);
   --ex-button-accent: var(--ex-color-primary);
+  --ex-button-soft-fg: var(--ex-color-primary-hover);
   --ex-button-soft-bg: var(--ex-color-primary-alpha-10);
   --ex-button-glow-color: var(--ex-color-primary-alpha-30);
   --ex-button-shape-cut: var(--ex-chamfer-sm);
@@ -91,7 +92,7 @@
   }
 
   &--glow:not(:disabled):not(.ex-button--disabled) {
-    filter: drop-shadow(0 0 5px var(--ex-button-glow-color));
+    filter: drop-shadow(0 0 5px var(--ex-glow-color, var(--ex-button-glow-color)));
   }
 
   &--glow:not(.ex-button--text):not(.ex-button--link)::before {
@@ -140,7 +141,13 @@
   &:focus-visible {
     outline: 2px solid var(--ex-color-border-focus);
     outline-offset: 2px;
-    filter: drop-shadow(0 0 8px var(--ex-color-primary-alpha-30));
+    filter: drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
+  }
+
+  // 切角会裁掉外部焦点轮廓，按钮内部的墨色描边对实心和朴素背景都可见。
+  &:focus-visible:not(.ex-button--text):not(.ex-button--link) {
+    outline-color: currentColor;
+    outline-offset: -4px;
   }
 
   &--no-neon {
@@ -152,14 +159,6 @@
     &:focus-visible {
       filter: none;
     }
-  }
-
-  &:active:not(:disabled):not(.ex-button--loading) {
-    --ex-button-bevel-color: var(--ex-button-border-hover);
-    color: var(--ex-button-fg-hover);
-    background: var(--ex-button-bg-active);
-    border-color: var(--ex-button-border-hover);
-    transform: translateY(0);
   }
 
   &:disabled:not(.ex-button--loading),
@@ -209,11 +208,6 @@
 
     > .ex-button__glitch {
       transition: none !important;
-    }
-
-    &:hover,
-    &:active {
-      transform: none !important;
     }
 
     &:hover .ex-button__content {
@@ -268,9 +262,9 @@
   &--default {
     --ex-button-bg: transparent;
     --ex-button-bg-hover: var(--ex-color-primary-alpha-10);
-    --ex-button-bg-active: var(--ex-color-primary-alpha-20);
+    --ex-button-bg-active: var(--ex-color-primary-alpha-15);
     --ex-button-fg: var(--ex-color-primary);
-    --ex-button-fg-hover: var(--ex-color-primary);
+    --ex-button-fg-hover: var(--ex-color-primary-hover);
     --ex-button-border: var(--ex-color-primary);
     --ex-button-border-hover: var(--ex-color-primary);
   }
@@ -284,7 +278,7 @@
     --ex-button-border: var(--ex-color-primary);
     --ex-button-border-hover: var(--ex-color-primary-hover);
     --ex-button-accent: var(--ex-color-primary);
-    --ex-button-soft-bg: var(--ex-color-primary-alpha-20);
+    --ex-button-soft-bg: var(--ex-color-primary-alpha-15);
     --ex-button-glow-color: var(--ex-color-primary-alpha-40);
   }
 
@@ -292,11 +286,12 @@
     --ex-button-bg: var(--ex-color-secondary-alpha-10);
     --ex-button-bg-hover: var(--ex-color-secondary-alpha-20);
     --ex-button-bg-active: var(--ex-color-secondary-alpha-30);
-    --ex-button-fg: var(--ex-color-secondary);
-    --ex-button-fg-hover: var(--ex-color-secondary-hover);
-    --ex-button-border: var(--ex-color-secondary-alpha-60);
+    --ex-button-fg: var(--ex-color-secondary-on-soft);
+    --ex-button-fg-hover: var(--ex-color-secondary-on-soft);
+    --ex-button-border: var(--ex-color-secondary);
     --ex-button-border-hover: var(--ex-color-secondary);
     --ex-button-accent: var(--ex-color-secondary);
+    --ex-button-soft-fg: var(--ex-color-secondary-on-soft);
     --ex-button-soft-bg: var(--ex-color-secondary-alpha-20);
     --ex-button-glow-color: var(--ex-color-secondary-alpha-40);
   }
@@ -310,6 +305,7 @@
     --ex-button-border: var(--ex-color-success);
     --ex-button-border-hover: var(--ex-color-success-hover);
     --ex-button-accent: var(--ex-color-success);
+    --ex-button-soft-fg: var(--ex-color-success-hover);
     --ex-button-soft-bg: var(--ex-color-success-alpha-15);
     --ex-button-glow-color: var(--ex-color-success-alpha-40);
   }
@@ -318,11 +314,12 @@
     --ex-button-bg: var(--ex-color-warning);
     --ex-button-bg-hover: var(--ex-color-warning-hover);
     --ex-button-bg-active: var(--ex-color-warning-active);
-    --ex-button-fg: var(--ex-color-text-inverse);
-    --ex-button-fg-hover: var(--ex-color-text-inverse);
+    --ex-button-fg: var(--ex-button-ink-on-bright);
+    --ex-button-fg-hover: var(--ex-button-ink-on-bright);
     --ex-button-border: var(--ex-color-warning);
     --ex-button-border-hover: var(--ex-color-warning-hover);
     --ex-button-accent: var(--ex-color-warning);
+    --ex-button-soft-fg: var(--ex-color-warning-hover);
     --ex-button-soft-bg: var(--ex-color-warning-alpha-15);
     --ex-button-glow-color: var(--ex-color-warning-alpha-40);
   }
@@ -337,6 +334,7 @@
     --ex-button-border: var(--ex-color-danger);
     --ex-button-border-hover: var(--ex-color-danger-hover);
     --ex-button-accent: var(--ex-color-danger);
+    --ex-button-soft-fg: var(--ex-color-danger-hover);
     --ex-button-soft-bg: var(--ex-color-error-alpha-15);
     --ex-button-glow-color: var(--ex-color-error-alpha-40);
   }
@@ -350,7 +348,8 @@
     --ex-button-border: var(--ex-color-info);
     --ex-button-border-hover: var(--ex-color-info-hover);
     --ex-button-accent: var(--ex-color-info);
-    --ex-button-soft-bg: var(--ex-color-info-alpha-20);
+    --ex-button-soft-fg: var(--ex-color-info-hover);
+    --ex-button-soft-bg: var(--ex-color-info-alpha-10);
     --ex-button-glow-color: var(--ex-color-info-alpha-40);
   }
 
@@ -358,10 +357,10 @@
     // 幽灵按钮保留可见的切角边框，避免与无边框文本按钮退化为同一种样式。
     --ex-button-bg: var(--ex-color-primary-alpha-05);
     --ex-button-bg-hover: var(--ex-color-primary-alpha-15);
-    --ex-button-bg-active: var(--ex-color-primary-alpha-20);
+    --ex-button-bg-active: var(--ex-color-primary-alpha-15);
     --ex-button-fg: var(--ex-color-text-secondary);
-    --ex-button-fg-hover: var(--ex-color-primary);
-    --ex-button-border: var(--ex-color-primary-alpha-40);
+    --ex-button-fg-hover: var(--ex-color-primary-hover);
+    --ex-button-border: var(--ex-color-border-control);
     --ex-button-border-hover: var(--ex-color-primary);
     --ex-button-accent: var(--ex-color-primary);
     --ex-button-soft-bg: var(--ex-color-primary-alpha-10);
@@ -371,7 +370,7 @@
   &--link {
     --ex-button-bg: transparent;
     --ex-button-bg-hover: var(--ex-color-primary-alpha-10);
-    --ex-button-bg-active: var(--ex-color-primary-alpha-20);
+    --ex-button-bg-active: var(--ex-color-primary-alpha-15);
     --ex-button-fg: var(--ex-color-primary);
     --ex-button-fg-hover: var(--ex-color-primary-hover);
     --ex-button-border: transparent;
@@ -403,7 +402,7 @@
   }
 
   &--plain:not(.ex-button--text):not(.ex-button--link):active:not(:disabled) {
-    color: var(--ex-button-accent);
+    color: var(--ex-button-soft-fg);
     background: var(--ex-button-soft-bg);
   }
 
@@ -541,17 +540,16 @@
     color: var(--ex-button-fg-hover);
     background: var(--ex-button-bg-hover);
     border-color: var(--ex-button-border-hover);
-    transform: translateY(-1px);
   }
 
   .ex-button--plain:hover:not(:disabled):not(.ex-button--loading) {
     --ex-button-bevel-color: var(--ex-button-accent);
-    color: var(--ex-button-accent);
+    color: var(--ex-button-soft-fg);
     background: var(--ex-button-soft-bg);
   }
 
   .ex-button--glow:hover:not(:disabled):not(.ex-button--loading) {
-    filter: drop-shadow(0 0 9px var(--ex-button-glow-color));
+    filter: drop-shadow(0 0 9px var(--ex-glow-color, var(--ex-button-glow-color)));
   }
 
   .ex-button--glow:hover:not(:disabled):not(.ex-button--loading)::before {
@@ -567,8 +565,16 @@
 
   .ex-button--glow.ex-button--text:hover,
   .ex-button--glow.ex-button--link:hover {
-    text-shadow: 0 0 10px var(--ex-button-glow-color);
+    text-shadow: 0 0 10px var(--ex-glow-color, var(--ex-button-glow-color));
   }
+}
+
+// 悬停与按下共用命中区域，同时满足两种状态时优先显示按下色。
+.ex-button:active:not(:disabled):not(.ex-button--loading) {
+  --ex-button-bevel-color: var(--ex-button-border-hover);
+  color: var(--ex-button-fg-hover);
+  background: var(--ex-button-bg-active);
+  border-color: var(--ex-button-border-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -576,11 +582,6 @@
   .ex-button::before,
   .ex-button__glitch {
     transition: none;
-  }
-
-  .ex-button:hover,
-  .ex-button:active {
-    transform: none;
   }
 
   .ex-button__loading-spinner {

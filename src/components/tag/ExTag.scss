@@ -2,8 +2,8 @@
 @use '../../styles/mixins' as *;
 
 @include b(tag) {
-  --ex-tag-color: var(--ex-color-neon-blue-500);
-  --ex-tag-hover-color: var(--ex-color-neon-blue-600);
+  --ex-tag-color: var(--ex-color-primary);
+  --ex-tag-hover-color: var(--ex-color-primary-hover);
   --ex-tag-default-text-color: var(--ex-tag-color);
   --ex-tag-default-bg-color: var(--ex-color-bg-surface);
   --ex-tag-default-border-color: var(--ex-tag-color);
@@ -107,33 +107,21 @@
   // --- Semantic Types ---
   @each $type in (primary, success, warning, danger, info) {
     @include m($type) {
-      @if $type == 'primary' {
-        --ex-tag-color: var(--ex-color-neon-blue-500);
-        --ex-tag-hover-color: var(--ex-color-neon-blue-600);
-      } @else if $type == 'danger' {
-        --ex-tag-color: var(--ex-color-error);
-        --ex-tag-hover-color: var(--ex-color-danger-hover);
-      } @else {
-        --ex-tag-color: var(--ex-color-#{$type});
-        --ex-tag-hover-color: var(--ex-color-#{$type}-hover);
-      }
+      --ex-tag-color: var(--ex-color-#{$type});
+      --ex-tag-hover-color: var(--ex-color-#{$type}-hover);
     }
   }
 
   // dark 与 type 使用组合选择器，确保运行时的两个独立 class 能正确匹配。
   @include m(dark) {
-    .ex-tag__close:hover {
-      background-color: var(--ex-color-black-alpha-20);
-    }
-
     @each $type in (primary, success, warning, danger, info) {
       &.ex-tag--#{$type} {
         --ex-tag-default-bg-color: var(--ex-tag-color);
         --ex-tag-default-border-color: var(--ex-tag-color);
-        --ex-tag-default-text-color: var(--ex-color-text-inverse);
+        --ex-tag-default-text-color: var(--ex-button-ink-on-bright);
         --ex-tag-hover-bg-color: var(--ex-tag-hover-color);
         --ex-tag-hover-border-color: var(--ex-tag-hover-color);
-        --ex-tag-hover-text-color: var(--ex-color-text-inverse);
+        --ex-tag-hover-text-color: var(--ex-button-ink-on-bright);
 
         @if $type == 'primary' {
           @include chamfer-glow('blue', 'sm');
@@ -203,7 +191,8 @@
     @include transition((background-color, color, box-shadow, transform));
 
     &:hover {
-      background-color: var(--ex-color-primary-alpha-20);
+      // 细轮廓沿用标签墨色，实心标签不会在关闭图标后再叠一层暗底。
+      box-shadow: inset 0 0 0 1px currentColor;
     }
 
     &:active {

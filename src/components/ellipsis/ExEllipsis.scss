@@ -118,7 +118,7 @@
     border: 1px solid var(--ex-color-neon-blue-500);
     border-radius: var(--ex-radius-base);
     outline: none;
-    box-shadow: 0 0 8px var(--ex-color-neon-blue-alpha-20);
+    box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
     touch-action: manipulation;
     transition:
       color var(--ex-motion-duration-base) var(--ex-motion-ease-out),
@@ -183,9 +183,9 @@
 
 @media (hover: hover) {
   .ex-ellipsis__btn:hover {
-    color: var(--ex-color-neon-pink-500);
-    border-color: var(--ex-color-neon-pink-500);
-    box-shadow: 0 0 12px var(--ex-color-neon-pink-alpha-30);
+    color: var(--ex-color-primary-hover);
+    border-color: var(--ex-color-primary-hover);
+    box-shadow: 0 0 12px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     transform: translateY(-1px);
   }
 
@@ -197,7 +197,7 @@
   .ex-ellipsis__inline-control:hover::before {
     background: var(--ex-color-primary-alpha-10);
     border-color: var(--ex-color-primary);
-    box-shadow: 0 0 10px var(--ex-color-primary-alpha-30);
+    box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 }
 

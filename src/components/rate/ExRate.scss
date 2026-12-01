@@ -103,11 +103,11 @@
       }
     }
 
-    // 交互效果 - ClutchZone 颜色反转（蓝 → 粉）
+    // 悬停增加主色光晕强度，与已选星形保持一致。
     &.is-interactive:hover {
       .ex-rate__icon--active {
         :deep(.ex-icon) {
-          @include optimized-neon-glow('pink', 'lg');
+          @include optimized-neon-glow('blue', 'lg');
         }
       }
     }
@@ -135,7 +135,7 @@
     font-weight: var(--ex-font-semibold);
     @include safe-transition(all);
     @include optimized-text-rendering;
-    text-shadow: 0 0 8px var(--ex-color-neon-blue-alpha-50);
+    text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
     letter-spacing: 0.5px; // 增加字间距，更有科技感
   }
 

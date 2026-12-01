@@ -9,7 +9,7 @@
   width: 100%;
   height: var(--ex-input-height-md, 40px);
   background: var(--ex-number-input-bg, var(--ex-color-bg-secondary));
-  border: 1px solid var(--ex-number-input-border-color, var(--ex-color-text-tertiary));
+  border: 1px solid var(--ex-number-input-border-color, var(--ex-color-border-control));
   border-radius: var(--ex-radius-md);
   @include transition(all);
 
@@ -18,7 +18,7 @@
     border-color: var(--ex-number-input-border-focus-color, var(--ex-color-primary));
     box-shadow:
       0 0 0 2px var(--ex-color-primary-alpha-20),
-      0 0 12px var(--ex-color-primary-alpha-30);
+      0 0 12px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     @include neon-glow('blue', 'md');
 
     // 聚焦时隐藏按钮的分隔线，避免视觉干扰
@@ -217,7 +217,7 @@
   // 赛博朋克悬停效果（移除垂直位移，防止点击加减时目标抖动）
   &:hover:not(:disabled) {
     background: var(--ex-number-input-button-hover-bg, var(--ex-color-primary-alpha-10));
-    color: var(--ex-color-primary);
+    color: var(--ex-color-primary-hover);
 
     &::before {
       content: '';
@@ -230,7 +230,7 @@
   }
 
   &:active:not(:disabled) {
-    background: var(--ex-color-primary-alpha-20);
+    background: var(--ex-color-primary-alpha-15);
     transform: translateY(0);
   }
 

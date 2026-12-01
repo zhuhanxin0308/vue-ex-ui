@@ -104,8 +104,8 @@
       transform: translateY(-2px) scale(1.05);
       border-color: var(--ex-color-primary);
       box-shadow:
-        0 8px 25px var(--ex-color-primary-alpha-20),
-        0 0 20px var(--ex-color-primary-alpha-30);
+        0 8px 25px var(--ex-glow-color, var(--ex-color-primary-alpha-20)),
+        0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     }
 
     &--icon.ex-avatar--clickable:hover {

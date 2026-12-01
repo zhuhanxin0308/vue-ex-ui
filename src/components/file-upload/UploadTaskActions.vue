@@ -70,7 +70,7 @@ const actions = computed(() => {
     overflow-wrap: anywhere;
     text-align: start;
     background: var(--ex-color-bg-surface);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-sm);
     cursor: pointer;
 

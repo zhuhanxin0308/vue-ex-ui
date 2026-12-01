@@ -285,7 +285,7 @@ describe('ExTypography', () => {
     });
 
     expect(wrapper.attributes('style')).toContain(
-      '--ex-typography-glow-color: var(--ex-color-primary)'
+      '--ex-typography-glow-color: var(--ex-glow-color, var(--ex-color-primary))'
     );
   });
 

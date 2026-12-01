@@ -87,7 +87,7 @@
     width: 3px;
     background: var(--ex-color-primary);
     border-radius: 0 var(--ex-radius-full) var(--ex-radius-full) 0;
-    box-shadow: 0 0 8px var(--ex-color-primary-alpha-40);
+    box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-40));
   }
 
   &--active &__action {

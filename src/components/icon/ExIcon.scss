@@ -85,7 +85,7 @@
   &:active:not(:disabled) {
     color: var(--ex-color-primary-active);
     transform: translateY(0);
-    filter: drop-shadow(0 1px 4px var(--ex-color-primary-alpha-20));
+    filter: drop-shadow(0 1px 4px var(--ex-glow-color, var(--ex-color-primary-alpha-20)));
   }
 }
 
@@ -93,7 +93,7 @@
   .ex-icon--clickable:hover:not(:disabled) {
     color: var(--ex-color-primary-hover);
     transform: translateY(-1px);
-    filter: drop-shadow(0 2px 8px var(--ex-color-primary-alpha-30));
+    filter: drop-shadow(0 2px 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
   }
 }
 

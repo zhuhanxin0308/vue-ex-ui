@@ -116,6 +116,10 @@
 .ex-list--hoverable .ex-list__item:not(.ex-list__item--disabled):hover .ex-list__item-surface {
   background: var(--ex-color-bg-hover);
   box-shadow: inset 3px 0 0 var(--ex-color-neon-blue-500);
+
+  .ex-list__item-extra {
+    color: var(--ex-color-text-secondary);
+  }
 }
 
 .ex-list__item-content {
@@ -146,7 +150,7 @@
   border: 2px solid var(--ex-color-neon-blue-500);
   border-radius: var(--ex-radius-full);
   object-fit: cover;
-  box-shadow: 0 0 6px var(--ex-color-neon-blue-alpha-30);
+  box-shadow: 0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
 }
 
 .ex-list__item-icon {

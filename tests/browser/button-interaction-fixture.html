@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>按钮按放与键盘验收</title>
+  </head>
+  <body>
+    <main
+      id="app"
+      style="padding: var(--ex-spacing-8)"
+    ></main>
+    <script type="module">
+      import { createApp, h, ref } from 'vue';
+      import ExButton from '../../src/components/button/ExButton.vue';
+      import ExConfigProvider from '../../src/components/config-provider/ExConfigProvider.vue';
+      import '../../src/styles/index.scss';
+
+      const params = new URLSearchParams(location.search);
+      const theme = params.get('theme');
+      const positioned = params.has('positioned');
+      document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'neon-blue';
+      createApp({
+        setup() {
+          const clicks = ref(0);
+          const content = () => [
+            h(
+              ExButton,
+              {
+                type: 'primary',
+                style: positioned ? { transform: 'translateX(200%)' } : undefined,
+                onClick: () => clicks.value++,
+              },
+              () => '保存'
+            ),
+            h('output', { style: { color: 'var(--ex-color-primary-active)' } }, clicks.value),
+          ];
+          return positioned ? () => h(ExConfigProvider, { animation: false }, content) : content;
+        },
+      }).mount('#app');
+    </script>
+  </body>
+</html>

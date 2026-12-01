@@ -230,7 +230,7 @@
   bottom: 0;
   left: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--ex-color-neon-blue-500), var(--ex-color-neon-pink-500));
+  background: linear-gradient(90deg, var(--ex-color-primary), var(--ex-color-primary-hover));
   border-radius: 2px;
   @include transition(all);
   @include neon-glow('blue', 'sm');
@@ -324,7 +324,7 @@
       background: linear-gradient(
         135deg,
         var(--ex-color-neon-blue-500),
-        var(--ex-color-neon-pink-500)
+        var(--ex-color-primary-hover)
       );
       color: var(--ex-button-ink-on-bright);
       @include neon-glow('blue', 'sm');

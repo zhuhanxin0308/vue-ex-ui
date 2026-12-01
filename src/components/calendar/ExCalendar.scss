@@ -3,7 +3,7 @@
 
 .ex-calendar {
   background: var(--ex-color-bg-secondary);
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-subtle);
   border-radius: var(--ex-radius-lg);
   padding: var(--ex-spacing-4);
   @include transition(all);
@@ -15,7 +15,7 @@
     justify-content: space-between;
     margin-bottom: var(--ex-spacing-4);
     padding-bottom: var(--ex-spacing-3);
-    border-bottom: 1px solid var(--ex-color-border-primary);
+    border-bottom: 1px solid var(--ex-color-border-subtle);
   }
 
   // 导航区域
@@ -34,7 +34,7 @@
     height: 36px;
     padding: 0;
     background: transparent;
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-base);
     color: var(--ex-color-text-secondary);
     cursor: pointer;
@@ -43,7 +43,7 @@
     &:hover {
       border-color: var(--ex-color-primary);
       background: var(--ex-color-primary-alpha-10);
-      color: var(--ex-color-primary);
+      color: var(--ex-color-primary-hover);
       @include neon-glow('blue', 'sm');
     }
 
@@ -108,18 +108,14 @@
     cursor: pointer;
     @include transition(all);
 
-    &:hover {
-      color: var(--ex-color-primary);
+    &:hover:not(&--active) {
+      color: var(--ex-color-primary-hover);
       background: var(--ex-color-primary-alpha-10);
     }
 
     &--active {
-      color: var(--ex-color-text-inverse);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-blue-500),
-        var(--ex-color-neon-pink-500)
-      );
+      color: var(--ex-button-ink-on-bright);
+      background: linear-gradient(135deg, var(--ex-color-primary), var(--ex-color-primary-hover));
       @include neon-glow('blue', 'sm');
     }
   }
@@ -127,11 +123,7 @@
   // 今天按钮
   &__today-btn {
     padding: var(--ex-spacing-2) var(--ex-spacing-4);
-    background: linear-gradient(
-      135deg,
-      var(--ex-color-neon-blue-500),
-      var(--ex-color-neon-pink-500)
-    );
+    background: linear-gradient(135deg, var(--ex-color-primary), var(--ex-color-primary-hover));
     border: none;
     border-radius: var(--ex-radius-base);
     color: var(--ex-color-text-inverse);
@@ -201,7 +193,7 @@
     text-align: left;
     padding: var(--ex-spacing-4);
     background: var(--ex-color-bg-tertiary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-left: 4px solid var(--ex-color-neon-blue-500);
     border-radius: var(--ex-radius-base);
     cursor: pointer;
@@ -311,7 +303,7 @@
     min-height: 100px;
     padding: var(--ex-spacing-2);
     background: var(--ex-color-bg-tertiary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-base);
     cursor: pointer;
     @include transition(all);
@@ -338,20 +330,16 @@
       background: var(--ex-color-primary-alpha-10);
 
       .ex-calendar__date-number {
-        color: var(--ex-color-primary);
+        color: var(--ex-color-primary-hover);
         font-weight: var(--ex-font-bold);
       }
     }
 
     // 选中
     &[aria-selected='true'] {
-      border-color: var(--ex-color-secondary);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-primary-alpha-20),
-        var(--ex-color-secondary-alpha-20)
-      );
-      @include neon-glow('pink', 'sm');
+      border-color: var(--ex-color-primary);
+      background: var(--ex-color-primary-alpha-15);
+      @include neon-glow('blue', 'sm');
 
       .ex-calendar__date-number {
         color: var(--ex-color-text-primary);
@@ -606,7 +594,7 @@
     text-align: initial;
     padding: var(--ex-spacing-3);
     background: var(--ex-color-bg-tertiary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-base);
     cursor: pointer;
     @include transition(all);

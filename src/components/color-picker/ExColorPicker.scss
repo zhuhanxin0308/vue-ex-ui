@@ -33,7 +33,7 @@
     color: var(--ex-color-text-primary);
     font: inherit;
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-md);
     cursor: pointer;
     transition:
@@ -135,7 +135,7 @@
   overscroll-behavior: contain;
   color: var(--ex-color-text-primary);
   background: var(--ex-color-bg-elevated);
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-subtle);
   border-radius: var(--ex-radius-md);
   box-shadow: var(--ex-shadow-lg);
   user-select: none;
@@ -239,7 +239,7 @@
     width: 14px;
     height: 14px;
     background: #fff;
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: 50%;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     transform: translate(-50%, -50%);
@@ -282,7 +282,7 @@
     font-size: var(--ex-text-sm);
     text-transform: uppercase;
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-sm);
 
     &:focus {
@@ -342,20 +342,20 @@
     &--text {
       color: var(--ex-color-text-secondary);
       background: none;
-      border-color: var(--ex-color-border-primary);
+      border-color: var(--ex-color-border-control);
 
       &:hover {
         color: var(--ex-color-text-primary);
-        border-color: var(--ex-color-primary-alpha-50);
+        border-color: var(--ex-color-border-hover);
       }
     }
 
     &--primary {
-      color: var(--ex-color-text-inverse);
+      color: var(--ex-button-ink-on-bright);
       background: var(--ex-color-primary);
 
       &:hover {
-        filter: brightness(1.1);
+        background: var(--ex-color-primary-hover);
       }
     }
   }

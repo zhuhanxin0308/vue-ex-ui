@@ -7,10 +7,11 @@
 // ============================================================================
 
 .ex-card {
-  --ex-card-border-color: var(--ex-color-border-primary);
+  --ex-card-border-color: var(--ex-color-border-subtle);
+  --ex-card-glow: var(--ex-glow-color, var(--ex-color-primary-alpha-30));
 
   position: relative;
-  background: var(--ex-color-bg-secondary);
+  background: var(--ex-color-bg-surface);
   border-radius: var(--ex-radius-none);
   overflow: hidden;
   @include chamfer(var(--ex-chamfer-md));
@@ -66,7 +67,7 @@
     border-color: var(--ex-color-primary-alpha-30);
     background: rgba(var(--ex-color-bg-tertiary-rgb), 0.32);
     backdrop-filter: blur(8px);
-    filter: drop-shadow(0 0 8px var(--ex-color-primary-alpha-20));
+    filter: drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-20)));
   }
 
   // 边框与 45° 斜切面描边补全（终端变体已占用 ::after 绘制状态指示灯）
@@ -105,7 +106,7 @@
   }
 
   &--shadow-neon {
-    filter: drop-shadow(0 0 6px var(--ex-color-primary-alpha-30));
+    filter: drop-shadow(0 0 6px var(--ex-card-glow));
   }
 
   // 可悬停
@@ -115,8 +116,7 @@
 
     &:hover:not(.ex-card--loading) {
       transform: translateY(-2px);
-      filter: component-var(card, filter-shadow-lg)
-        drop-shadow(0 0 8px var(--ex-color-primary-alpha-30));
+      filter: component-var(card, filter-shadow-lg) drop-shadow(0 0 8px var(--ex-card-glow));
 
       .ex-card__cover-image {
         transform: scale(1.05);
@@ -129,6 +129,7 @@
   }
 
   &--clickable {
+    --ex-card-border-color: var(--ex-color-border-control);
     cursor: pointer;
 
     .ex-card__cover,
@@ -162,158 +163,35 @@
   }
 
   // 类型变体
-  &--primary {
-    --ex-card-border-color: var(--ex-color-primary);
-    border-color: var(--ex-color-primary);
-    background: linear-gradient(
-      135deg,
-      var(--ex-color-primary-alpha-05),
-      var(--ex-color-bg-secondary)
-    );
-    @include transition((border-color, background-color, box-shadow, filter));
+  $tints: (
+    primary: primary,
+    success: success,
+    warning: warning,
+    danger: error,
+    info: info,
+  );
+  @each $type, $tint in $tints {
+    &--#{$type} {
+      --ex-card-border-color: var(--ex-color-#{$type});
+      --ex-card-glow: var(--ex-glow-color, var(--ex-color-#{$tint}-alpha-30));
+      background: linear-gradient(135deg, var(--ex-color-#{$tint}-alpha-05), transparent)
+        var(--ex-color-bg-surface);
 
-    .ex-card__header {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-primary-alpha-15),
-        var(--ex-color-primary-alpha-08)
-      );
-      border-bottom-color: var(--ex-color-primary);
-    }
+      .ex-card__header {
+        background: linear-gradient(135deg, var(--ex-color-#{$tint}-alpha-15), transparent)
+          var(--ex-color-bg-tertiary);
+        border-bottom-color: var(--ex-color-#{$type});
+      }
 
-    .ex-card__body {
-      border-left: 3px solid transparent;
-      border-image: linear-gradient(to bottom, var(--ex-color-primary), transparent) 1;
-    }
+      .ex-card__body {
+        border-left: 3px solid transparent;
+        border-image: linear-gradient(to bottom, var(--ex-color-#{$type}), transparent) 1;
+      }
 
-    &.ex-card--hoverable:hover:not(.ex-card--loading) {
-      --ex-card-border-color: var(--ex-color-secondary);
-      border-color: var(--ex-color-secondary);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-secondary-alpha-05),
-        var(--ex-color-bg-secondary)
-      );
-    }
-  }
-
-  &--success {
-    --ex-card-border-color: var(--ex-color-success);
-    border-color: var(--ex-color-success);
-    background: linear-gradient(
-      135deg,
-      var(--ex-color-success-alpha-05),
-      var(--ex-color-bg-secondary)
-    );
-    @include transition((border-color, background-color, box-shadow, filter));
-
-    .ex-card__header {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-success-alpha-15),
-        var(--ex-color-success-alpha-08)
-      );
-      border-bottom-color: var(--ex-color-success);
-    }
-
-    .ex-card__body {
-      border-left: 3px solid transparent;
-      border-image: linear-gradient(to bottom, var(--ex-color-success), transparent) 1;
-    }
-
-    &.ex-card--hoverable:hover:not(.ex-card--loading) {
-      --ex-card-border-color: var(--ex-color-primary);
-      border-color: var(--ex-color-primary);
-    }
-  }
-
-  &--warning {
-    --ex-card-border-color: var(--ex-color-warning);
-    border-color: var(--ex-color-warning);
-    background: linear-gradient(
-      135deg,
-      var(--ex-color-warning-alpha-05),
-      var(--ex-color-bg-secondary)
-    );
-    @include transition((border-color, background-color, box-shadow, filter));
-
-    .ex-card__header {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-warning-alpha-15),
-        var(--ex-color-warning-alpha-08)
-      );
-      border-bottom-color: var(--ex-color-warning);
-    }
-
-    .ex-card__body {
-      border-left: 3px solid transparent;
-      border-image: linear-gradient(to bottom, var(--ex-color-warning), transparent) 1;
-    }
-
-    &.ex-card--hoverable:hover:not(.ex-card--loading) {
-      --ex-card-border-color: var(--ex-color-secondary);
-      border-color: var(--ex-color-secondary);
-    }
-  }
-
-  &--danger {
-    --ex-card-border-color: var(--ex-color-danger);
-    border-color: var(--ex-color-danger);
-    background: linear-gradient(
-      135deg,
-      var(--ex-color-error-alpha-05),
-      var(--ex-color-bg-secondary)
-    );
-    @include transition((border-color, background-color, box-shadow, filter));
-
-    .ex-card__header {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-error-alpha-15),
-        var(--ex-color-error-alpha-08)
-      );
-      border-bottom-color: var(--ex-color-danger);
-    }
-
-    .ex-card__body {
-      border-left: 3px solid transparent;
-      border-image: linear-gradient(to bottom, var(--ex-color-danger), transparent) 1;
-    }
-
-    &.ex-card--hoverable:hover:not(.ex-card--loading) {
-      --ex-card-border-color: var(--ex-color-neon-blue-500);
-      border-color: var(--ex-color-neon-blue-500);
-    }
-  }
-
-  &--info {
-    --ex-card-border-color: var(--ex-color-info);
-    border-color: var(--ex-color-info);
-    background: linear-gradient(
-      135deg,
-      rgba(var(--ex-color-neon-blue-500-rgb), 0.03),
-      var(--ex-color-bg-secondary)
-    );
-    @include transition((border-color, background-color, box-shadow, filter));
-
-    .ex-card__header {
-      background: linear-gradient(
-        135deg,
-        rgba(var(--ex-color-neon-blue-500-rgb), 0.15),
-        rgba(var(--ex-color-neon-blue-500-rgb), 0.08)
-      );
-      border-bottom-color: var(--ex-color-info);
-    }
-
-    .ex-card__body {
-      border-left: 3px solid transparent;
-      border-image: linear-gradient(to bottom, var(--ex-color-info), transparent) 1;
-    }
-
-    &.ex-card--hoverable:hover:not(.ex-card--loading) {
-      --ex-card-border-color: var(--ex-color-neon-pink-500);
-      border-color: var(--ex-color-neon-pink-500);
+      // 点击监听器也会创建主操作按钮，无需同时设置 hoverable 才能获得语义反馈。
+      &:is(.ex-card--hoverable, .ex-card--clickable):hover:not(.ex-card--loading) {
+        --ex-card-border-color: var(--ex-color-#{$type}-hover);
+      }
     }
   }
 
@@ -356,7 +234,7 @@
   &:focus-visible {
     outline: 2px solid var(--ex-color-border-focus);
     outline-offset: -2px;
-    box-shadow: inset 0 0 8px var(--ex-color-primary-alpha-30);
+    box-shadow: inset 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 
   &:disabled {
@@ -406,8 +284,8 @@
 // 卡片头部
 .ex-card__header {
   padding: var(--ex-spacing-4) var(--ex-spacing-6);
-  background: var(--ex-color-bg-elevated);
-  border-bottom: 1px solid var(--ex-color-border-primary);
+  background: var(--ex-color-bg-tertiary);
+  border-bottom: 1px solid var(--ex-color-border-subtle);
   @include transition((background-color, border-color, color));
 }
 
@@ -422,8 +300,8 @@
 // 卡片底部
 .ex-card__footer {
   padding: var(--ex-spacing-4) var(--ex-spacing-6);
-  background: var(--ex-color-bg-elevated);
-  border-top: 1px solid var(--ex-color-border-primary);
+  background: var(--ex-color-bg-tertiary);
+  border-top: 1px solid var(--ex-color-border-subtle);
 }
 
 // 操作按钮区域

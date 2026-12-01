@@ -30,7 +30,8 @@
     height: 100%;
     overflow: hidden;
     background: var(--ex-loading-bar-color, var(--ex-loading-bar-state-background));
-    box-shadow: 0 0 10px var(--ex-loading-bar-color, var(--ex-loading-bar-state-glow));
+    box-shadow: 0 0 10px
+      var(--ex-glow-color, var(--ex-loading-bar-color, var(--ex-loading-bar-state-glow)));
     transform: scaleX(var(--ex-loading-bar-progress, 0));
     transform-origin: left center;
     transition: transform var(--ex-motion-duration-base, 200ms) var(--ex-motion-ease-out, ease-out);

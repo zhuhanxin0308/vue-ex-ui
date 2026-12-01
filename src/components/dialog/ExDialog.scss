@@ -116,7 +116,7 @@
     --ex-dialog-border-color: var(--ex-color-neon-blue-500);
     border-color: var(--ex-color-neon-blue-500);
     filter: drop-shadow(0 18px 40px var(--ex-color-black-alpha-40))
-      drop-shadow(0 0 8px var(--ex-color-neon-blue-alpha-30));
+      drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
 
     .ex-dialog__header {
       background: linear-gradient(135deg, var(--ex-color-neon-blue-alpha-10), transparent);
@@ -249,7 +249,7 @@
   height: 32px;
   padding: 0;
   background: transparent;
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-control);
   border-radius: var(--ex-radius-base);
   color: var(--ex-color-text-secondary);
   cursor: pointer;
@@ -257,10 +257,10 @@
   @include transition(all);
 
   &:hover {
-    background: var(--ex-color-neon-pink-500);
-    border-color: var(--ex-color-neon-pink-500);
+    background: var(--ex-color-primary-hover);
+    border-color: var(--ex-color-primary-hover);
     color: var(--ex-button-ink-on-bright);
-    @include neon-glow('pink', 'sm');
+    @include neon-glow('blue', 'sm');
   }
 
   &:active {
@@ -268,9 +268,9 @@
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ex-color-primary);
+    outline: 2px solid var(--ex-color-border-focus);
     outline-offset: 2px;
-    @include neon-glow('pink', 'md');
+    @include neon-glow('blue', 'md');
   }
 
   img,

@@ -173,9 +173,10 @@ const computedStyle = computed<CSSProperties>(() => {
   if (props.gradient) {
     (style as Record<string, string>)['--ex-typography-gradient'] = DEFAULT_TEXT_GRADIENT;
 
-    // 渐变文本的 color 是透明的，显式提供发光颜色才能让 gradient + glow 同时可见。
+    // 渐变文本透明时仍提供发光颜色，并让亮色主题收敛阴影。
     if (props.glow) {
-      (style as Record<string, string>)['--ex-typography-glow-color'] = 'var(--ex-color-primary)';
+      (style as Record<string, string>)['--ex-typography-glow-color'] =
+        'var(--ex-glow-color, var(--ex-color-primary))';
     }
   }
 

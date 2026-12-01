@@ -199,110 +199,34 @@
   // ============================================================================
 
   &--filled .ex-alert__close:hover {
-    background: var(--ex-color-black-alpha-15);
+    background: transparent;
+    outline: 1px solid currentColor;
   }
 
-  &--success {
-    --ex-alert-border-color: var(--ex-color-success);
+  @each $type, $interaction in (success: success, info: info, warning: warning, error: danger) {
+    &--#{$type} {
+      --ex-alert-border-color: var(--ex-color-#{$type});
+      --ex-alert-glow: var(--ex-glow-color, var(--ex-color-#{$type}-alpha-30));
+      color: var(--ex-color-#{$interaction}-hover);
 
-    &.ex-alert--standard {
-      background: rgba(var(--ex-color-success-rgb), 0.1);
-      border-color: var(--ex-color-success);
-      color: var(--ex-color-success);
-      filter: drop-shadow(0 0 6px var(--ex-color-success-alpha-30));
-    }
+      &.ex-alert--standard {
+        background: var(--ex-color-#{$type}-alpha-10);
+        filter: drop-shadow(0 0 6px var(--ex-alert-glow));
+      }
 
-    &.ex-alert--filled {
-      background: linear-gradient(135deg, var(--ex-color-success), var(--ex-color-success-hover));
-      border-color: var(--ex-color-success);
-      color: var(--ex-color-text-inverse);
-      filter: drop-shadow(0 0 10px var(--ex-color-success-alpha-30));
-    }
+      &.ex-alert--filled {
+        color: var(--ex-button-ink-on-bright);
+        background: linear-gradient(
+          135deg,
+          var(--ex-color-#{$type}),
+          var(--ex-color-#{$interaction}-hover)
+        );
+        filter: drop-shadow(0 0 10px var(--ex-alert-glow));
+      }
 
-    &.ex-alert--outlined {
-      background: transparent;
-      border-color: var(--ex-color-success);
-      color: var(--ex-color-success);
-    }
-  }
-
-  &--info {
-    --ex-alert-border-color: var(--ex-color-neon-blue-500);
-
-    &.ex-alert--standard {
-      background: rgba(var(--ex-color-neon-blue-500-rgb), 0.1);
-      border-color: var(--ex-color-neon-blue-500);
-      color: var(--ex-color-neon-blue-500);
-      @include chamfer-glow('blue', 'sm');
-    }
-
-    &.ex-alert--filled {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-blue-500),
-        var(--ex-color-neon-blue-600)
-      );
-      border-color: var(--ex-color-neon-blue-500);
-      color: var(--ex-color-text-inverse);
-      @include chamfer-glow('blue', 'md');
-    }
-
-    &.ex-alert--outlined {
-      background: transparent;
-      border-color: var(--ex-color-neon-blue-500);
-      color: var(--ex-color-neon-blue-500);
-    }
-  }
-
-  &--warning {
-    --ex-alert-border-color: var(--ex-color-warning);
-
-    &.ex-alert--standard {
-      background: rgba(var(--ex-color-warning-rgb), 0.1);
-      border-color: var(--ex-color-warning);
-      color: var(--ex-color-warning);
-      filter: drop-shadow(0 0 6px rgba(var(--ex-color-warning-rgb), 0.25));
-    }
-
-    &.ex-alert--filled {
-      background: linear-gradient(135deg, var(--ex-color-warning), var(--ex-color-warning));
-      border-color: var(--ex-color-warning);
-      color: var(--ex-color-text-inverse);
-      filter: drop-shadow(0 0 10px rgba(var(--ex-color-warning-rgb), 0.35));
-    }
-
-    &.ex-alert--outlined {
-      background: transparent;
-      border-color: var(--ex-color-warning);
-      color: var(--ex-color-warning);
-    }
-  }
-
-  &--error {
-    --ex-alert-border-color: var(--ex-color-neon-pink-500);
-
-    &.ex-alert--standard {
-      background: rgba(var(--ex-color-neon-pink-500-rgb), 0.1);
-      border-color: var(--ex-color-neon-pink-500);
-      color: var(--ex-color-neon-pink-500);
-      @include chamfer-glow('pink', 'sm');
-    }
-
-    &.ex-alert--filled {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-pink-500),
-        var(--ex-color-neon-pink-600)
-      );
-      border-color: var(--ex-color-neon-pink-500);
-      color: var(--ex-color-text-inverse);
-      @include chamfer-glow('pink', 'md');
-    }
-
-    &.ex-alert--outlined {
-      background: transparent;
-      border-color: var(--ex-color-neon-pink-500);
-      color: var(--ex-color-neon-pink-500);
+      &.ex-alert--outlined {
+        background: transparent;
+      }
     }
   }
 

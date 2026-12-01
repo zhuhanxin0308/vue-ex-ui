@@ -29,7 +29,7 @@
       border-radius: var(--ex-radius-full);
       transition: width var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
       overflow: hidden;
-      box-shadow: 0 0 10px var(--ex-color-primary-alpha-50);
+      box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
     }
 
     .ex-progress__glow {
@@ -104,7 +104,7 @@
     .ex-progress__icon-image {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 4px currentColor);
+      filter: drop-shadow(0 0 4px var(--ex-glow-color, currentColor));
     }
   }
 
@@ -127,7 +127,7 @@
         var(--ex-color-success) 0%,
         var(--ex-color-success-hover) 100%
       );
-      box-shadow: 0 0 10px var(--ex-color-success-alpha-50);
+      box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-success-alpha-50));
     }
 
     .ex-progress__icon {
@@ -138,7 +138,7 @@
   &--exception {
     .ex-progress__bar {
       background: linear-gradient(135deg, var(--ex-color-danger) 0%, var(--ex-color-error) 100%);
-      box-shadow: 0 0 10px var(--ex-color-error-alpha-50);
+      box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-error-alpha-50));
     }
 
     .ex-progress__icon {
@@ -153,7 +153,7 @@
         var(--ex-color-warning) 0%,
         var(--ex-color-warning-hover) 100%
       );
-      box-shadow: 0 0 10px var(--ex-color-warning-alpha-50);
+      box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-warning-alpha-50));
     }
 
     .ex-progress__icon {
@@ -191,7 +191,7 @@
     transition:
       stroke-dashoffset 0.6s ease,
       stroke-dasharray 0.6s ease;
-    filter: drop-shadow(0 0 8px currentColor);
+    filter: drop-shadow(0 0 8px var(--ex-glow-color, currentColor));
   }
 
   .ex-progress__circle-text {
@@ -224,7 +224,7 @@
     img {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 4px currentColor);
+      filter: drop-shadow(0 0 4px var(--ex-glow-color, currentColor));
     }
   }
 
@@ -293,7 +293,8 @@
   }
 
   .ex-progress__wave-circle-border {
-    filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 3px currentColor);
+    filter: drop-shadow(0 0 8px var(--ex-glow-color, currentColor))
+      drop-shadow(0 0 3px var(--ex-glow-color, currentColor));
   }
 
   .ex-progress__wave-circle-text {

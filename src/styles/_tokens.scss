@@ -33,7 +33,7 @@ $colors: (
   neon-blue-500: #29abe2,
   // 主霓虹蓝（= --ex-color-primary）
   neon-blue-600: #0f7ae5,
-  // = --ex-color-primary-hover
+  // 固定装饰色阶，交互反馈使用主题的 primary-hover
   neon-blue-700: #0c66c2,
   neon-blue-800: #0a539e,
   neon-blue-900: #08427d,
@@ -82,11 +82,11 @@ $colors: (
   // 成功 - 绿色
   warning: #f59e0b,
   // 警告 - 橙色
-  error: #ef4444,
+  error: #f45b5b,
   // 错误 - 红色
-  danger: #ef4444,
+  danger: #f45b5b,
   // 危险 - 红色 (与 error 相同)
-  info: #3b82f6,
+  info: #29abe2,
 
   // 信息 - 蓝色
   // 边框颜色（与默认主题对齐）
@@ -96,9 +96,9 @@ $colors: (
   // 次级边框
   border-focus: #29abe2,
   // 聚焦边框 - 霓虹蓝
-  border-hover: #ff3bd1,
+  border-hover: #3bbdf7,
 
-  // 悬停边框 - 霓虹粉
+  // 悬停边框 - 提亮的霓虹蓝
   // 阴影颜色
   shadow-neon-blue: rgba(41, 171, 226, 0.3),
   shadow-neon-pink: rgba(255, 59, 209, 0.3),
