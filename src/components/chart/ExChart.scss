@@ -5,7 +5,7 @@
   position: relative;
   display: block;
   background: var(--ex-color-bg-surface);
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-subtle);
   border-radius: var(--ex-radius-lg);
   overflow: visible; // 改为 visible 以避免 tooltip 被裁剪
   @include transition((background-color, border-color, box-shadow));
@@ -22,10 +22,10 @@
 
   // 霓虹发光效果
   &--neon {
-    box-shadow: 0 0 20px var(--ex-color-primary-alpha-10);
+    box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-10));
 
     &:hover {
-      box-shadow: 0 0 30px var(--ex-color-primary-alpha-20);
+      box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
     }
   }
 
@@ -34,17 +34,12 @@
     border-color: var(--ex-color-primary-alpha-30);
 
     &.ex-chart--neon {
-      box-shadow: 0 0 20px var(--ex-color-primary-alpha-20);
+      box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
 
       &:hover {
-        box-shadow: 0 0 30px var(--ex-color-primary-alpha-30);
+        box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
       }
     }
-  }
-
-  &--light {
-    background: var(--ex-color-white);
-    border-color: var(--ex-color-border-primary);
   }
 
   // 尺寸样式

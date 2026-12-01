@@ -22,7 +22,7 @@
     height: 8px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--ex-color-primary), var(--ex-color-secondary));
-    box-shadow: 0 0 10px rgba(var(--ex-color-neon-blue-500-rgb), 0.5);
+    box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
     transition: top var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
   }
 

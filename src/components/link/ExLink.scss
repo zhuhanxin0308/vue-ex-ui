@@ -61,14 +61,10 @@
 
   &--default {
     color: var(--ex-color-text-primary);
-
-    &:not(.ex-link--disabled):active {
-      color: var(--ex-color-neon-pink-500);
-    }
   }
 
   &--primary {
-    color: var(--ex-color-neon-blue-500);
+    color: var(--ex-color-primary);
     @include optimized-neon-glow('blue', 'sm');
 
     &:not(.ex-link--disabled):active {
@@ -144,7 +140,7 @@
 
   &:focus-visible {
     border-radius: var(--ex-radius-sm);
-    outline: 2px solid var(--ex-color-neon-blue-500);
+    outline: 2px solid var(--ex-color-border-focus);
     outline-offset: 4px;
     box-shadow: 0 0 0 4px var(--ex-color-neon-blue-alpha-20);
   }
@@ -162,40 +158,51 @@
 // 只有具备真实悬停能力的设备才启用悬停颜色、发光和位移，避免触摸设备粘滞状态。
 @media (hover: hover) and (pointer: fine) {
   .ex-link--default:not(.ex-link--disabled):hover {
-    color: var(--ex-color-neon-blue-500);
-    text-shadow: 0 0 8px var(--ex-color-neon-blue-alpha-30);
+    color: var(--ex-color-primary-hover);
+    text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 
   .ex-link--primary:not(.ex-link--disabled):hover {
-    color: var(--ex-color-neon-pink-500);
+    color: var(--ex-color-primary-hover);
     transform: translateY(-1px);
-    @include optimized-neon-glow('pink', 'md');
+    @include optimized-neon-glow('blue', 'md');
   }
 
   .ex-link--success:not(.ex-link--disabled):hover {
     color: var(--ex-color-success-hover);
-    text-shadow: 0 0 8px var(--ex-color-success-alpha-30);
+    text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-success-alpha-30));
   }
 
   .ex-link--warning:not(.ex-link--disabled):hover {
     color: var(--ex-color-warning-hover);
-    text-shadow: 0 0 8px var(--ex-color-warning-alpha-30);
+    text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-warning-alpha-30));
   }
 
   .ex-link--danger:not(.ex-link--disabled):hover {
     color: var(--ex-color-danger-hover);
-    text-shadow: 0 0 8px var(--ex-color-error-alpha-30);
+    text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-error-alpha-30));
   }
 
   .ex-link--info:not(.ex-link--disabled):hover {
     color: var(--ex-color-info-hover);
-    text-shadow: 0 0 8px var(--ex-color-info-alpha-30);
+    text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-info-alpha-30));
   }
 
   .ex-link--external:not(.ex-link--disabled):hover .ex-link__external-icon {
     opacity: 1;
     transform: translate(2px, -2px);
   }
+}
+
+// 触摸和鼠标按下时使用相同的文字反馈，并在指针仍悬停时优先应用。
+@each $type in (primary, success, warning, danger, info) {
+  .ex-link--#{$type}:not(.ex-link--disabled):active {
+    color: var(--ex-color-#{$type}-active);
+  }
+}
+
+.ex-link--default:not(.ex-link--disabled):active {
+  color: var(--ex-color-primary-active);
 }
 
 // 减少动态效果必须覆盖更具体的 hover 规则，确保用户偏好始终优先。

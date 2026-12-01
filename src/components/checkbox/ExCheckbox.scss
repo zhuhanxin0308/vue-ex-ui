@@ -68,7 +68,7 @@
     flex-shrink: 0;
     width: var(--ex-checkbox-box-size-md);
     height: var(--ex-checkbox-box-size-md);
-    border: var(--ex-checkbox-box-border-width) solid var(--ex-color-text-tertiary);
+    border: var(--ex-checkbox-box-border-width) solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-sm);
     background: transparent;
     @include safe-transition(all);
@@ -88,39 +88,20 @@
     // 选中状态的图标
     .ex-checkbox__check-icon,
     .ex-checkbox__indeterminate-icon {
-      color: var(--ex-color-text-inverse);
+      color: var(--ex-button-ink-on-bright);
       @include safe-transition(all, var(--ex-motion-duration-fast));
     }
 
-    // 选中状- 霓虹蓝渐
-    &--checked {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-blue-500),
-        var(--ex-color-neon-blue-600)
-      );
-      border-color: var(--ex-color-neon-blue-500);
+    // 选中与半选由图标区分，两者共用主色。
+    &--checked,
+    &--indeterminate {
+      background: linear-gradient(135deg, var(--ex-color-primary), var(--ex-color-primary-hover));
+      border-color: var(--ex-color-primary);
       @include optimized-neon-glow('blue', 'sm');
 
       &::before {
         opacity: 1;
         @include optimized-neon-glow('blue', 'md');
-      }
-    }
-
-    // 中间状- 霓虹粉渐
-    &--indeterminate {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-pink-500),
-        var(--ex-color-neon-pink-600)
-      );
-      border-color: var(--ex-color-neon-pink-500);
-      @include optimized-neon-glow('pink', 'sm');
-
-      &::before {
-        opacity: 1;
-        @include optimized-neon-glow('pink', 'md');
       }
     }
 
@@ -252,6 +233,7 @@
   // ============================================================================
 
   &--error {
+    --ex-checkbox-hover-color: var(--ex-color-danger-hover);
     .ex-checkbox__box {
       border-color: var(--ex-color-error);
 
@@ -267,23 +249,25 @@
   }
 
   &--success {
+    --ex-checkbox-hover-color: var(--ex-color-success-hover);
     .ex-checkbox__box {
       &.ex-checkbox__box--checked,
       &.ex-checkbox__box--indeterminate {
-        background: linear-gradient(135deg, var(--ex-color-success), var(--ex-color-success-mid));
+        background: linear-gradient(135deg, var(--ex-color-success), var(--ex-color-success-hover));
         border-color: var(--ex-color-success);
-        box-shadow: 0 0 10px var(--ex-color-success-alpha-30);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-success-alpha-30));
       }
     }
   }
 
   &--warning {
+    --ex-checkbox-hover-color: var(--ex-color-warning-hover);
     .ex-checkbox__box {
       &.ex-checkbox__box--checked,
       &.ex-checkbox__box--indeterminate {
         background: linear-gradient(135deg, var(--ex-color-warning), var(--ex-color-warning));
         border-color: var(--ex-color-warning);
-        box-shadow: 0 0 10px var(--ex-color-warning-alpha-30);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-warning-alpha-30));
       }
     }
   }
@@ -301,25 +285,21 @@
     @include hover-capable {
       .ex-checkbox__wrapper:hover {
         .ex-checkbox__box {
-          border-color: var(--ex-color-neon-pink-400);
+          border-color: var(--ex-checkbox-hover-color, var(--ex-color-primary-hover));
           transform: scale(1.05);
 
           &:not(.ex-checkbox__box--checked):not(.ex-checkbox__box--indeterminate) {
-            background: rgba(var(--ex-color-neon-pink-500-rgb), 0.05);
-            @include optimized-neon-glow('pink', 'sm');
+            @include optimized-neon-glow('blue', 'sm');
           }
 
-          &.ex-checkbox__box--checked {
-            @include optimized-neon-glow('blue', 'md');
-          }
-
+          &.ex-checkbox__box--checked,
           &.ex-checkbox__box--indeterminate {
-            @include optimized-neon-glow('pink', 'md');
+            @include optimized-neon-glow('blue', 'md');
           }
         }
 
         .ex-checkbox__label-text {
-          color: var(--ex-color-neon-pink-400);
+          color: var(--ex-checkbox-hover-color, var(--ex-color-primary-hover));
         }
       }
     }

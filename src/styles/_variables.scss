@@ -92,16 +92,6 @@
   }
 }
 
-// 高对比度偏好
-@media (prefers-contrast: more) {
-  :where([data-theme='neon-blue'], [data-theme='light'], .ex-app, .ex-config-provider) {
-    --ex-color-border-primary: var(--ex-color-text-primary);
-    --ex-shadow-neon-sm: 0 0 0 2px var(--ex-color-primary);
-    --ex-shadow-neon-md: 0 0 0 3px var(--ex-color-primary);
-  }
-}
-
-// 暗色主题偏好
 // ============================================================================
 // 响应式变量 (Responsive Variables)
 // ============================================================================

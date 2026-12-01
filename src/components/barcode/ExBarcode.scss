@@ -34,17 +34,17 @@
     background: var(--ex-color-bg-primary);
     border: 1px solid var(--ex-color-primary);
     box-shadow:
-      0 0 10px var(--ex-color-primary-alpha-30),
-      inset 0 0 10px var(--ex-color-primary-alpha-10);
+      0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-30)),
+      inset 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-10));
 
     .ex-barcode__svg {
-      filter: drop-shadow(0 0 2px var(--ex-color-primary-alpha-50));
+      filter: drop-shadow(0 0 2px var(--ex-glow-color, var(--ex-color-primary-alpha-50)));
     }
 
     &:hover {
       box-shadow:
-        0 0 15px var(--ex-color-primary-alpha-40),
-        inset 0 0 15px var(--ex-color-primary-alpha-15);
+        0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-40)),
+        inset 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-15));
     }
   }
 
@@ -153,8 +153,8 @@
 
     &.ex-barcode--neon {
       box-shadow:
-        0 0 10px var(--ex-color-error-alpha-30),
-        inset 0 0 10px var(--ex-color-error-alpha-10);
+        0 0 10px var(--ex-glow-color, var(--ex-color-error-alpha-30)),
+        inset 0 0 10px var(--ex-glow-color, var(--ex-color-error-alpha-10));
     }
   }
 

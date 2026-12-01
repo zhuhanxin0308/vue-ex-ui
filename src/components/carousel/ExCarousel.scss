@@ -129,7 +129,7 @@
     &:hover:not(&--disabled) {
       background: var(--ex-color-bg-hover);
       border-color: var(--ex-color-neon-blue-500);
-      box-shadow: 0 0 20px rgba(var(--ex-color-neon-blue-500-rgb), 0.4);
+      box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-40));
       transform: translateY(-50%) scale(1.1);
     }
 
@@ -256,14 +256,14 @@
     &:hover {
       .ex-carousel__indicator-dot {
         background: var(--ex-color-neon-blue-400);
-        box-shadow: 0 0 10px rgba(var(--ex-color-neon-blue-500-rgb), 0.5);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
       }
     }
 
     &--active {
       .ex-carousel__indicator-dot {
         background: var(--ex-color-neon-blue-500);
-        box-shadow: 0 0 15px rgba(var(--ex-color-neon-blue-500-rgb), 0.6);
+        box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-60));
         transform: scale(1.2);
       }
     }

@@ -1,6 +1,5 @@
 import { equalValueSnapshot } from '../../utils/value-snapshot';
 import { deepMerge } from '../../utils';
-import type { Theme } from '../../types/theme';
 import { getNeonGlowStyles } from './utils';
 import type { ChartOption } from './types';
 
@@ -9,7 +8,7 @@ type Style = Record<string, unknown>;
 export interface ChartThemeStyle {
   base: Style;
   controls: Style;
-  neonGlow?: Theme;
+  neonGlow?: string;
 }
 
 const asStyle = (value: unknown): Style =>
@@ -26,7 +25,7 @@ const defaultSubtype: Record<string, string | undefined> = { legend: 'plain', da
 export function snapshotChartThemeOptions(
   explicit: ChartOption,
   layout: ChartOption,
-  generatedGlow?: Theme
+  generatedGlow?: string
 ): ChartOption {
   const snapshot = { ...explicit };
   for (const key of themedComponents) {

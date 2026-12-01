@@ -16,6 +16,12 @@ it('控件补齐局部样式，工具功能保留调用方声明的集合', () =
 });
 
 describe('图表坐标轴主题', () => {
+  it('显式系列色板优先，清除自定义色板时仍可生成主题', () => {
+    const custom = ['#226688', '#aa2266'];
+    expect(getChartTheme('light', { series: custom })).toHaveProperty('color', custom);
+    expect(getChartTheme('light', { series: undefined })).toEqual(getChartTheme('light'));
+  });
+
   it.each(['light', 'neon-blue'] as const)('%s 的全部坐标轴、图例与网格使用主题色', theme => {
     const result = getChartTheme(theme, {
       text: '#123456',

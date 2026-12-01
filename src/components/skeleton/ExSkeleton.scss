@@ -336,12 +336,12 @@
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 10px var(--ex-color-neon-blue-alpha-20);
+    box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-20));
   }
 
   50% {
     opacity: 0.6;
-    box-shadow: 0 0 20px var(--ex-color-neon-pink-alpha-30);
+    box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-neon-pink-alpha-30));
   }
 }
 

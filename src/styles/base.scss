@@ -203,7 +203,7 @@ $manual-animation-boundary: ':not(:is(#{$manual-animation-root} [data-ex-provide
   .ex-cyber-glitch {
     animation: none;
     text-shadow:
-      -1px 0 var(--ex-color-cyber-magenta),
-      1px 0 var(--ex-color-cyber-cyan);
+      -1px 0 var(--ex-glow-color, var(--ex-color-cyber-magenta)),
+      1px 0 var(--ex-glow-color, var(--ex-color-cyber-cyan));
   }
 }

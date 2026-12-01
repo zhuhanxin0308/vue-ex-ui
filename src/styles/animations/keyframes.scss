@@ -5,12 +5,12 @@
 @keyframes ex-glow {
   0%,
   100% {
-    text-shadow: 0 0 5px currentColor;
+    text-shadow: 0 0 5px var(--ex-glow-color, currentColor);
   }
   50% {
     text-shadow:
-      0 0 20px currentColor,
-      0 0 30px currentColor;
+      0 0 20px var(--ex-glow-color, currentColor),
+      0 0 30px var(--ex-glow-color, currentColor);
   }
 }
 
@@ -176,14 +176,14 @@
   0%,
   100% {
     box-shadow:
-      0 0 5px var(--ex-color-neon-blue-500),
-      0 0 10px var(--ex-color-neon-blue-500);
+      0 0 5px var(--ex-glow-color, var(--ex-color-neon-blue-500)),
+      0 0 10px var(--ex-glow-color, var(--ex-color-neon-blue-500));
   }
   50% {
     box-shadow:
-      0 0 10px var(--ex-color-neon-blue-500),
-      0 0 20px var(--ex-color-neon-blue-500),
-      0 0 30px var(--ex-color-neon-blue-500);
+      0 0 10px var(--ex-glow-color, var(--ex-color-neon-blue-500)),
+      0 0 20px var(--ex-glow-color, var(--ex-color-neon-blue-500)),
+      0 0 30px var(--ex-glow-color, var(--ex-color-neon-blue-500));
   }
 }
 
@@ -290,14 +290,14 @@
   93% {
     transform: translate3d(-1px, 0, 0) skewX(-1deg);
     text-shadow:
-      -1px 0 var(--ex-color-cyber-magenta),
-      1px 0 var(--ex-color-cyber-cyan);
+      -1px 0 var(--ex-glow-color, var(--ex-color-cyber-magenta)),
+      1px 0 var(--ex-glow-color, var(--ex-color-cyber-cyan));
   }
 
   94% {
     transform: translate3d(1px, 0, 0) skewX(1deg);
     text-shadow:
-      1px 0 var(--ex-color-cyber-magenta),
-      -1px 0 var(--ex-color-cyber-cyan);
+      1px 0 var(--ex-glow-color, var(--ex-color-cyber-magenta)),
+      -1px 0 var(--ex-glow-color, var(--ex-color-cyber-cyan));
   }
 }

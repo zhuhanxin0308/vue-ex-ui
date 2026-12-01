@@ -23,8 +23,8 @@
         z-index: calc(var(--ex-avatar-z-index, 10) + 1);
         transform: translateY(-2px) scale(1.05);
         box-shadow:
-          0 8px 25px var(--ex-color-primary-alpha-20),
-          0 0 20px var(--ex-color-primary-alpha-30);
+          0 8px 25px var(--ex-glow-color, var(--ex-color-primary-alpha-20)),
+          0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
       }
     }
   }
@@ -69,8 +69,8 @@
       &:hover {
         transform: translateY(-2px) scale(1.05);
         box-shadow:
-          0 8px 25px var(--ex-color-accent-alpha-20),
-          0 0 20px var(--ex-color-accent-alpha-30);
+          0 8px 25px var(--ex-glow-color, var(--ex-color-accent-alpha-20)),
+          0 0 20px var(--ex-glow-color, var(--ex-color-accent-alpha-30));
 
         .ex-avatar {
           background: var(--ex-color-bg-tertiary);

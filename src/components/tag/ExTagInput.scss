@@ -36,7 +36,7 @@
         color: var(--ex-color-neon-blue-500);
         border-color: var(--ex-color-neon-blue-500);
         background: var(--ex-color-bg-hover);
-        box-shadow: 0 0 10px var(--ex-color-primary-alpha-20);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
       }
     }
 
@@ -95,7 +95,7 @@
     height: var(--ex-tag-height-md);
     padding: 0 var(--ex-tag-padding-x-md);
     background: var(--ex-color-bg-secondary);
-    border: 1px dashed var(--ex-color-border-primary);
+    border: 1px dashed var(--ex-color-border-control);
     border-radius: var(--ex-tag-radius);
     color: inherit;
     font-size: var(--ex-tag-font-size-md);
@@ -132,7 +132,7 @@
     height: var(--ex-tag-input-action-size);
     padding: 0 var(--ex-spacing-2);
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-sm);
     color: var(--ex-color-text-primary);
     font-size: var(--ex-text-sm);
@@ -207,12 +207,12 @@
     }
 
     &--confirm {
-      color: var(--ex-color-success);
+      color: var(--ex-color-success-hover);
       background: var(--ex-color-success-alpha-10);
 
       &:hover {
         background: var(--ex-color-success-alpha-20);
-        box-shadow: 0 0 8px var(--ex-color-success-alpha-40);
+        box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-success-alpha-40));
       }
     }
 
@@ -221,9 +221,9 @@
       background: var(--ex-color-white-alpha-05);
 
       &:hover {
-        color: var(--ex-color-error);
+        color: var(--ex-color-danger-hover);
         background: var(--ex-color-error-alpha-10);
-        box-shadow: 0 0 8px var(--ex-color-error-alpha-40);
+        box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-error-alpha-40));
       }
     }
   }

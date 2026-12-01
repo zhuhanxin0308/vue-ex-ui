@@ -3,26 +3,26 @@ import type { Theme } from '../../types/theme';
 import { t as translate } from '../../locale';
 
 const DARK_CHART_PALETTE = [
-  '#00f0ff',
   '#29abe2',
-  '#a86bff',
+  '#2dd4a0',
   '#ff3bd1',
-  '#00d4e6',
-  '#54d1ff',
-  '#ff54dd',
-  '#87e8ff',
-];
+  '#facc15',
+  '#a86bff',
+  '#ff6b4a',
+  '#93e2ff',
+  '#d9f99d',
+] as const;
 
 const LIGHT_CHART_PALETTE = [
   '#1668dc',
-  '#08979c',
-  '#722ed1',
-  '#e024b4',
-  '#0958d9',
-  '#13c2c2',
-  '#a61d7a',
-  '#389e0d',
-];
+  '#0a7d5c',
+  '#c2298a',
+  '#b45309',
+  '#6645c9',
+  '#0891b2',
+  '#991b1b',
+  '#475569',
+] as const;
 
 const CHART_FONT_FAMILY = 'Rajdhani, Inter, sans-serif';
 const CHART_TITLE_FONT_FAMILY = 'Audiowide, Orbitron, sans-serif';
@@ -34,6 +34,8 @@ interface ChartThemePalette {
   mutedText: string;
   surface: string;
   border: string;
+  success: string;
+  error: string;
 }
 
 export interface ChartPalette {
@@ -46,25 +48,34 @@ export interface ChartPalette {
   accentArea?: string;
 }
 
-const getThemePalette = (theme: Theme): ChartThemePalette => {
+/** 图表、附属控件和无 CSS 环境使用同一组主题回退色。 */
+export const getChartPalette = (theme: Theme) => {
   if (theme === 'light') {
     return {
       series: LIGHT_CHART_PALETTE,
+      accent: LIGHT_CHART_PALETTE[0],
       text: '#1a2332',
-      title: '#101828',
-      mutedText: '#5a6b7d',
+      mutedText: '#3f4f63',
       surface: '#ffffff',
-      border: '#c4cdd8',
+      border: '#d9e0e8',
+      secondaryBorder: '#c4cdd8',
+      success: '#18794e',
+      error: '#cb2a2a',
+      glow: 'rgba(16, 24, 40, 0.1)',
     };
   }
 
   return {
     series: DARK_CHART_PALETTE,
+    accent: DARK_CHART_PALETTE[0],
     text: '#e6f0ff',
-    title: '#ffffff',
-    mutedText: '#b3c7d9',
-    surface: '#0f1720',
-    border: '#374151',
+    mutedText: '#8fa3b8',
+    surface: '#1a2332',
+    border: '#243447',
+    secondaryBorder: '#2d4058',
+    success: '#10b981',
+    error: '#f45b5b',
+    glow: 'rgba(41, 171, 226, 0.3)',
   };
 };
 
@@ -72,7 +83,8 @@ const getThemePalette = (theme: Theme): ChartThemePalette => {
  * 获取与全局双主题契约一致的图表主题配置。
  */
 export function getChartTheme(theme: Theme, overrides: Partial<ChartThemePalette> = {}): object {
-  const palette = { ...getThemePalette(theme), ...overrides };
+  const fallback = getChartPalette(theme);
+  const palette = { ...fallback, ...overrides };
   // ECharts 的坐标轴不会继承全局 textStyle，必须显式提供各坐标类型的语义色。
   const axisTheme = () => ({
     axisLine: { lineStyle: { color: palette.border } },
@@ -83,7 +95,7 @@ export function getChartTheme(theme: Theme, overrides: Partial<ChartThemePalette
   });
 
   return {
-    color: palette.series,
+    color: [...(overrides.series ?? fallback.series)],
     backgroundColor: 'transparent',
     categoryAxis: axisTheme(),
     valueAxis: axisTheme(),
@@ -96,7 +108,7 @@ export function getChartTheme(theme: Theme, overrides: Partial<ChartThemePalette
     },
     title: {
       textStyle: {
-        color: palette.title,
+        color: palette.title ?? palette.text,
         fontFamily: CHART_TITLE_FONT_FAMILY,
       },
       subtextStyle: {
@@ -139,10 +151,10 @@ export function getChartTheme(theme: Theme, overrides: Partial<ChartThemePalette
     },
     candlestick: {
       itemStyle: {
-        color: '#10b981',
-        color0: '#ef4444',
-        borderColor: '#10b981',
-        borderColor0: '#ef4444',
+        color: palette.success,
+        color0: palette.error,
+        borderColor: palette.success,
+        borderColor0: palette.error,
       },
     },
   };
@@ -151,9 +163,8 @@ export function getChartTheme(theme: Theme, overrides: Partial<ChartThemePalette
 /** 初始化和主题切换共用同一份生成的系列光晕样式。 */
 export function getNeonGlowStyles(
   type: unknown,
-  theme: Theme
+  shadowColor: string
 ): Partial<Pick<ChartSeriesOption, 'lineStyle' | 'itemStyle'>> {
-  const shadowColor = theme === 'light' ? 'rgba(22, 104, 220, 0.25)' : 'rgba(0, 240, 255, 0.3)';
   const glow = { shadowBlur: type === 'pie' ? 15 : 10, shadowColor };
   if (type === 'line' || type === 'radar') return { itemStyle: glow, lineStyle: glow };
   if (type === 'bar' || type === 'pie' || type === 'scatter') return { itemStyle: glow };
@@ -161,11 +172,15 @@ export function getNeonGlowStyles(
 }
 
 /** 将赛博发光效果应用到图表系列，不修改调用方传入的原始配置。 */
-export function applyNeonGlow(option: ChartOption, theme: Theme): ChartOption {
+export function applyNeonGlow(
+  option: ChartOption,
+  theme: Theme,
+  shadowColor = getChartPalette(theme).glow
+): ChartOption {
   if (!option.series) return { ...option };
 
   const enhanceSeries = (series: ChartSeriesOption): ChartSeriesOption => {
-    const { lineStyle, itemStyle } = getNeonGlowStyles(series.type, theme);
+    const { lineStyle, itemStyle } = getNeonGlowStyles(series.type, shadowColor);
     const enhanced = { ...series };
     if (lineStyle) enhanced.lineStyle = { ...series.lineStyle, ...lineStyle };
     if (itemStyle) enhanced.itemStyle = { ...series.itemStyle, ...itemStyle };
@@ -179,29 +194,6 @@ export function applyNeonGlow(option: ChartOption, theme: Theme): ChartOption {
       : enhanceSeries(option.series),
   };
 }
-
-/**
- * 获取图表附属控件使用的语义调色板。
- */
-export const getChartPalette = (theme: Theme): ChartPalette => {
-  if (theme === 'light') {
-    return {
-      text: '#1a2332',
-      mutedText: '#5a6b7d',
-      accent: '#1668dc',
-      surface: '#ffffff',
-      border: '#c4cdd8',
-    };
-  }
-
-  return {
-    text: '#e6f0ff',
-    mutedText: '#b3c7d9',
-    accent: '#00f0ff',
-    surface: '#0f1720',
-    border: '#374151',
-  };
-};
 
 /**
  * 生成渐变色配置。

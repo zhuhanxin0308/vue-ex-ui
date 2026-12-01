@@ -125,7 +125,7 @@
     &:focus-within {
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-primary);
-      box-shadow: 0 0 15px var(--ex-color-primary-alpha-20);
+      box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
     }
 
     &.is-selected {
@@ -243,7 +243,7 @@
     &:focus-within {
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-primary);
-      box-shadow: 0 0 15px var(--ex-color-primary-alpha-20);
+      box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
 
       .ex-file-list__grid-item-actions {
         opacity: 1;

@@ -50,7 +50,8 @@ export function useTableAuxiliaryColumns(
       position: 'sticky' as const,
       [side]: `${role === 'detail' ? widths.selection : 0}px`,
       zIndex: header ? TABLE_STICKY_LAYER.header : TABLE_STICKY_LAYER.body,
-      background: header ? 'var(--ex-color-bg-elevated)' : 'var(--ex-color-bg-primary)',
+      // 固定的辅助列与同一行共享不透明底色，滚动时保持斑马纹和选中态连续。
+      background: header ? 'var(--ex-color-bg-elevated)' : 'var(--ex-table-row-bg)',
     };
   };
   return { offset, style };

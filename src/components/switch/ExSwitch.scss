@@ -29,7 +29,7 @@
     height: 24px;
     min-width: 44px;
     padding: 2px;
-    border: 2px solid var(--ex-color-text-tertiary);
+    border: 2px solid var(--ex-color-border-control);
     border-radius: 12px;
     background: var(--ex-color-bg-tertiary);
     @include safe-transition(all);
@@ -150,12 +150,8 @@
 
   &.is-checked {
     .ex-switch__core {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-blue-500),
-        var(--ex-color-neon-blue-600)
-      );
-      border-color: var(--ex-color-neon-blue-500);
+      background: linear-gradient(135deg, var(--ex-color-primary), var(--ex-color-primary-hover));
+      border-color: var(--ex-color-primary);
       @include optimized-neon-glow('blue', 'sm');
 
       &::before {
@@ -175,7 +171,7 @@
     }
 
     .ex-switch__inner {
-      color: var(--ex-color-text-inverse);
+      color: var(--ex-button-ink-on-bright);
       text-shadow: 0 0 4px var(--ex-color-black-alpha-30);
     }
   }
@@ -304,12 +300,11 @@
     @include hover-capable {
       &:hover {
         .ex-switch__core {
-          border-color: var(--ex-color-neon-pink-400);
+          border-color: var(--ex-switch-hover-color, var(--ex-color-primary-hover));
           transform: scale(1.02);
 
           &:not(.is-checked) {
-            background: var(--ex-color-neon-pink-alpha-05);
-            @include optimized-neon-glow('pink', 'sm');
+            @include optimized-neon-glow('blue', 'sm');
           }
         }
 
@@ -318,7 +313,7 @@
         }
 
         .ex-switch__label {
-          color: var(--ex-color-neon-pink-400);
+          color: var(--ex-switch-hover-color, var(--ex-color-primary-hover));
         }
       }
     }
@@ -377,26 +372,29 @@
   // ============================================================================
 
   &.is-success {
+    --ex-switch-hover-color: var(--ex-color-success-hover);
     .ex-switch__core {
       &.is-checked {
-        background: linear-gradient(135deg, var(--ex-color-success), var(--ex-color-success-mid));
+        background: linear-gradient(135deg, var(--ex-color-success), var(--ex-color-success-hover));
         border-color: var(--ex-color-success);
-        box-shadow: 0 0 10px var(--ex-color-success-alpha-30);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-success-alpha-30));
       }
     }
   }
 
   &.is-warning {
+    --ex-switch-hover-color: var(--ex-color-warning-hover);
     .ex-switch__core {
       &.is-checked {
         background: linear-gradient(135deg, var(--ex-color-warning), var(--ex-color-warning));
         border-color: var(--ex-color-warning);
-        box-shadow: 0 0 10px var(--ex-color-warning-alpha-30);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-warning-alpha-30));
       }
     }
   }
 
   &.is-error {
+    --ex-switch-hover-color: var(--ex-color-danger-hover);
     .ex-switch__core {
       border-color: var(--ex-color-error);
 
@@ -405,9 +403,9 @@
       }
 
       &.is-checked {
-        background: linear-gradient(135deg, var(--ex-color-error), var(--ex-color-danger-mid));
+        background: linear-gradient(135deg, var(--ex-color-error), var(--ex-color-danger-hover));
         border-color: var(--ex-color-error);
-        box-shadow: 0 0 10px var(--ex-color-error-alpha-30);
+        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-error-alpha-30));
       }
     }
   }

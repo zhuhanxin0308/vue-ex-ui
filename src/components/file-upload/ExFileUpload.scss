@@ -22,7 +22,7 @@
     color: var(--ex-color-text-primary);
     text-align: center;
     background: var(--ex-color-bg-secondary);
-    border: 2px dashed var(--ex-color-border-primary);
+    border: 2px dashed var(--ex-color-border-control);
     border-radius: var(--ex-radius-lg);
     cursor: pointer;
     transition:
@@ -34,7 +34,7 @@
     &:focus-visible {
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-primary);
-      box-shadow: 0 0 20px var(--ex-color-primary-alpha-20);
+      box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
       outline: none;
     }
 
@@ -45,7 +45,7 @@
         var(--ex-color-secondary-alpha-10)
       );
       border-color: var(--ex-color-primary);
-      box-shadow: 0 0 30px var(--ex-color-primary-alpha-30);
+      box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     }
 
     &[aria-disabled='true'] {
@@ -126,7 +126,7 @@
     &:focus-within {
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-primary);
-      box-shadow: 0 0 15px var(--ex-color-primary-alpha-20);
+      box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
     }
 
     &--text {
@@ -287,7 +287,7 @@
   &__list-item-progress-bar-inner {
     height: 100%;
     background: linear-gradient(90deg, var(--ex-color-primary), var(--ex-color-secondary));
-    box-shadow: 0 0 10px var(--ex-color-primary-alpha-50);
+    box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
     transition: width var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
   }
 
@@ -377,7 +377,7 @@
     font-size: var(--ex-text-xl);
     font-variant-numeric: tabular-nums;
     font-weight: var(--ex-font-bold);
-    text-shadow: 0 0 10px var(--ex-color-primary-alpha-50);
+    text-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
   }
 
   &__list--card {
@@ -388,7 +388,7 @@
 
   &__upload-trigger {
     background: var(--ex-color-bg-secondary);
-    border: 2px dashed var(--ex-color-border-primary);
+    border: 2px dashed var(--ex-color-border-control);
 
     &.is-dragover {
       background: linear-gradient(
@@ -397,7 +397,7 @@
         var(--ex-color-secondary-alpha-10)
       );
       border-color: var(--ex-color-primary);
-      box-shadow: 0 0 30px var(--ex-color-primary-alpha-30);
+      box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     }
 
     &.is-disabled {

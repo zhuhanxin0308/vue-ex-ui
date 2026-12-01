@@ -15,7 +15,7 @@
 // 表单控件基础样式（游戏主题增强版）
 @mixin form-control-base {
   background: transparent;
-  border: 2px solid var(--ex-color-border-primary);
+  border: 2px solid var(--ex-color-border-control);
   border-radius: var(--ex-radius-lg);
   @include chamfer(var(--ex-chamfer-sm));
   color: var(--ex-color-text-primary);
@@ -28,12 +28,12 @@
   &::placeholder {
     color: var(--ex-color-text-tertiary);
     font-weight: var(--ex-font-normal);
-    opacity: 0.7;
+    opacity: 1;
   }
 
   &:focus {
-    border-color: var(--ex-color-neon-pink-500);
-    @include chamfer-glow('pink', 'md');
+    border-color: var(--ex-color-border-focus);
+    @include chamfer-glow('blue', 'md');
   }
 
   &:disabled {
@@ -63,15 +63,9 @@
 
 // 表单控件校验状态（配合切角轮廓使用 drop-shadow 避免被 clip-path 裁切）
 @mixin form-control-status($status) {
-  @if $status == 'success' {
-    border-color: var(--ex-color-success);
-    filter: drop-shadow(0 0 5px var(--ex-color-success-alpha-30));
-  } @else if $status == 'warning' {
-    border-color: var(--ex-color-warning);
-    filter: drop-shadow(0 0 5px var(--ex-color-warning-alpha-30));
-  } @else if $status == 'error' {
-    border-color: var(--ex-color-error);
-    filter: drop-shadow(0 0 5px var(--ex-color-error-alpha-30));
+  @if $status == 'success' or $status == 'warning' or $status == 'error' {
+    border-color: var(--ex-color-#{$status});
+    filter: drop-shadow(0 0 5px var(--ex-glow-color, var(--ex-color-#{$status}-alpha-30)));
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -97,8 +91,8 @@
   @include safe-transition(all);
 
   &:hover {
-    border-color: var(--ex-color-neon-pink-400);
-    @include chamfer-glow('pink', 'sm');
+    border-color: var(--ex-color-border-hover);
+    @include chamfer-glow('blue', 'sm');
     transform: translateY(-1px);
   }
 }
@@ -106,42 +100,42 @@
 // 幽灵变体
 @mixin component-variant-ghost {
   background: transparent;
-  border: 2px solid var(--ex-color-border-primary);
+  border: 2px solid var(--ex-color-border-control);
   @include chamfer(var(--ex-chamfer-sm));
   box-shadow: none;
   @include safe-transition(all);
 
   &:hover {
-    border-color: var(--ex-color-neon-blue-400);
+    border-color: var(--ex-color-border-hover);
     background: var(--ex-color-bg-secondary-alpha-30);
   }
 
   &:focus,
   &.is-focused {
-    border-color: var(--ex-color-neon-pink-500);
+    border-color: var(--ex-color-border-focus);
     background: var(--ex-color-bg-secondary-alpha-50);
-    @include chamfer-glow('pink', 'sm');
+    @include chamfer-glow('blue', 'sm');
   }
 }
 
 // 填充变体
 @mixin component-variant-filled {
   background: var(--ex-color-bg-tertiary);
-  border: 2px solid transparent;
+  border: 2px solid var(--ex-color-border-control);
   @include chamfer(var(--ex-chamfer-sm));
   box-shadow: none;
   @include safe-transition(all);
 
   &:hover {
     background: var(--ex-color-bg-secondary);
-    border-color: var(--ex-color-neon-blue-400);
+    border-color: var(--ex-color-border-hover);
   }
 
   &:focus,
   &.is-focused {
     background: var(--ex-color-bg-secondary);
-    border-color: var(--ex-color-neon-pink-500);
-    @include chamfer-glow('pink', 'sm');
+    border-color: var(--ex-color-border-focus);
+    @include chamfer-glow('blue', 'sm');
   }
 }
 
@@ -165,7 +159,7 @@
   @include safe-transition(all);
 
   &:hover {
-    background: var(--ex-color-neon-pink-alpha-10);
+    background: var(--ex-color-primary-alpha-10);
     transform: scale(1.1);
   }
 
@@ -184,7 +178,7 @@
   @include safe-transition(color);
 
   .is-focused & {
-    color: var(--ex-color-neon-pink-400);
+    color: var(--ex-color-primary);
   }
 }
 
@@ -195,7 +189,7 @@
 // 卡片基础样式
 @mixin card-base {
   background: var(--ex-color-bg-surface);
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-subtle);
   border-radius: var(--ex-radius-lg);
   @include chamfer(var(--ex-chamfer-md));
   box-shadow: var(--ex-shadow-md);
@@ -208,7 +202,7 @@
 
   &:hover {
     transform: translateY(-4px);
-    filter: drop-shadow(0 0 8px var(--ex-color-primary-alpha-30));
+    @include chamfer-glow('blue', 'md');
   }
 }
 
@@ -271,8 +265,8 @@
   @include safe-transition(color);
 
   .is-focused & {
-    color: var(--ex-color-neon-blue-500);
-    text-shadow: 0 0 8px var(--ex-color-neon-blue-alpha-30);
+    color: var(--ex-color-primary);
+    text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 }
 

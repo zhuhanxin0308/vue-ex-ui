@@ -46,16 +46,16 @@
     background: var(--ex-color-black-alpha-90);
     color: var(--ex-color-white);
     border: 1px solid var(--ex-color-primary);
-    box-shadow: 0 0 15px var(--ex-color-primary-alpha-30);
+    box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
 
     .ex-tooltip__border {
-      box-shadow: inset 0 0 10px var(--ex-color-primary-alpha-30);
+      box-shadow: inset 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     }
 
     .ex-tooltip__arrow {
       background: var(--ex-color-black-alpha-90);
       border: 1px solid var(--ex-color-primary);
-      box-shadow: 0 0 8px var(--ex-color-primary-alpha-30);
+      box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     }
   }
 
@@ -67,7 +67,7 @@
     box-shadow: var(--ex-shadow-lg);
 
     .ex-tooltip__border {
-      box-shadow: inset 0 0 8px var(--ex-color-primary-alpha-08);
+      box-shadow: inset 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-08));
     }
 
     .ex-tooltip__arrow {

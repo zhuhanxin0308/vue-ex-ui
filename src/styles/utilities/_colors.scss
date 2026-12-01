@@ -392,32 +392,21 @@
 // 游戏风格特效工具类 (Gaming Effect Utilities)
 // ============================================================================
 
-.glow-blue {
-  box-shadow:
-    0 0 5px map.get($colors, shadow-neon-blue),
-    0 0 10px map.get($colors, shadow-neon-blue),
-    0 0 15px map.get($colors, shadow-neon-blue) !important;
-}
+@each $hue in 'blue', 'pink' {
+  $ink: var(--ex-glow-color, #{map.get($colors, shadow-neon-#{$hue})});
 
-.glow-pink {
-  box-shadow:
-    0 0 5px map.get($colors, shadow-neon-pink),
-    0 0 10px map.get($colors, shadow-neon-pink),
-    0 0 15px map.get($colors, shadow-neon-pink) !important;
-}
-
-.glow-blue-intense {
-  box-shadow:
-    0 0 10px map.get($colors, shadow-neon-blue),
-    0 0 20px map.get($colors, shadow-neon-blue),
-    0 0 30px map.get($colors, shadow-neon-blue) !important;
-}
-
-.glow-pink-intense {
-  box-shadow:
-    0 0 10px map.get($colors, shadow-neon-pink),
-    0 0 20px map.get($colors, shadow-neon-pink),
-    0 0 30px map.get($colors, shadow-neon-pink) !important;
+  .glow-#{$hue} {
+    box-shadow:
+      0 0 5px $ink,
+      0 0 10px $ink,
+      0 0 15px $ink !important;
+  }
+  .glow-#{$hue}-intense {
+    box-shadow:
+      0 0 10px $ink,
+      0 0 20px $ink,
+      0 0 30px $ink !important;
+  }
 }
 
 // ============================================================================

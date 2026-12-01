@@ -25,7 +25,7 @@
     padding: var(--ex-spacing-1) var(--ex-spacing-2);
     padding-right: var(--ex-input-action-width-md, 36px);
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-base);
     &:focus-within {
       border-color: var(--ex-color-primary);
@@ -57,7 +57,7 @@
     gap: var(--ex-spacing-1);
     max-width: 100%;
     padding: var(--ex-spacing-1) var(--ex-spacing-2);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-subtle);
     border-radius: var(--ex-radius-sm);
     color: var(--ex-color-text-primary);
     background: var(--ex-color-bg-tertiary);
@@ -94,7 +94,7 @@
   }
 
   &__retry {
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-sm);
     padding: var(--ex-spacing-1) var(--ex-spacing-2);
     color: var(--ex-color-primary);
@@ -113,7 +113,7 @@
     padding: var(--ex-spacing-2) var(--ex-spacing-3);
     padding-right: calc(var(--ex-input-action-width-md, 36px) + var(--ex-spacing-3));
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-base);
     color: var(--ex-color-text-primary);
     font-size: var(--ex-text-base);
@@ -175,7 +175,7 @@
 
     &:hover {
       background: var(--ex-color-bg-hover);
-      color: var(--ex-color-danger);
+      color: var(--ex-color-primary-hover);
     }
   }
 
@@ -202,7 +202,7 @@
     background: var(--ex-color-bg-secondary);
     border: 1px solid var(--ex-color-neon-blue-500);
     border-radius: var(--ex-radius-lg);
-    box-shadow: 0 0 20px rgba(var(--ex-color-neon-blue-500-rgb), 0.3);
+    box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     box-sizing: border-box;
     overflow: auto;
   }
@@ -369,13 +369,13 @@
 
     &:hover:not(&--disabled) {
       background: var(--ex-color-bg-hover);
-      color: var(--ex-color-neon-blue-500);
+      color: var(--ex-color-primary-hover);
     }
 
     &--active,
     &--keyboard:not(&--disabled) {
-      background: rgba(var(--ex-color-neon-blue-500-rgb), 0.1);
-      color: var(--ex-color-neon-blue-500);
+      background: var(--ex-color-primary-alpha-10);
+      color: var(--ex-color-primary-hover);
     }
 
     &--keyboard:not(&--disabled) {
@@ -384,9 +384,14 @@
     }
 
     &--selected {
-      background: rgba(var(--ex-color-neon-blue-500-rgb), 0.15);
-      color: var(--ex-color-neon-blue-500);
+      background: var(--ex-color-primary-alpha-15);
+      color: var(--ex-color-primary-hover);
       font-weight: var(--ex-font-medium);
+    }
+
+    &:is(:hover, &--active, &--keyboard, &--selected):not(&--disabled)
+      .ex-cascader__search-result-path {
+      color: var(--ex-color-text-secondary);
     }
 
     &--disabled {

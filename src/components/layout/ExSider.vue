@@ -416,7 +416,7 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
   &--zero-width &__trigger {
     width: 40px;
     height: 40px;
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: 0 var(--ex-radius-base) var(--ex-radius-base) 0;
   }
 
@@ -433,12 +433,12 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
 
   &--neon-border.ex-sider--left {
     border-right-color: var(--ex-color-primary);
-    box-shadow: 2px 0 8px var(--ex-color-primary-alpha-20);
+    box-shadow: 2px 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
   }
 
   &--neon-border.ex-sider--right {
     border-left-color: var(--ex-color-primary);
-    box-shadow: -2px 0 8px var(--ex-color-primary-alpha-20);
+    box-shadow: -2px 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
   }
 
   &--blur {

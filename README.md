@@ -370,7 +370,6 @@ const playerAvatar = ref('/avatar.jpg');
 
 - ✅ **Cyber Dark (`neon-blue`)** - 赛博暗色主题（默认）
 - ✅ **Cyber Light (`light`)** - 赛博亮色主题
-- ✅ **Dark** - GitHub Dark 风格
 - ✅ **可访问性增强** - 通过 `prefers-contrast` 和 `forced-colors` 增强边界，不创建第三个主题
 - ✅ 支持动态主题切换
 - ✅ 支持系统主题跟随
@@ -398,16 +397,16 @@ const playerAvatar = ref('/avatar.jpg');
 --ex-color-text-secondary: #8fa3b8; // 次级文本
 --ex-color-text-disabled: #4a5568; // 禁用文本
 
-// 状态色彩
---ex-color-success: #52c41a; // 成功
---ex-color-warning: #faad14; // 警告
---ex-color-error: #ff4d4f; // 错误
---ex-color-info: #1890ff; // 信息
+// 暗色主题的状态色
+--ex-color-success: #10b981; // 成功
+--ex-color-warning: #f59e0b; // 警告
+--ex-color-error: #f45b5b; // 错误
+--ex-color-info: var(--ex-color-primary); // 信息
 
 // 透明度变量（支持主题切换）
---ex-color-primary-alpha-10: rgba(主色, 0.1);
---ex-color-primary-alpha-20: rgba(主色, 0.2);
---ex-color-primary-alpha-30: rgba(主色, 0.3);
+--ex-color-primary-alpha-10: rgba(var(--ex-color-primary-rgb), 0.1);
+--ex-color-primary-alpha-20: rgba(var(--ex-color-primary-rgb), 0.2);
+--ex-color-primary-alpha-30: rgba(var(--ex-color-primary-rgb), 0.3);
 // ... 更多透明度级别
 ```
 

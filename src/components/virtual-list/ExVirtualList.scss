@@ -26,14 +26,14 @@
 
   // 悬停效果
   &:hover {
-    border-color: var(--ex-color-neon-pink-400);
-    @include neon-glow('pink', 'sm');
+    border-color: var(--ex-color-border-hover);
+    @include neon-glow('blue', 'sm');
   }
 
   // 聚焦效果（当内部有焦点时）
   &:focus-within {
-    border-color: var(--ex-color-neon-pink-500);
-    @include neon-glow('pink', 'md');
+    border-color: var(--ex-color-border-focus);
+    @include neon-glow('blue', 'md');
     transform: translateY(-1px);
   }
 }
@@ -70,16 +70,12 @@
     @include transition(all);
 
     &:hover {
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-pink-500) 0%,
-        var(--ex-color-accent) 100%
-      );
-      @include neon-glow('pink', 'sm');
+      background: var(--ex-color-primary-hover);
+      @include neon-glow('blue', 'sm');
     }
 
     &:active {
-      background: var(--ex-gradient-secondary);
+      background: var(--ex-color-primary-active);
     }
   }
 
@@ -172,15 +168,15 @@
   &:active {
     background: linear-gradient(
       90deg,
-      var(--ex-color-neon-pink-alpha-10) 0%,
-      var(--ex-color-neon-pink-alpha-15) 50%,
-      var(--ex-color-neon-pink-alpha-10) 100%
+      var(--ex-color-primary-alpha-10) 0%,
+      var(--ex-color-primary-alpha-15) 50%,
+      var(--ex-color-primary-alpha-10) 100%
     );
-    border-bottom-color: var(--ex-color-neon-pink-alpha-40);
+    border-bottom-color: var(--ex-color-primary-alpha-40);
 
     &::before {
-      background: linear-gradient(to bottom, var(--ex-color-neon-pink-500), var(--ex-color-accent));
-      @include neon-glow('pink', 'sm');
+      background: var(--ex-color-primary-active);
+      @include neon-glow('blue', 'sm');
     }
   }
 
@@ -330,7 +326,7 @@
 
     // 移动端激活效果
     &:active {
-      background: var(--ex-color-neon-pink-alpha-15);
+      background: var(--ex-color-primary-alpha-15);
 
       &::before {
         opacity: 1;

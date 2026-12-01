@@ -14,7 +14,7 @@
 
   // 边框样式
   &--bordered {
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-subtle);
 
     .ex-table__main {
       border-collapse: separate;
@@ -23,8 +23,8 @@
 
     .ex-table__header-cell,
     .ex-table__body-cell {
-      border-right: 1px solid var(--ex-color-border-primary);
-      border-bottom: 1px solid var(--ex-color-border-primary);
+      border-right: 1px solid var(--ex-color-border-subtle);
+      border-bottom: 1px solid var(--ex-color-border-subtle);
 
       &:last-child {
         border-right: none;
@@ -41,7 +41,7 @@
   // 斑马纹
   &--striped {
     .ex-table__row--striped {
-      background: var(--ex-color-bg-elevated);
+      --ex-table-row-bg: var(--ex-color-bg-elevated);
     }
   }
 
@@ -51,7 +51,7 @@
       @include transition(background-color);
 
       &:hover {
-        background: var(--ex-color-bg-hover);
+        --ex-table-row-bg: var(--ex-color-bg-hover);
         cursor: pointer;
       }
     }
@@ -118,7 +118,7 @@
   padding: 0;
   color: var(--ex-color-text-secondary);
   background: transparent;
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-control);
   border-radius: var(--ex-radius-sm);
   cursor: pointer;
 
@@ -259,7 +259,7 @@
 
 .ex-table__body-cell.ex-table__cell--fixed-left,
 .ex-table__body-cell.ex-table__cell--fixed-right {
-  background: var(--ex-color-bg-primary);
+  background: var(--ex-table-row-bg);
 }
 
 .ex-table__cell--ellipsis {
@@ -288,6 +288,8 @@
 
 // 表格行
 .ex-table__row {
+  --ex-table-row-bg: var(--ex-color-bg-secondary);
+  background: var(--ex-table-row-bg);
   @include transition(background-color);
 
   &:last-child {
@@ -310,12 +312,20 @@
 }
 
 // 选中行高亮（置于 hoverable 规则之后，等特异性时后者生效，保证悬停时仍可见选中态）
-.ex-table__row--selected {
-  background: var(--ex-color-primary-alpha-10);
+.ex-table .ex-table__row--selected {
+  --ex-table-row-bg: linear-gradient(
+      var(--ex-color-primary-alpha-10),
+      var(--ex-color-primary-alpha-10)
+    )
+    var(--ex-color-bg-secondary);
 }
 
 .ex-table--hoverable .ex-table__row--selected:hover {
-  background: var(--ex-color-primary-alpha-20);
+  --ex-table-row-bg: linear-gradient(
+      var(--ex-color-primary-alpha-20),
+      var(--ex-color-primary-alpha-20)
+    )
+    var(--ex-color-bg-secondary);
 }
 
 // 单元格

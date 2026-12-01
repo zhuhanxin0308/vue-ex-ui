@@ -381,7 +381,7 @@
 
     .ex-timeline-item__dot {
       background: var(--ex-color-neon-blue-500);
-      box-shadow: 0 0 8px var(--ex-color-neon-blue-500);
+      box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-neon-blue-500));
     }
 
     .ex-timeline-item__tail,
@@ -410,7 +410,7 @@
 
     .ex-timeline-item__dot {
       background: var(--ex-color-success);
-      box-shadow: 0 0 8px var(--ex-color-success);
+      box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-success));
     }
 
     .ex-timeline-item__tail,
@@ -439,7 +439,7 @@
 
     .ex-timeline-item__dot {
       background: var(--ex-color-warning);
-      box-shadow: 0 0 8px var(--ex-color-warning);
+      box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-warning));
     }
 
     .ex-timeline-item__tail,
@@ -468,7 +468,7 @@
 
     .ex-timeline-item__dot {
       background: var(--ex-color-danger);
-      box-shadow: 0 0 8px var(--ex-color-danger);
+      box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-danger));
     }
 
     .ex-timeline-item__tail,
@@ -497,7 +497,7 @@
 
     .ex-timeline-item__dot {
       background: var(--ex-color-info);
-      box-shadow: 0 0 8px var(--ex-color-info);
+      box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-info));
     }
 
     .ex-timeline-item__tail,

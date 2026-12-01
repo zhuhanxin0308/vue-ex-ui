@@ -28,7 +28,7 @@
       color: var(--ex-color-text-secondary);
       font: inherit;
       background: transparent;
-      border: 1px solid var(--ex-color-border-primary);
+      border: 1px solid var(--ex-color-border-control);
       border-radius: var(--ex-radius-base);
       cursor: pointer;
       &[aria-selected='true'] {
@@ -59,7 +59,7 @@
     height: var(--ex-input-height-md, 40px);
     padding: 0 var(--ex-spacing-3);
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-md);
     color: var(--ex-color-text-primary);
     cursor: pointer;
@@ -152,7 +152,7 @@
   max-height: calc(100vh - 8px);
   z-index: var(--ex-z-dropdown, 1000);
   background: var(--ex-color-bg-elevated);
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-subtle);
   border-radius: var(--ex-radius-md);
   box-shadow: var(--ex-shadow-lg);
   overflow: auto;
@@ -171,7 +171,7 @@
     scrollbar-width: thin;
 
     & + .ex-time-picker__column {
-      border-left: 1px solid var(--ex-color-border-primary);
+      border-left: 1px solid var(--ex-color-border-subtle);
     }
 
     // 末尾留白，便于任意项滚动到顶部高亮
@@ -223,7 +223,7 @@
     align-items: center;
     justify-content: space-between;
     padding: var(--ex-spacing-2) var(--ex-spacing-3);
-    border-top: 1px solid var(--ex-color-border-primary);
+    border-top: 1px solid var(--ex-color-border-subtle);
   }
 
   .ex-time-picker__now {
@@ -241,7 +241,7 @@
 
   .ex-time-picker__confirm {
     background: var(--ex-color-primary);
-    color: var(--ex-color-text-inverse);
+    color: var(--ex-button-ink-on-bright);
     border: none;
     padding: var(--ex-spacing-1) var(--ex-spacing-3);
     border-radius: var(--ex-radius-sm);
@@ -249,7 +249,7 @@
     font-size: var(--ex-text-sm);
 
     &:hover {
-      filter: brightness(1.1);
+      background: var(--ex-color-primary-hover);
     }
   }
 }

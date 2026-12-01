@@ -68,6 +68,38 @@ async function mountThemedChart(option: ChartOption, showToolbox = false) {
   return { theme, api: chart.value!, instance: chart.value!.getInstance()! };
 }
 
+it('公开 style 的品牌色与旧坐标轴边框在最近图表作用域生效，并响应局部更新', async () => {
+  const chart = ref<ExChartExposed>();
+  const style = reactive({
+    '--ex-color-accent': '#66ffff',
+    '--ex-color-border-secondary': '#3344ff',
+  });
+  const option: ChartOption = { xAxis: {}, yAxis: {}, series: [{ type: 'line', data: [1] }] };
+  mount(
+    {
+      render: () =>
+        h(
+          ExConfigProvider,
+          { theme: 'light', themeOverrides: { '--ex-color-accent': '#cc4488' } },
+          () => h(ExChart, { ref: chart, style, option, initOptions })
+        ),
+    },
+    { attachTo: document.body }
+  );
+  await flushPromises();
+  await vi.dynamicImportSettled();
+  await flushPromises();
+  const instance = chart.value!.getInstance()!;
+  const colors = () => instance.getOption().color as string[];
+  expect(instance.getOption().yAxis).toMatchObject([
+    { axisLine: { lineStyle: { color: '#3344ff' } } },
+  ]);
+  expect(colors()[2]).toBe('#66ffff');
+  style['--ex-color-accent'] = '#2255ff';
+  await nextTick();
+  expect(colors()[2]).toBe('#2255ff');
+});
+
 it('普通合并中新建的标题采用当前主题，显式使用旧色的标题不变', async () => {
   const base: ChartOption = { xAxis: {}, yAxis: {}, series: [{ type: 'line', data: [1, 2] }] };
   const reference = await mountThemedChart({ ...base, title: { text: '参考' } });
@@ -194,15 +226,15 @@ it('主题往返切换更新生成的光晕并保留运行时阴影覆盖', asyn
         itemStyle: { shadowColor: string };
       }>
     )[0]!;
-  expect(styles().lineStyle.shadowColor).toBe('rgba(22, 104, 220, 0.25)');
+  expect(styles().lineStyle.shadowColor).toBe('rgba(16, 24, 40, 0.1)');
   theme.value = 'neon-blue';
   await nextTick();
-  expect(styles().lineStyle.shadowColor).toBe('rgba(0, 240, 255, 0.3)');
+  expect(styles().lineStyle.shadowColor).toBe('rgba(41, 171, 226, 0.3)');
   instance.setOption({ series: [{ lineStyle: { shadowColor: 'red' } }] });
   theme.value = 'light';
   await nextTick();
   expect(styles().lineStyle.shadowColor).toBe('red');
-  expect(styles().itemStyle.shadowColor).toBe('rgba(22, 104, 220, 0.25)');
+  expect(styles().itemStyle.shadowColor).toBe('rgba(16, 24, 40, 0.1)');
 });
 
 it('还原交互配置后保留当前主题颜色和光晕', async () => {
@@ -260,10 +292,10 @@ it('被生成光晕覆写的声明式阴影也随主题更新', async () => {
   const color = () =>
     (instance.getOption().series as Array<{ lineStyle: { shadowColor: string } }>)[0]!.lineStyle
       .shadowColor;
-  expect(color()).toBe('rgba(22, 104, 220, 0.25)');
+  expect(color()).toBe('rgba(16, 24, 40, 0.1)');
   theme.value = 'neon-blue';
   await nextTick();
-  expect(color()).toBe('rgba(0, 240, 255, 0.3)');
+  expect(color()).toBe('rgba(41, 171, 226, 0.3)');
 });
 
 it.each([undefined, 'series'])('系列类型改变时重置旧模型的显式样式：%s', async replaceMerge => {
@@ -337,15 +369,31 @@ it('切换主题只更新视觉属性，保留实际 ECharts 的数据、图例�
   expect(dark.xAxis).toMatchObject([{ axisLabel: { color: '#662200' } }]);
   expect(wrapper.getComponent(ExChart).classes()).toContain('ex-chart--neon-blue');
 
-  overrides.value = { '--ex-color-primary': '#8e33ff' };
+  overrides.value = {
+    '--ex-color-primary': '#8e33ff',
+    '--ex-color-secondary': '#aa1177',
+    '--ex-color-accent': '#cc4488',
+    '--ex-color-border-subtle': '#334466',
+    '--ex-glow-color': '#225544',
+  };
   await nextTick();
-  expect(instance.getOption().color).toMatchObject([
-    '#8e33ff',
-    ...(dark.color as string[]).slice(1),
+  const branded = [...(dark.color as string[])];
+  branded[0] = '#8e33ff';
+  branded[2] = '#cc4488';
+  branded[4] = '#aa1177';
+  expect(instance.getOption().color).toEqual(branded);
+  expect(instance.getOption().yAxis).toMatchObject([
+    { splitLine: { lineStyle: { color: '#334466' } } },
   ]);
+  expect(instance.getOption().series).toMatchObject([{ lineStyle: { shadowColor: '#225544' } }]);
 
   option.value = { ...option.value, series: [{ type: 'line', name: '销量', data: [3, 2, 1, 0] }] };
   await nextTick();
   expect(instance.getOption().series).toMatchObject([{ data: [3, 2, 1, 0] }]);
   expect((instance.getOption().color as string[])[0]).toBe('#8e33ff');
+  option.value = { ...option.value, color: ['#305090'] };
+  await nextTick();
+  theme.value = 'light';
+  await nextTick();
+  expect(instance.getOption().color).toEqual(['#305090']);
 });

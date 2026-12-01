@@ -5,6 +5,7 @@
 @use 'sass:meta';
 @use 'sass:string';
 @use 'tokens' as *;
+@use 'mixins';
 
 // ============================================================================
 // 性能优化混合器
@@ -74,28 +75,7 @@
 
 // 优化的霓虹发光效果（减少层数）
 @mixin optimized-neon-glow($color: 'blue', $intensity: 'md') {
-  @if $color == 'blue' {
-    @if $intensity == 'sm' {
-      box-shadow: 0 0 5px var(--ex-color-neon-blue-alpha-30);
-    } @else if $intensity == 'md' {
-      box-shadow: 0 0 10px var(--ex-color-neon-blue-alpha-30);
-    } @else if $intensity == 'lg' {
-      box-shadow: 0 0 15px var(--ex-color-neon-blue-alpha-30);
-    }
-  } @else if $color == 'pink' {
-    @if $intensity == 'sm' {
-      box-shadow: 0 0 5px var(--ex-color-neon-pink-alpha-30);
-    } @else if $intensity == 'md' {
-      box-shadow: 0 0 10px var(--ex-color-neon-pink-alpha-30);
-    } @else if $intensity == 'lg' {
-      box-shadow: 0 0 15px var(--ex-color-neon-pink-alpha-30);
-    }
-  }
-
-  // 在低性能设备上禁用
-  @media (prefers-reduced-motion: reduce) {
-    box-shadow: none;
-  }
+  @include mixins.neon-glow($color, $intensity, $layered: false);
 }
 
 // 优化的 backdrop-filter（提供降级方案）

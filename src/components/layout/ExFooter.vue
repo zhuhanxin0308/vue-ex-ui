@@ -130,7 +130,7 @@ defineExpose<ExFooterExposed>({ getElement });
 
   &--neon-border {
     border-top-color: var(--ex-color-primary);
-    box-shadow: 0 -2px 8px var(--ex-color-primary-alpha-20);
+    box-shadow: 0 -2px 8px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
   }
 
   &--blur {

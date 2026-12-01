@@ -18,7 +18,7 @@
     min-height: var(--ex-input-height-md, 40px);
     padding: 2px var(--ex-spacing-2) 2px var(--ex-spacing-3);
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-md);
     color: var(--ex-color-text-primary);
     cursor: pointer;
@@ -61,7 +61,7 @@
     gap: 4px;
     padding: 1px 6px;
     background: var(--ex-color-bg-tertiary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-subtle);
     border-radius: var(--ex-radius-sm);
     font-size: var(--ex-text-xs);
     line-height: 18px;
@@ -168,21 +168,21 @@
   position: absolute;
   z-index: var(--ex-z-dropdown, 1000);
   background: var(--ex-color-bg-elevated);
-  border: 1px solid var(--ex-color-border-primary);
+  border: 1px solid var(--ex-color-border-subtle);
   border-radius: var(--ex-radius-md);
   box-shadow: var(--ex-shadow-lg);
   overflow: hidden;
 
   .ex-tree-select__search {
     padding: var(--ex-spacing-2);
-    border-bottom: 1px solid var(--ex-color-border-primary);
+    border-bottom: 1px solid var(--ex-color-border-subtle);
   }
   .ex-tree-select__search-input {
     width: 100%;
     height: 40px;
     padding: 0 var(--ex-spacing-2);
     background: var(--ex-color-bg-secondary);
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-sm);
     color: var(--ex-color-text-primary);
     font-size: var(--ex-text-sm);
@@ -256,7 +256,7 @@
     width: 15px;
     height: 15px;
     flex-shrink: 0;
-    border: 1px solid var(--ex-color-border-primary);
+    border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-sm);
     background: var(--ex-color-bg-secondary);
     transition:

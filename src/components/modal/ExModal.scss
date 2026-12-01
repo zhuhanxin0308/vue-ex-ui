@@ -110,7 +110,7 @@
     .ex-modal-content {
       box-shadow:
         component-var(modal, shadow),
-        0 0 var(--ex-spacing-5) var(--ex-modal-glow-color);
+        0 0 var(--ex-spacing-5) var(--ex-glow-color, var(--ex-modal-glow-color));
 
       &::before,
       &::after {
@@ -121,7 +121,7 @@
         pointer-events: none;
         content: '';
         background: var(--ex-modal-accent);
-        box-shadow: 0 0 var(--ex-spacing-2) var(--ex-modal-glow-color);
+        box-shadow: 0 0 var(--ex-spacing-2) var(--ex-glow-color, var(--ex-modal-glow-color));
       }
 
       &::before {
@@ -140,7 +140,7 @@
     }
 
     .ex-modal-title {
-      text-shadow: 0 0 var(--ex-spacing-3) var(--ex-modal-glow-color);
+      text-shadow: 0 0 var(--ex-spacing-3) var(--ex-glow-color, var(--ex-modal-glow-color));
     }
   }
 }
@@ -238,7 +238,7 @@
   }
 
   .ex-modal--neon .ex-modal-close:hover {
-    box-shadow: 0 0 var(--ex-spacing-2) var(--ex-modal-glow-color);
+    box-shadow: 0 0 var(--ex-spacing-2) var(--ex-glow-color, var(--ex-modal-glow-color));
   }
 }
 
