@@ -210,11 +210,6 @@
       transition: none !important;
     }
 
-    &:hover,
-    &:active {
-      transform: none !important;
-    }
-
     &:hover .ex-button__content {
       animation: none !important;
     }
@@ -545,7 +540,6 @@
     color: var(--ex-button-fg-hover);
     background: var(--ex-button-bg-hover);
     border-color: var(--ex-button-border-hover);
-    transform: translateY(-1px);
   }
 
   .ex-button--plain:hover:not(:disabled):not(.ex-button--loading) {
@@ -575,13 +569,12 @@
   }
 }
 
-// 鼠标按住时也符合悬停条件，按下态必须最后参与层叠。
+// 悬停与按下共用命中区域，同时满足两种状态时优先显示按下色。
 .ex-button:active:not(:disabled):not(.ex-button--loading) {
   --ex-button-bevel-color: var(--ex-button-border-hover);
   color: var(--ex-button-fg-hover);
   background: var(--ex-button-bg-active);
   border-color: var(--ex-button-border-hover);
-  transform: translateY(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -589,11 +582,6 @@
   .ex-button::before,
   .ex-button__glitch {
     transition: none;
-  }
-
-  .ex-button:hover,
-  .ex-button:active {
-    transform: none;
   }
 
   .ex-button__loading-spinner {

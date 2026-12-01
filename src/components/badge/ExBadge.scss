@@ -252,8 +252,14 @@
         outline-offset: 2px;
       }
 
-      &:active {
-        transform: scale(0.97);
+      // 在原边框处显示按压反馈，保留角落偏移和按钮边缘的点击区域。
+      &:active::after {
+        content: '';
+        position: absolute;
+        inset: calc(-1 * var(--ex-badge-border-width));
+        border: var(--ex-badge-border-width) solid currentColor;
+        border-radius: inherit;
+        pointer-events: none;
       }
 
       @media (hover: hover) {

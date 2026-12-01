@@ -190,25 +190,31 @@ for (const theme of THEMES) {
   });
 }
 
-test('增强对比偏好覆盖嵌套主题边框并保留显式配色', async ({ page }) => {
-  await openScene(page, 'high-contrast', 'light');
-  await page.emulateMedia({ contrast: 'more' });
-  for (const selector of [
-    '[data-case="outer-light"] .ex-input__inner',
-    '[data-case="inner-dark"] .ex-input__inner',
-    '[data-case="outer-card"]',
-    '[data-case="inner-card"]',
-  ]) {
-    const element = page.locator(selector);
-    await expect(element).toHaveCSS(
+test.describe('系统增强对比偏好', () => {
+  // 从创建上下文时启用用户偏好，让首屏样式计算使用同一媒体环境。
+  test.use({ contrast: 'more' });
+
+  test('增强对比偏好覆盖嵌套主题边框并保留显式配色', async ({ page }) => {
+    await openScene(page, 'high-contrast', 'light');
+    expect(await page.evaluate(() => matchMedia('(prefers-contrast: more)').matches)).toBe(true);
+    expect(await page.evaluate(() => matchMedia('(forced-colors: active)').matches)).toBe(false);
+    for (const selector of [
+      '[data-case="outer-light"] .ex-input__inner',
+      '[data-case="inner-dark"] .ex-input__inner',
+      '[data-case="outer-card"]',
+      '[data-case="inner-card"]',
+    ]) {
+      const element = page.locator(selector);
+      await expect(element).toHaveCSS(
+        'border-top-color',
+        await tokenColor(element, '--ex-color-text-primary')
+      );
+    }
+    await expect(page.locator('[data-case="custom-border"] .ex-input__inner')).toHaveCSS(
       'border-top-color',
-      await tokenColor(element, '--ex-color-text-primary')
+      'rgb(18, 52, 86)'
     );
-  }
-  await expect(page.locator('[data-case="custom-border"] .ex-input__inner')).toHaveCSS(
-    'border-top-color',
-    'rgb(18, 52, 86)'
-  );
+  });
 });
 
 test('嵌套主题恢复各自发光策略且亮色使用中性阴影', async ({ page }) => {
