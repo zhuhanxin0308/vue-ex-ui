@@ -98,6 +98,7 @@ describe('Batch 4 (#262) 字体字重、TS 类型同步、动效性能、backdro
       'src/components/drawer/ExDrawer',
       'src/components/file-preview/ExFilePreview',
       'src/components/loading/ExLoading',
+      'src/components/panel/ExPanel',
       'src/components/select/ExSelect',
       'src/components/table/ExTable',
       'src/components/virtual-list/ExVirtualList',
@@ -105,6 +106,38 @@ describe('Batch 4 (#262) 字体字重、TS 类型同步、动效性能、backdro
       const css = compileScss(`@use '${file}';`);
       expect(css, file).toContain('@supports (backdrop-filter: blur(');
     }
+  });
+
+  it('二次全量复查补漏：消除双 :focus-visible、补齐原生焦点环/forced-colors/圆角与字号对齐', () => {
+    const timelineCss = compileScss("@use 'src/components/timeline/ExTimelineItem';");
+    expect(timelineCss).not.toContain(':focus-visible:focus-visible');
+    expect(timelineCss).toContain('.ex-timeline-item__primary-action:focus-visible');
+
+    const treeSelectCss = compileScss("@use 'src/components/tree-select/ExTreeSelect';");
+    expect(treeSelectCss).toContain('outline: 2px solid var(--ex-color-border-focus);');
+    expect(treeSelectCss).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(treeSelectCss).toContain('@media (forced-colors: active)');
+
+    const timePickerCss = compileScss("@use 'src/components/time-picker/ExTimePicker';");
+    expect(timePickerCss).toContain('outline: 2px solid var(--ex-color-border-focus);');
+    expect(timePickerCss).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(timePickerCss).toContain('@media (forced-colors: active)');
+
+    const colorPickerCss = compileScss("@use 'src/components/color-picker/ExColorPicker';");
+    expect(colorPickerCss).not.toContain('border-radius: 6px;');
+    expect(colorPickerCss).toContain('.ex-color-picker__input:focus-visible');
+
+    const sliderCss = compileScss("@use 'src/components/slider/ExSlider';");
+    expect(sliderCss).toContain('.ex-slider__input:focus-visible');
+
+    const calendarCss = compileScss("@use 'src/components/calendar/ExCalendar';");
+    expect(calendarCss).not.toContain('border-radius: 2px;');
+
+    const tabsCss = compileScss("@use 'src/components/tabs/ExTabs';");
+    expect(tabsCss).not.toContain('border-radius: 2px;');
+
+    const treeNodeSfc = readFileSync(join(root, 'src/components/tree/ExTreeNode.vue'), 'utf8');
+    expect(treeNodeSfc).toContain('@media (forced-colors: active)');
   });
 
   it('死样式文件已删除，废弃 Sass 语法、非标准 prefers-reduced-data 与冗余变量已清理', () => {

@@ -238,7 +238,7 @@
   .ex-color-picker__alpha-bar {
     position: absolute;
     inset: 0;
-    border-radius: 6px;
+    border-radius: var(--ex-radius-full);
     pointer-events: none;
   }
 
@@ -295,9 +295,13 @@
     border-radius: var(--ex-radius-sm);
 
     &:focus {
-      border-color: var(--ex-color-primary);
-      outline: none;
+      border-color: var(--ex-color-border-focus);
       box-shadow: 0 0 0 2px var(--ex-color-primary-alpha-20);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
     }
   }
 
