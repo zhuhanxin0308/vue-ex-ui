@@ -231,9 +231,14 @@ function drop(event: DragEvent) {
   touch-action: none;
 }
 
-.ex-table-column-controls__resize--active,
-.ex-table-column-controls__resize:hover {
+.ex-table-column-controls__resize--active {
   border-color: var(--ex-color-primary);
+}
+
+@media (hover: hover) {
+  .ex-table-column-controls__resize:hover {
+    border-color: var(--ex-color-primary);
+  }
 }
 
 .ex-table-column-controls :focus-visible {

@@ -362,6 +362,7 @@ defineExpose<ExBackTopExposed>({
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   padding: 0;
   border: 1px solid var(--ex-color-border-control);
   background: var(--ex-color-bg-secondary);
@@ -376,11 +377,13 @@ defineExpose<ExBackTopExposed>({
     box-shadow var(--ex-motion-duration-base, 200ms) var(--ex-motion-ease-out, ease),
     transform var(--ex-motion-duration-base, 200ms) var(--ex-motion-ease-out, ease);
 
-  &:hover {
-    color: var(--ex-color-primary);
-    border-color: var(--ex-color-primary);
-    box-shadow: 0 6px 16px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    &:hover {
+      color: var(--ex-color-primary);
+      border-color: var(--ex-color-primary);
+      box-shadow: 0 6px 16px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
+      transform: translateY(-2px);
+    }
   }
 
   &:active {
@@ -396,6 +399,11 @@ defineExpose<ExBackTopExposed>({
   &--small {
     width: 40px;
     height: 40px;
+
+    @media (pointer: coarse) {
+      width: var(--ex-touch-target-min, 44px);
+      height: var(--ex-touch-target-min, 44px);
+    }
   }
   &--medium {
     width: 48px;
@@ -414,7 +422,7 @@ defineExpose<ExBackTopExposed>({
     border-radius: 0;
   }
   &--rounded {
-    border-radius: var(--ex-radius-lg);
+    border-radius: var(--ex-radius-rounded, 8px);
   }
 
   // 带文字时纵向排布、自动宽度
@@ -424,6 +432,10 @@ defineExpose<ExBackTopExposed>({
     height: auto;
     min-height: 48px;
     padding: var(--ex-spacing-2) var(--ex-spacing-3);
+
+    .ex-back-top__ring {
+      display: none;
+    }
   }
 }
 

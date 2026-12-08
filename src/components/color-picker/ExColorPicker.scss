@@ -40,8 +40,10 @@
       border-color 0.2s ease,
       box-shadow 0.2s ease;
 
-    &:hover {
-      border-color: var(--ex-color-primary-alpha-50);
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--ex-color-primary-alpha-50);
+      }
     }
 
     &:focus-visible {
@@ -98,6 +100,12 @@
   @media (pointer: coarse) {
     .ex-color-picker__trigger {
       min-height: var(--ex-input-touch-target, 44px);
+    }
+
+    .ex-color-picker__predefine-item,
+    .ex-color-picker__btn {
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
     }
   }
 
@@ -205,7 +213,7 @@
   .ex-color-picker__alpha {
     position: relative;
     height: 12px;
-    border-radius: 6px;
+    border-radius: var(--ex-radius-full);
     cursor: pointer;
     touch-action: none;
   }
@@ -312,8 +320,10 @@
     transition: transform 0.15s ease;
     @include checkerboard;
 
-    &:hover {
-      transform: scale(1.12);
+    @media (hover: hover) {
+      &:hover {
+        transform: scale(1.12);
+      }
     }
   }
 
@@ -345,9 +355,11 @@
       background: none;
       border-color: var(--ex-color-border-control);
 
-      &:hover {
-        color: var(--ex-color-text-primary);
-        border-color: var(--ex-color-border-hover);
+      @media (hover: hover) {
+        &:hover {
+          color: var(--ex-color-text-primary);
+          border-color: var(--ex-color-border-hover);
+        }
       }
     }
 
@@ -355,8 +367,10 @@
       color: var(--ex-button-ink-on-bright);
       background: var(--ex-color-primary);
 
-      &:hover {
-        background: var(--ex-color-primary-hover);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-primary-hover);
+        }
       }
     }
   }

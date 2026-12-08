@@ -216,17 +216,19 @@
   @include transition(all);
 
   // 赛博朋克悬停效果（移除垂直位移，防止点击加减时目标抖动）
-  &:hover:not(:disabled) {
-    background: var(--ex-number-input-button-hover-bg, var(--ex-color-primary-alpha-10));
-    color: var(--ex-color-primary-hover);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      background: var(--ex-number-input-button-hover-bg, var(--ex-color-primary-alpha-10));
+      color: var(--ex-color-primary-hover);
 
-    &::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--ex-gradient-primary);
-      opacity: 0.05;
-      pointer-events: none;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--ex-gradient-primary);
+        opacity: 0.05;
+        pointer-events: none;
+      }
     }
   }
 
@@ -315,11 +317,13 @@
     }
 
     // 悬停效果优化 - 避免 box-shadow 溢出
-    &:hover:not(:disabled) {
-      box-shadow: none;
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        box-shadow: none;
 
-      &::before {
-        opacity: 0.08;
+        &::before {
+          opacity: 0.08;
+        }
       }
     }
   }
@@ -329,16 +333,18 @@
 @include mobile {
   .ex-number-input {
     &--small {
+      height: 36px;
+
       .ex-number-input__input {
-        height: 36px;
+        height: 100%;
         font-size: var(--ex-text-sm);
       }
 
       .ex-number-input__button {
         min-width: 36px;
-        min-height: 36px;
+        min-height: 0;
         width: 36px;
-        height: 36px;
+        height: 100%;
       }
 
       &.ex-number-input--controls-right {
@@ -347,22 +353,24 @@
         }
 
         .ex-number-input__button {
-          min-height: 18px;
-          height: 18px;
+          min-height: 0;
+          height: 50%;
         }
       }
     }
 
     &--medium {
+      height: 44px;
+
       .ex-number-input__input {
-        height: 44px;
+        height: 100%;
       }
 
       .ex-number-input__button {
         min-width: 44px;
-        min-height: 44px;
+        min-height: 0;
         width: 44px;
-        height: 44px;
+        height: 100%;
       }
 
       &.ex-number-input--controls-right {
@@ -371,22 +379,24 @@
         }
 
         .ex-number-input__button {
-          min-height: 22px;
-          height: 22px;
+          min-height: 0;
+          height: 50%;
         }
       }
     }
 
     &--large {
+      height: 52px;
+
       .ex-number-input__input {
-        height: 52px;
+        height: 100%;
       }
 
       .ex-number-input__button {
         min-width: 52px;
-        min-height: 52px;
+        min-height: 0;
         width: 52px;
-        height: 52px;
+        height: 100%;
       }
 
       &.ex-number-input--controls-right {
@@ -395,8 +405,8 @@
         }
 
         .ex-number-input__button {
-          min-height: 26px;
-          height: 26px;
+          min-height: 0;
+          height: 50%;
         }
       }
     }

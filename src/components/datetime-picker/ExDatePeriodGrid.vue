@@ -150,9 +150,13 @@ const handleKeydown = (event: KeyboardEvent, date: Date) => {
     border: 1px solid transparent;
     border-radius: var(--ex-radius-base);
     cursor: pointer;
-    &:hover:not(:disabled),
     &.is-preview {
       background: var(--ex-color-bg-tertiary);
+    }
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        background: var(--ex-color-bg-tertiary);
+      }
     }
     &:focus-visible {
       outline: 2px solid var(--ex-color-primary);

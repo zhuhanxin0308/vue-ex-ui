@@ -74,8 +74,10 @@ $select-touch-target: 44px;
 
   // 触发器禁用状态由根节点承载，悬停仅做克制的边框提亮，消除上下抖动。
   &:not(.is-disabled, .is-readonly, .is-focus, .is-success, .is-warning, .is-error) {
-    .ex-select__trigger:hover {
-      border-color: var(--ex-color-primary-hover);
+    @media (hover: hover) {
+      .ex-select__trigger:hover {
+        border-color: var(--ex-color-primary-hover);
+      }
     }
   }
 
@@ -178,9 +180,11 @@ $select-touch-target: 44px;
     opacity: 1;
     @include transition(opacity, background-color);
 
-    &:hover {
-      opacity: 1;
-      background: var(--ex-color-primary-alpha-10);
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+        background: var(--ex-color-primary-alpha-10);
+      }
     }
 
     &:focus-visible {
@@ -260,9 +264,11 @@ $select-touch-target: 44px;
     color: var(--ex-color-text-secondary);
     @include transition(all);
 
-    &:hover {
-      color: var(--ex-color-primary-hover);
-      transform: scale(1.1);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ex-color-primary-hover);
+        transform: scale(1.1);
+      }
     }
 
     &:focus-visible {
@@ -431,10 +437,12 @@ $select-touch-target: 44px;
       }
     }
 
-    &:not(.is-disabled):not(.is-selected):hover {
-      background: rgba(var(--ex-color-neon-blue-500-rgb), 0.08);
-      color: var(--ex-color-primary-hover);
-      transform: translateX(2px);
+    @media (hover: hover) {
+      &:not(.is-disabled):not(.is-selected):hover {
+        background: rgba(var(--ex-color-neon-blue-500-rgb), 0.08);
+        color: var(--ex-color-primary-hover);
+        transform: translateX(2px);
+      }
     }
   }
 
@@ -489,8 +497,10 @@ $select-touch-target: 44px;
     font: inherit;
     cursor: pointer;
 
-    &:hover {
-      background: rgba(var(--ex-color-neon-blue-500-rgb), 0.12);
+    @media (hover: hover) {
+      &:hover {
+        background: rgba(var(--ex-color-neon-blue-500-rgb), 0.12);
+      }
     }
 
     &:focus-visible {

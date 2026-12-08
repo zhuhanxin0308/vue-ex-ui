@@ -10,6 +10,7 @@
   justify-content: center;
   padding: var(--ex-spacing-4);
   background: var(--ex-color-bg-surface);
+  border-radius: var(--ex-radius-base);
   @include transition(all);
 
   // SVG 容器
@@ -41,15 +42,18 @@
       filter: drop-shadow(0 0 2px var(--ex-glow-color, var(--ex-color-primary-alpha-50)));
     }
 
-    &:hover {
-      box-shadow:
-        0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-40)),
-        inset 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-15));
+    @media (hover: hover) {
+      &:hover {
+        box-shadow:
+          0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-40)),
+          inset 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-15));
+      }
     }
   }
 
   // 游戏样式
   &--gaming {
+    isolation: isolate;
     background: linear-gradient(135deg, var(--ex-color-bg-secondary), var(--ex-color-bg-tertiary));
     border: 2px solid transparent;
     background-clip: padding-box;
@@ -72,8 +76,10 @@
       filter: drop-shadow(0 2px 4px var(--ex-color-black-alpha-30));
     }
 
-    &:hover::before {
-      opacity: 0.8;
+    @media (hover: hover) {
+      &:hover::before {
+        opacity: 0.8;
+      }
     }
   }
 

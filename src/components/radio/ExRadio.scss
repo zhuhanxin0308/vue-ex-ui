@@ -10,6 +10,7 @@
 .ex-radio {
   position: relative;
   display: inline-flex;
+  flex-direction: column;
   font-family: var(--ex-font-secondary);
   line-height: var(--ex-leading-normal);
   user-select: none;
@@ -28,7 +29,6 @@
 
     &--disabled {
       cursor: not-allowed;
-      opacity: 0.5;
     }
   }
 

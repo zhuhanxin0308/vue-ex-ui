@@ -509,8 +509,10 @@ const handleDragEnd = (event: DragEvent) => {
       background-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       outline-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover {
-      background: var(--ex-color-bg-hover);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-bg-hover);
+      }
     }
   }
 
@@ -600,6 +602,17 @@ const handleDragEnd = (event: DragEvent) => {
     font-size: var(--ex-text-sm);
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  @media (pointer: coarse) {
+    &__content {
+      min-height: var(--ex-touch-target-min, 44px);
+    }
+
+    &__expand-icon {
+      width: 32px;
+      height: 32px;
+    }
   }
 
   &__children {

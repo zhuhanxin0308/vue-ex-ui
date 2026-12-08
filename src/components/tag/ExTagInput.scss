@@ -31,12 +31,14 @@
       outline-offset: 2px;
     }
 
-    &:hover:not(.is-disabled):not(.is-readonly) {
-      .ex-tag-input__button-content {
-        color: var(--ex-color-neon-blue-500);
-        border-color: var(--ex-color-neon-blue-500);
-        background: var(--ex-color-bg-hover);
-        box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+    @media (hover: hover) {
+      &:hover:not(.is-disabled):not(.is-readonly) {
+        .ex-tag-input__button-content {
+          color: var(--ex-color-neon-blue-500);
+          border-color: var(--ex-color-neon-blue-500);
+          background: var(--ex-color-bg-hover);
+          box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+        }
       }
     }
 
@@ -193,8 +195,10 @@
     flex-shrink: 0;
     @include transition((color, background-color, box-shadow, transform));
 
-    &:hover {
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      &:hover {
+        transform: translateY(-1px);
+      }
     }
 
     &:active {
@@ -210,9 +214,11 @@
       color: var(--ex-color-success-hover);
       background: var(--ex-color-success-alpha-10);
 
-      &:hover {
-        background: var(--ex-color-success-alpha-20);
-        box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-success-alpha-40));
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-success-alpha-20);
+          box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-success-alpha-40));
+        }
       }
     }
 
@@ -220,10 +226,12 @@
       color: var(--ex-color-text-secondary);
       background: var(--ex-color-white-alpha-05);
 
-      &:hover {
-        color: var(--ex-color-danger-hover);
-        background: var(--ex-color-error-alpha-10);
-        box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-error-alpha-40));
+      @media (hover: hover) {
+        &:hover {
+          color: var(--ex-color-danger-hover);
+          background: var(--ex-color-error-alpha-10);
+          box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-error-alpha-40));
+        }
       }
     }
   }

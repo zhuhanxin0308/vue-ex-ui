@@ -108,9 +108,11 @@
     border-radius: var(--ex-radius-sm);
     @include safe-transition(all);
 
-    &:hover {
-      background: var(--ex-color-primary-alpha-15);
-      transform: scale(1.1);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-primary-alpha-15);
+        transform: scale(1.1);
+      }
     }
 
     &:active {
@@ -135,6 +137,13 @@
   // ============================================================================
   // 尺寸变体
   // ============================================================================
+
+  @media (pointer: coarse) {
+    &__close {
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
+    }
+  }
 
   &--small {
     > .ex-alert__surface {
@@ -212,9 +221,11 @@
   // 类型变体 - 游戏主题增强（切角容器统一采用外层 drop-shadow 沿轮廓投影）
   // ============================================================================
 
-  &--filled .ex-alert__close:hover {
-    background: transparent;
-    outline: 1px solid currentColor;
+  @media (hover: hover) {
+    &--filled .ex-alert__close:hover {
+      background: transparent;
+      outline: 1px solid currentColor;
+    }
   }
 
   @each $type, $interaction in (success: success, info: info, warning: warning, error: danger) {

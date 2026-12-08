@@ -6,9 +6,9 @@
   inset-inline: 0;
   z-index: var(--ex-loading-bar-z-index, var(--ex-z-loading, 1100));
   height: var(--ex-loading-bar-height, 3px);
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
-  contain: layout paint style;
+  contain: layout style;
 
   &--no-animation &__bar {
     transition: none;

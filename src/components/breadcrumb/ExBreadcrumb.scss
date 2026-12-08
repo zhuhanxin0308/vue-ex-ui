@@ -112,8 +112,8 @@
 // ============================================================================
 
 @include mobile {
-  .ex-breadcrumb {
-    &__separator {
+  .ex-breadcrumb.ex-breadcrumb {
+    .ex-breadcrumb__separator {
       margin: 0 var(--ex-spacing-1);
     }
   }

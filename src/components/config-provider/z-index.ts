@@ -14,6 +14,7 @@ export const Z_INDEX_LAYER_DEFINITIONS = Object.freeze({
   overlay: Object.freeze({ cssVariable: '--ex-z-overlay', offset: 40 }),
   modal: Object.freeze({ cssVariable: '--ex-z-modal', offset: 50 }),
   popover: Object.freeze({ cssVariable: '--ex-z-popover', offset: 60 }),
+  skipLink: Object.freeze({ cssVariable: '--ex-z-skipLink', offset: 70 }),
   toast: Object.freeze({ cssVariable: '--ex-z-toast', offset: 80 }),
   tooltip: Object.freeze({ cssVariable: '--ex-z-tooltip', offset: 90 }),
   loading: Object.freeze({ cssVariable: '--ex-z-loading', offset: 100 }),

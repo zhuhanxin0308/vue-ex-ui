@@ -24,13 +24,14 @@
 
   &__core {
     position: relative;
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
     height: 24px;
     min-width: 44px;
     padding: 2px;
     border: 2px solid var(--ex-color-border-control);
-    border-radius: 12px;
+    border-radius: var(--ex-radius-full);
     background: var(--ex-color-bg-tertiary);
     @include safe-transition(all);
 
@@ -39,7 +40,7 @@
       content: '';
       position: absolute;
       inset: -2px;
-      border-radius: 14px;
+      border-radius: var(--ex-radius-full);
       opacity: 0;
       @include safe-transition(opacity);
       pointer-events: none;
@@ -52,8 +53,10 @@
 
   &__action {
     position: absolute;
-    top: 2px;
+    box-sizing: border-box;
+    top: 50%;
     left: 2px;
+    transform: translateY(-50%);
     width: 16px;
     height: 16px;
     border-radius: 50%;
@@ -184,16 +187,16 @@
     .ex-switch__core {
       height: 20px;
       min-width: 36px;
-      border-radius: 10px;
+      border-radius: var(--ex-radius-full);
     }
 
     .ex-switch__action {
-      width: 14px;
-      height: 14px;
+      width: 12px;
+      height: 12px;
     }
 
     &.is-checked .ex-switch__action {
-      left: calc(100% - 16px);
+      left: calc(100% - 14px);
     }
 
     .ex-switch__inner {
@@ -210,7 +213,7 @@
     .ex-switch__core {
       height: 24px;
       min-width: 44px;
-      border-radius: 12px;
+      border-radius: var(--ex-radius-full);
     }
 
     .ex-switch__action {
@@ -235,7 +238,7 @@
     .ex-switch__core {
       height: 28px;
       min-width: 52px;
-      border-radius: 14px;
+      border-radius: var(--ex-radius-full);
     }
 
     .ex-switch__action {
@@ -265,6 +268,16 @@
       min-width: 60px;
     }
 
+    .ex-switch__inner {
+      padding-left: 22px;
+      padding-right: var(--ex-spacing-2);
+    }
+
+    &.is-checked .ex-switch__inner {
+      padding-left: var(--ex-spacing-2);
+      padding-right: 22px;
+    }
+
     &.ex-switch--small .ex-switch__core {
       min-width: 50px;
     }
@@ -288,7 +301,7 @@
         position: absolute;
         inset: -4px;
         border: 2px solid var(--ex-color-neon-blue-500);
-        border-radius: 16px;
+        border-radius: var(--ex-radius-full);
         opacity: 0.3;
         @include safe-transition(opacity);
       }

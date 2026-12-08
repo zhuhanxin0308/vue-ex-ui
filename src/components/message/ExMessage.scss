@@ -6,7 +6,7 @@
   position: fixed;
   inset-block-start: 0;
   inset-inline: 0;
-  z-index: var(--ex-message-z-index, var(--ex-z-toast, 2000));
+  z-index: var(--ex-message-z-index, var(--ex-z-toast, 1080));
   box-sizing: border-box;
   display: flex;
   max-height: 100dvh;
@@ -14,8 +14,9 @@
   align-items: center;
   gap: var(--ex-spacing-3);
   padding-block-start: var(--ex-message-offset, 20px);
+  padding-block-end: var(--ex-spacing-6);
   padding-inline: var(--ex-spacing-4);
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
 }
 
@@ -38,6 +39,7 @@
   align-items: center;
   gap: var(--ex-spacing-3);
   padding: var(--ex-spacing-3) var(--ex-spacing-4);
+  font-family: var(--ex-font-secondary);
   overflow-wrap: anywhere;
   color: var(--ex-color-text-primary);
   background:
@@ -114,9 +116,11 @@
       background-color var(--ex-motion-duration-fast) var(--ex-motion-ease-out);
   }
 
-  &__close:hover {
-    color: var(--ex-color-text-primary);
-    background: var(--ex-color-bg-hover);
+  @media (hover: hover) {
+    &__close:hover {
+      color: var(--ex-color-text-primary);
+      background: var(--ex-color-bg-hover);
+    }
   }
 
   &__close:focus-visible {

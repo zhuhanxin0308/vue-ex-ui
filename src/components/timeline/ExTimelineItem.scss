@@ -261,8 +261,10 @@
     color: var(--ex-color-text-secondary);
     line-height: var(--ex-leading-relaxed);
     @include transition(all);
+  }
 
-    &:hover {
+  @media (hover: hover) {
+    &.is-clickable:hover .ex-timeline-item__card {
       border-color: var(--ex-color-border-hover);
       box-shadow: var(--ex-shadow-sm);
     }
@@ -293,6 +295,10 @@
   // ============================================================================
 
   &--small {
+    .ex-timeline-item__tail {
+      top: 16px;
+    }
+
     .ex-timeline-item__node {
       width: 16px;
       height: 16px;
@@ -335,6 +341,10 @@
   }
 
   &--large {
+    .ex-timeline-item__tail {
+      top: 32px;
+    }
+
     .ex-timeline-item__node {
       width: 32px;
       height: 32px;
@@ -384,9 +394,20 @@
       box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-neon-blue-500));
     }
 
-    .ex-timeline-item__tail,
+    .ex-timeline-item__tail {
+      background: linear-gradient(
+        to bottom,
+        var(--ex-color-neon-blue-500),
+        var(--ex-color-border-primary)
+      );
+    }
+
     .ex-timeline-item__tail-horizontal {
-      background: linear-gradient(var(--ex-color-neon-blue-500), var(--ex-color-border-primary));
+      background: linear-gradient(
+        to right,
+        var(--ex-color-neon-blue-500),
+        var(--ex-color-border-primary)
+      );
     }
 
     .ex-timeline-item__card {
@@ -410,9 +431,20 @@
       box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-success));
     }
 
-    .ex-timeline-item__tail,
+    .ex-timeline-item__tail {
+      background: linear-gradient(
+        to bottom,
+        var(--ex-color-success),
+        var(--ex-color-border-primary)
+      );
+    }
+
     .ex-timeline-item__tail-horizontal {
-      background: linear-gradient(var(--ex-color-success), var(--ex-color-border-primary));
+      background: linear-gradient(
+        to right,
+        var(--ex-color-success),
+        var(--ex-color-border-primary)
+      );
     }
 
     .ex-timeline-item__card {
@@ -436,9 +468,20 @@
       box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-warning));
     }
 
-    .ex-timeline-item__tail,
+    .ex-timeline-item__tail {
+      background: linear-gradient(
+        to bottom,
+        var(--ex-color-warning),
+        var(--ex-color-border-primary)
+      );
+    }
+
     .ex-timeline-item__tail-horizontal {
-      background: linear-gradient(var(--ex-color-warning), var(--ex-color-border-primary));
+      background: linear-gradient(
+        to right,
+        var(--ex-color-warning),
+        var(--ex-color-border-primary)
+      );
     }
 
     .ex-timeline-item__card {
@@ -462,9 +505,16 @@
       box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-danger));
     }
 
-    .ex-timeline-item__tail,
+    .ex-timeline-item__tail {
+      background: linear-gradient(
+        to bottom,
+        var(--ex-color-danger),
+        var(--ex-color-border-primary)
+      );
+    }
+
     .ex-timeline-item__tail-horizontal {
-      background: linear-gradient(var(--ex-color-danger), var(--ex-color-border-primary));
+      background: linear-gradient(to right, var(--ex-color-danger), var(--ex-color-border-primary));
     }
 
     .ex-timeline-item__card {
@@ -488,9 +538,12 @@
       box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-info));
     }
 
-    .ex-timeline-item__tail,
+    .ex-timeline-item__tail {
+      background: linear-gradient(to bottom, var(--ex-color-info), var(--ex-color-border-primary));
+    }
+
     .ex-timeline-item__tail-horizontal {
-      background: linear-gradient(var(--ex-color-info), var(--ex-color-border-primary));
+      background: linear-gradient(to right, var(--ex-color-info), var(--ex-color-border-primary));
     }
 
     .ex-timeline-item__card {

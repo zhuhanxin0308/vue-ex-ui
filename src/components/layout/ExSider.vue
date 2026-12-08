@@ -375,9 +375,11 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
       color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
       background-color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out);
 
-    &:hover {
-      color: var(--ex-color-primary-hover);
-      background: var(--ex-color-bg-active);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ex-color-primary-hover);
+        background: var(--ex-color-bg-active);
+      }
     }
 
     &:focus-visible {

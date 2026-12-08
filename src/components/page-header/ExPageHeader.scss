@@ -51,9 +51,11 @@
       &--clickable {
         cursor: pointer;
 
-        &:hover {
-          color: var(--ex-color-primary);
-          background-color: var(--ex-color-bg-tertiary);
+        @media (hover: hover) {
+          &:hover {
+            color: var(--ex-color-primary);
+            background-color: var(--ex-color-bg-tertiary);
+          }
         }
 
         &:focus-visible {
@@ -96,9 +98,11 @@
     transition-duration: var(--ex-motion-duration-base, 200ms);
     transition-timing-function: var(--ex-motion-ease-out, ease);
 
-    &:hover {
-      color: var(--ex-color-primary);
-      background-color: var(--ex-color-bg-tertiary);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ex-color-primary);
+        background-color: var(--ex-color-bg-tertiary);
+      }
     }
 
     &:focus-visible {

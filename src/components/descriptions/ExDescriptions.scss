@@ -66,6 +66,8 @@
     font-weight: var(--ex-font-medium);
     color: var(--ex-color-text-secondary);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__label-inner {
@@ -90,10 +92,10 @@
   }
 
   // ============================================================================
-  // 带边框（统一左上 + 右下赛博切角方向并补全斜切面描边）
+  // 带边框（外层 __surface 承载左上 + 右下切角与斜切面描边，内层 __body 独立横向滚动避免裁切冲突）
   // ============================================================================
   &--border {
-    .ex-descriptions__body {
+    .ex-descriptions__surface {
       position: relative;
       @include chamfer(var(--ex-chamfer-md));
 
@@ -103,9 +105,12 @@
       }
     }
 
-    .ex-descriptions__table {
+    .ex-descriptions__body {
       border: 1px solid var(--ex-color-border-primary);
-      @include chamfer(var(--ex-chamfer-md));
+    }
+
+    .ex-descriptions__table {
+      border: 0;
     }
 
     .ex-descriptions__cell {
@@ -114,11 +119,11 @@
     }
 
     .ex-descriptions__label {
-      background: var(--ex-color-bg-secondary);
+      background: var(--ex-color-bg-tertiary);
     }
 
     .ex-descriptions__content {
-      background: var(--ex-color-bg-elevated);
+      background: var(--ex-color-bg-surface);
     }
   }
 

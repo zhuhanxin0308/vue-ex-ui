@@ -9,7 +9,7 @@
   .ex-avatar {
     position: relative;
     flex: 0 0 auto;
-    margin-left: var(--ex-avatar-spacing, 8px);
+    margin-left: var(--ex-avatar-spacing, var(--ex-avatar-overlap, 8px));
     border-color: var(--ex-avatar-group-border-color, var(--ex-color-bg-primary));
     z-index: var(--ex-avatar-z-index, 10);
     @include transition((transform, box-shadow));

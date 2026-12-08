@@ -50,7 +50,7 @@
     }
 
     &--rounded {
-      border-radius: var(--ex-radius-md);
+      border-radius: var(--ex-radius-rounded, 8px);
     }
 
     // 尺寸

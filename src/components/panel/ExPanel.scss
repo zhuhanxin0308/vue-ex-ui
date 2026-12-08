@@ -88,10 +88,12 @@
 
   // 可悬停
   &--hoverable {
-    &:hover:not(.ex-panel--loading) {
-      transform: translateY(-2px);
-      filter: component-var(card, filter-shadow-lg)
-        drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
+    @media (hover: hover) {
+      &:hover:not(.ex-panel--loading) {
+        transform: translateY(-2px);
+        filter: component-var(card, filter-shadow-lg)
+          drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
+      }
     }
   }
 
@@ -419,22 +421,24 @@
     }
   }
 
-  .ex-panel__title {
-    gap: var(--ex-spacing-2);
-  }
+  .ex-panel {
+    .ex-panel__title {
+      gap: var(--ex-spacing-2);
+    }
 
-  .ex-panel__icon {
-    width: 24px;
-    height: 24px;
-    font-size: var(--ex-text-lg);
-  }
+    .ex-panel__icon {
+      width: 24px;
+      height: 24px;
+      font-size: var(--ex-text-lg);
+    }
 
-  .ex-panel__title-text {
-    font-size: var(--ex-text-base);
-  }
+    .ex-panel__title-text {
+      font-size: var(--ex-text-base);
+    }
 
-  .ex-panel__subtitle {
-    font-size: var(--ex-text-xs);
+    .ex-panel__subtitle {
+      font-size: var(--ex-text-xs);
+    }
   }
 }
 

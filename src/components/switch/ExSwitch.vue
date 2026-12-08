@@ -178,9 +178,11 @@ const coreStyle = computed(() => {
   const styles: Record<string, string> = {};
 
   if (isChecked.value && props.activeColor) {
+    styles.backgroundImage = 'none';
     styles.backgroundColor = props.activeColor;
     styles.borderColor = props.activeColor;
   } else if (!isChecked.value && props.inactiveColor) {
+    styles.backgroundImage = 'none';
     styles.backgroundColor = props.inactiveColor;
     styles.borderColor = props.inactiveColor;
   }

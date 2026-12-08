@@ -188,10 +188,16 @@
 }
 
 .ex-image--preview-ready {
-  .ex-image__preview-trigger:hover .ex-image__preview-hint,
   .ex-image__preview-trigger:focus-visible .ex-image__preview-hint {
     opacity: var(--ex-image-preview-hint-opacity);
     transform: translate(-50%, -50%) scale(var(--ex-image-preview-hint-active-scale));
+  }
+
+  @media (hover: hover) {
+    .ex-image__preview-trigger:hover .ex-image__preview-hint {
+      opacity: var(--ex-image-preview-hint-opacity);
+      transform: translate(-50%, -50%) scale(var(--ex-image-preview-hint-active-scale));
+    }
   }
 }
 

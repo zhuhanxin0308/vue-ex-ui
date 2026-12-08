@@ -24,7 +24,7 @@
     --ex-dropdown-enter-y: -6px;
 
     position: fixed;
-    z-index: var(--ex-z-dropdown, 1020);
+    z-index: var(--ex-z-dropdown, 1000);
     min-width: 160px;
     max-width: calc(100vw - 16px);
     max-height: calc(100vh - 16px);
@@ -33,10 +33,11 @@
     background: var(--ex-color-bg-secondary);
     border: 1px solid var(--ex-color-border-primary);
     border-radius: var(--ex-radius-base);
-    box-shadow: var(--ex-shadow-lg);
+    box-shadow:
+      var(--ex-shadow-lg),
+      0 0 8px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-30));
     outline: none;
     @include custom-scrollbar;
-    @include neon-glow('blue', 'sm');
 
     &[data-placement^='top'] {
       --ex-dropdown-enter-y: 6px;

@@ -20,65 +20,67 @@
       </div>
     </div>
 
-    <div class="ex-descriptions__body">
-      <span
-        :id="parkingId"
-        hidden
-      ></span>
-      <table
-        class="ex-descriptions__table"
-        :aria-labelledby="hasTitle ? titleId : undefined"
-      >
-        <tbody>
-          <tr
-            v-for="row in mountedRows"
-            :key="row.index"
-            :hidden="row.index >= tableRows.length || undefined"
-            class="ex-descriptions__row"
-          >
-            <component
-              :is="cell.kind === 'label' ? 'th' : 'td'"
-              v-for="cell in row.cells"
-              :id="cell.placement !== 'origin' ? cell.id : undefined"
-              :key="cell.key"
-              :ref="
-                cell.placement === 'outlet'
-                  ? (el: unknown) => setOutlet(cell.destination, el)
-                  : undefined
-              "
-              :hidden="cell.placement === 'origin' || undefined"
-              class="ex-descriptions__cell"
-              :class="[`ex-descriptions__${cell.kind}`, cell.className, alignClass(cell.align)]"
-              :style="cell.placement === 'origin' ? { display: 'none' } : cell.style"
-              :colspan="cell.colspan"
-              :headers="cell.headers"
+    <div class="ex-descriptions__surface">
+      <div class="ex-descriptions__body">
+        <span
+          :id="parkingId"
+          hidden
+        ></span>
+        <table
+          class="ex-descriptions__table"
+          :aria-labelledby="hasTitle ? titleId : undefined"
+        >
+          <tbody>
+            <tr
+              v-for="row in mountedRows"
+              :key="row.index"
+              :hidden="row.index >= tableRows.length || undefined"
+              class="ex-descriptions__row"
             >
-              <Teleport
-                v-if="cell.placement !== 'outlet'"
-                :disabled="cell.placement === 'inline' || !outlets.has(cell.destination)"
-                :to="outlets.get(cell.destination) ?? parkingSelector"
+              <component
+                :is="cell.kind === 'label' ? 'th' : 'td'"
+                v-for="cell in row.cells"
+                :id="cell.placement !== 'origin' ? cell.id : undefined"
+                :key="cell.key"
+                :ref="
+                  cell.placement === 'outlet'
+                    ? (el: unknown) => setOutlet(cell.destination, el)
+                    : undefined
+                "
+                :hidden="cell.placement === 'origin' || undefined"
+                class="ex-descriptions__cell"
+                :class="[`ex-descriptions__${cell.kind}`, cell.className, alignClass(cell.align)]"
+                :style="cell.placement === 'origin' ? { display: 'none' } : cell.style"
+                :colspan="cell.colspan"
+                :headers="cell.headers"
               >
-                <span
-                  v-if="cell.kind === 'label'"
-                  class="ex-descriptions__label-inner"
+                <Teleport
+                  v-if="cell.placement !== 'outlet'"
+                  :disabled="cell.placement === 'inline' || !outlets.has(cell.destination)"
+                  :to="outlets.get(cell.destination) ?? parkingSelector"
                 >
-                  <Cell :nodes="cell.nodes" />
                   <span
-                    v-if="showColon && cell.hasLabel"
-                    class="ex-descriptions__colon"
+                    v-if="cell.kind === 'label'"
+                    class="ex-descriptions__label-inner"
                   >
-                    :
+                    <Cell :nodes="cell.nodes" />
+                    <span
+                      v-if="showColon && cell.hasLabel"
+                      class="ex-descriptions__colon"
+                    >
+                      :
+                    </span>
                   </span>
-                </span>
-                <Cell
-                  v-else
-                  :nodes="cell.nodes"
-                />
-              </Teleport>
-            </component>
-          </tr>
-        </tbody>
-      </table>
+                  <Cell
+                    v-else
+                    :nodes="cell.nodes"
+                  />
+                </Teleport>
+              </component>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </template>

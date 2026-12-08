@@ -115,12 +115,14 @@
   &--clickable {
     cursor: pointer;
 
-    &:hover .ex-step__icon {
-      transform: scale(1.08);
-    }
+    @media (hover: hover) {
+      &:hover .ex-step__icon {
+        transform: scale(1.08);
+      }
 
-    &:hover .ex-step__title {
-      color: var(--ex-color-primary);
+      &:hover .ex-step__title {
+        color: var(--ex-color-primary);
+      }
     }
 
     &:focus-visible {

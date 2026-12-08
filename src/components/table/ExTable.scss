@@ -50,9 +50,11 @@
     .ex-table__row {
       @include transition(background-color);
 
-      &:hover {
-        --ex-table-row-bg: var(--ex-color-bg-hover);
-        cursor: pointer;
+      @media (hover: hover) {
+        &:hover {
+          --ex-table-row-bg: var(--ex-color-bg-hover);
+          cursor: pointer;
+        }
       }
     }
   }
@@ -122,9 +124,11 @@
   border-radius: var(--ex-radius-sm);
   cursor: pointer;
 
-  &:hover:not(:disabled) {
-    color: var(--ex-color-primary);
-    background: var(--ex-color-bg-hover);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      color: var(--ex-color-primary);
+      background: var(--ex-color-bg-hover);
+    }
   }
 
   &:focus-visible {
@@ -214,6 +218,7 @@
 // 表头单元格
 .ex-table__header-cell {
   position: relative;
+  height: var(--ex-table-header-height, 48px);
   padding: var(--ex-spacing-3) var(--ex-spacing-4);
   color: var(--ex-color-text-primary);
   font-size: var(--ex-text-sm);
@@ -226,8 +231,10 @@
   &--sortable {
     cursor: pointer;
 
-    &:hover {
-      background: var(--ex-color-bg-hover);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-bg-hover);
+      }
     }
   }
 }
@@ -306,10 +313,12 @@
   --ex-table-row-bg: var(--ex-color-bg-secondary);
 }
 
-:where([data-theme='light'], .ex-theme-light)
-  .ex-table--hoverable
-  .ex-table__row--striped:not(.ex-table__row--selected):hover {
-  --ex-table-row-bg: var(--ex-color-bg-hover);
+@media (hover: hover) {
+  :where([data-theme='light'], .ex-theme-light)
+    .ex-table--hoverable
+    .ex-table__row--striped:not(.ex-table__row--selected):hover {
+    --ex-table-row-bg: var(--ex-color-bg-hover);
+  }
 }
 
 // 选择列（复选框 / 单选框）
@@ -333,12 +342,14 @@
     var(--ex-color-bg-surface);
 }
 
-.ex-table--hoverable .ex-table__row--selected:hover {
-  --ex-table-row-bg: linear-gradient(
-      var(--ex-color-primary-alpha-20),
-      var(--ex-color-primary-alpha-20)
-    )
-    var(--ex-color-bg-surface);
+@media (hover: hover) {
+  .ex-table--hoverable .ex-table__row--selected:hover {
+    --ex-table-row-bg: linear-gradient(
+        var(--ex-color-primary-alpha-20),
+        var(--ex-color-primary-alpha-20)
+      )
+      var(--ex-color-bg-surface);
+  }
 }
 
 // 单元格
@@ -573,9 +584,11 @@
       border-radius: var(--ex-radius-base);
       @include transition(all);
 
-      &:hover {
-        border-color: var(--ex-color-neon-blue-500);
-        @include neon-glow('blue', 'sm');
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--ex-color-neon-blue-500);
+          @include neon-glow('blue', 'sm');
+        }
       }
 
       &:last-child {
@@ -677,8 +690,8 @@
     min-width: 600px; // 确保表格有最小宽度
   }
 
-  .ex-table__header-cell,
-  .ex-table__body-cell {
+  .ex-table.ex-table .ex-table__header-cell,
+  .ex-table.ex-table .ex-table__body-cell {
     padding: var(--ex-spacing-2) var(--ex-spacing-3);
     font-size: var(--ex-text-sm);
     white-space: nowrap;
@@ -689,7 +702,7 @@
   }
 
   // 小尺寸在移动端更紧凑
-  .ex-table--small {
+  .ex-table.ex-table--small {
     .ex-table__header-cell,
     .ex-table__body-cell {
       padding: var(--ex-spacing-1) var(--ex-spacing-2);
@@ -719,8 +732,8 @@
     min-width: 100%; // 平板上可以自适应
   }
 
-  .ex-table__header-cell,
-  .ex-table__body-cell {
+  .ex-table.ex-table .ex-table__header-cell,
+  .ex-table.ex-table .ex-table__body-cell {
     padding: var(--ex-spacing-3) var(--ex-spacing-4);
   }
 }
@@ -731,8 +744,8 @@
     min-width: 500px; // 更小的最小宽度
   }
 
-  .ex-table__header-cell,
-  .ex-table__body-cell {
+  .ex-table.ex-table .ex-table__header-cell,
+  .ex-table.ex-table .ex-table__body-cell {
     padding: var(--ex-spacing-1) var(--ex-spacing-2);
     font-size: var(--ex-text-xs);
   }

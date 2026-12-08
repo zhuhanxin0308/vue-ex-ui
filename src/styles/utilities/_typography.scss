@@ -294,26 +294,24 @@
 // 响应式文本工具类 (Responsive Typography Utilities)
 // ============================================================================
 
-// 小屏幕文本大小
-@media (max-width: #{map.get($breakpoints, sm) - 1px}) {
-  .text-responsive-xs {
-    font-size: map.get($typography, text-xs) !important;
-  }
-  .text-responsive-sm {
-    font-size: map.get($typography, text-sm) !important;
-  }
-  .text-responsive-base {
-    font-size: map.get($typography, text-base) !important;
-  }
-  .text-responsive-lg {
-    font-size: map.get($typography, text-lg) !important;
-  }
-  .text-responsive-xl {
-    font-size: map.get($typography, text-xl) !important;
-  }
-  .text-responsive-2xl {
-    font-size: map.get($typography, text-2xl) !important;
-  }
+// 默认（覆盖 < 768px，消除 480px–767px 断点真空带）
+.text-responsive-xs {
+  font-size: map.get($typography, text-xs) !important;
+}
+.text-responsive-sm {
+  font-size: map.get($typography, text-sm) !important;
+}
+.text-responsive-base {
+  font-size: map.get($typography, text-base) !important;
+}
+.text-responsive-lg {
+  font-size: map.get($typography, text-lg) !important;
+}
+.text-responsive-xl {
+  font-size: map.get($typography, text-xl) !important;
+}
+.text-responsive-2xl {
+  font-size: map.get($typography, text-2xl) !important;
 }
 
 // 中等屏幕文本大小

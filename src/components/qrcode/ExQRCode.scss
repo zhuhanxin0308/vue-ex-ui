@@ -11,6 +11,7 @@
   align-items: center;
   justify-content: center;
   background: var(--ex-color-white);
+  border-radius: var(--ex-radius-base);
   overflow: hidden;
   @include transition(all);
 

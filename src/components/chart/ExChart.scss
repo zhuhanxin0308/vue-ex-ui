@@ -24,8 +24,10 @@
   &--neon {
     box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-10));
 
-    &:hover {
-      box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+    @media (hover: hover) {
+      &:hover {
+        box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+      }
     }
   }
 
@@ -36,8 +38,10 @@
     &.ex-chart--neon {
       box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
 
-      &:hover {
-        box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
+      @media (hover: hover) {
+        &:hover {
+          box-shadow: 0 0 30px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
+        }
       }
     }
   }

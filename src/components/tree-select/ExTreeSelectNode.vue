@@ -103,8 +103,10 @@ defineExpose({ focus: () => rootRef.value?.focus() });
   padding-right: var(--ex-spacing-3);
   color: var(--ex-color-text-primary);
   cursor: pointer;
-  &:hover {
-    background: var(--ex-color-bg-hover);
+  @media (hover: hover) {
+    &:hover {
+      background: var(--ex-color-bg-hover);
+    }
   }
   &:focus-visible {
     outline: 2px solid var(--ex-color-border-focus);
