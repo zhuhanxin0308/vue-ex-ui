@@ -242,13 +242,36 @@ const lineClasses = computed(() => {
   return classes;
 });
 
+// 根据十六进制颜色相对亮度选择高对比度前景墨色；非十六进制颜色回退到主题亮底墨色变量。
+const resolveContrastInk = (color: string): string => {
+  const normalized = color.trim();
+  const shortHex = /^#([\da-f]{3})$/i.exec(normalized);
+  const fullHex = /^#([\da-f]{6})$/i.exec(normalized);
+  const hex = shortHex
+    ? shortHex[1]!
+        .split('')
+        .map(ch => ch + ch)
+        .join('')
+    : fullHex?.[1];
+  if (!hex) return 'var(--ex-button-ink-on-bright)';
+  const toLinear = (channel: number) => {
+    const s = channel / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  const r = parseInt(hex.slice(0, 2), 16);
+  const g = parseInt(hex.slice(2, 4), 16);
+  const b = parseInt(hex.slice(4, 6), 16);
+  const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  return luminance > 0.35 ? '#0a0f16' : '#ffffff';
+};
+
 // 自定义样式
 const iconStyles = computed(() => {
   if (!props.iconColor) return undefined;
   return {
     borderColor: props.iconColor,
     backgroundColor: props.iconColor,
-    color: '#ffffff',
+    color: resolveContrastInk(props.iconColor),
   };
 });
 

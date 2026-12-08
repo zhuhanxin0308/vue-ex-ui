@@ -53,3 +53,16 @@
     transition-duration: 0s;
   }
 }
+
+@media (forced-colors: active) {
+  .ex-file-download__progress-bar {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .ex-file-download__progress-bar-inner {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+}

@@ -651,11 +651,10 @@
   }
 }
 
-// 焦点环
+// 焦点环（采用原生 outline，确保浅色、减弱动效、禁霓虹与 forced-colors 下均清晰可见）
 @mixin focus-ring($color: var(--ex-color-border-focus), $width: 2px, $offset: 2px) {
   &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 $width $color;
+    outline: $width solid $color;
     outline-offset: $offset;
   }
 }

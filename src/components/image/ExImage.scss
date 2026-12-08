@@ -324,10 +324,15 @@
   pointer-events: none;
 }
 
+.ex-image-preview__loading .ex-image__spinner {
+  border-color: var(--ex-color-white);
+  border-top-color: transparent;
+}
+
 .ex-image-preview__error {
   flex-direction: column;
   gap: var(--ex-spacing-3);
-  color: var(--ex-color-text-primary);
+  color: var(--ex-color-white);
   font-size: var(--ex-text-base);
   line-height: 1.5;
 }
@@ -335,7 +340,7 @@
 .ex-image-preview__error-icon {
   --ex-icon-size: var(--ex-image-error-icon-size) !important;
 
-  color: var(--ex-color-error);
+  color: #ff7672;
 }
 
 .ex-image-preview-fade-enter-active,
@@ -432,6 +437,7 @@
 
   .ex-image__preview-trigger:focus-visible,
   .ex-image-preview__close:focus-visible {
-    outline-width: 3px;
+    outline: 3px solid var(--ex-color-border-focus);
+    outline-offset: 2px;
   }
 }

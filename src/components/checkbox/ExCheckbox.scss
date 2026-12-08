@@ -404,7 +404,13 @@
       &--indeterminate {
         border-color: Highlight;
         background: Highlight;
+        color: HighlightText;
       }
+    }
+
+    &__check-icon,
+    &__indeterminate-icon {
+      color: HighlightText;
     }
 
     &--disabled {

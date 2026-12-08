@@ -207,8 +207,8 @@
     }
 
     &.is-selected {
-      background: var(--ex-color-primary-alpha-20);
-      color: var(--ex-color-primary);
+      background: var(--ex-color-primary-alpha-15);
+      color: var(--ex-color-primary-hover);
       font-weight: var(--ex-font-semibold);
     }
 

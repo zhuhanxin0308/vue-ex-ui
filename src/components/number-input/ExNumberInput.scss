@@ -15,11 +15,12 @@
 
   // 聚焦状态 - 增强赛博朋克效果（保持原地稳定，移除聚焦上跳位移）
   &--focused {
-    border-color: var(--ex-number-input-border-focus-color, var(--ex-color-primary));
+    border-color: var(--ex-number-input-border-focus-color, var(--ex-color-border-focus));
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: 2px;
     box-shadow:
       0 0 0 2px var(--ex-color-primary-alpha-20),
       0 0 12px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
-    @include neon-glow('blue', 'md');
 
     // 聚焦时隐藏按钮的分隔线，避免视觉干扰
     .ex-number-input__button {
@@ -232,6 +233,11 @@
   &:active:not(:disabled) {
     background: var(--ex-color-primary-alpha-15);
     transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: -2px;
   }
 
   &:disabled {

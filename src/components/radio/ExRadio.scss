@@ -464,3 +464,38 @@
     }
   }
 }
+
+@media (forced-colors: active) {
+  .ex-radio {
+    &__box {
+      forced-color-adjust: none;
+      background: Canvas;
+      border-color: ButtonText;
+      box-shadow: none;
+
+      &--checked {
+        background: Highlight;
+        border-color: Highlight;
+      }
+    }
+
+    &__dot {
+      forced-color-adjust: none;
+      background: HighlightText;
+      box-shadow: none;
+    }
+
+    &--focused .ex-radio__box {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    &--disabled {
+      .ex-radio__box,
+      .ex-radio__label-text {
+        color: GrayText;
+        border-color: GrayText;
+      }
+    }
+  }
+}

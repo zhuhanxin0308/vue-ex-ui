@@ -73,3 +73,14 @@
     }
   }
 }
+
+@media (forced-colors: active) {
+  .ex-tree {
+    :deep(.ex-tree-node--selected > .ex-tree-node__content) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      outline: 2px solid Highlight;
+    }
+  }
+}

@@ -63,7 +63,7 @@
     border-right: 2px solid var(--ex-color-neon-blue-500);
     box-shadow:
       var(--ex-shadow-2xl),
-      2px 0 20px rgba(var(--ex-color-neon-blue-500-rgb), 0.3);
+      2px 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 
   &--right {
@@ -73,7 +73,7 @@
     border-left: 2px solid var(--ex-color-neon-blue-500);
     box-shadow:
       var(--ex-shadow-2xl),
-      -2px 0 20px rgba(var(--ex-color-neon-blue-500-rgb), 0.3);
+      -2px 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 
   &--top {
@@ -93,7 +93,7 @@
     border-top: 2px solid var(--ex-color-neon-blue-500);
     box-shadow:
       var(--ex-shadow-2xl),
-      0 -2px 20px rgba(var(--ex-color-neon-blue-500-rgb), 0.3);
+      0 -2px 20px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 
   // 头部
@@ -221,7 +221,10 @@
 }
 
 // 浅色主题收敛边缘霓虹泛光与文字阴影，保持与 Modal / Dialog 一致的清爽日光表面
-.ex-drawer-wrapper[data-theme='light'] {
+.ex-drawer-wrapper[data-theme='light'],
+.ex-drawer-wrapper.ex-theme-light,
+:where([data-theme='light'], .ex-theme-light)
+  .ex-drawer-wrapper:not([data-theme='neon-blue']):not(.ex-theme-neon-blue) {
   .ex-drawer {
     box-shadow: var(--ex-shadow-2xl);
 

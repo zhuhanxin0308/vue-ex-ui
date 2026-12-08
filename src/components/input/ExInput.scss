@@ -271,7 +271,7 @@
 }
 
 .ex-input--filled {
-  --ex-input-border-color: transparent;
+  --ex-input-border-color: var(--ex-color-border-control);
   --ex-input-background: var(--ex-color-bg-tertiary);
 }
 

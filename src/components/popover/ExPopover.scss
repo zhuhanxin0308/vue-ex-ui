@@ -65,7 +65,10 @@
   }
 
   // 浅色主题收敛霓虹内发光与光晕，保持日光终端清爽质感
-  &[data-theme='light'] {
+  &[data-theme='light'],
+  &.ex-theme-light,
+  :where([data-theme='light'], .ex-theme-light)
+    &:not([data-theme='neon-blue']):not(.ex-theme-neon-blue) {
     --ex-popover-border-color: var(--ex-color-border-primary);
     box-shadow: var(--ex-shadow-xl);
 
@@ -232,5 +235,20 @@
   @include effect-boundary {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-popover__popper {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+
+    .ex-popover__arrow {
+      background: Canvas;
+      border-color: CanvasText;
+      box-shadow: none;
+    }
   }
 }

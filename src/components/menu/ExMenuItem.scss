@@ -91,7 +91,7 @@
   }
 
   &--active &__action {
-    color: var(--ex-color-primary);
+    color: var(--ex-color-primary-hover);
     background: var(--ex-color-primary-alpha-10);
   }
 
@@ -146,7 +146,7 @@
   }
 
   .ex-menu-item--active:not(.ex-menu-item--disabled) .ex-menu-item__action:hover {
-    color: var(--ex-color-primary);
+    color: var(--ex-color-primary-hover);
     background: var(--ex-color-primary-alpha-15);
   }
 }

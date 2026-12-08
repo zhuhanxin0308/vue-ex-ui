@@ -534,4 +534,18 @@
       border-width: 2px;
     }
   }
+
+  @media (forced-colors: active) {
+    border: 2px solid CanvasText;
+
+    .ex-code__textarea {
+      color: CanvasText;
+      -webkit-text-fill-color: CanvasText;
+      caret-color: CanvasText;
+    }
+
+    .ex-code__highlight {
+      visibility: hidden;
+    }
+  }
 }

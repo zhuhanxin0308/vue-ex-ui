@@ -82,6 +82,7 @@ import { MAX_BARCODE_VALUE_LENGTH, normalizeBarcodeOptions } from './barcode-lim
 import { assertImagePixelBudget } from '../../utils/image-resource';
 import { mergeInlineStyles } from '../../utils/style';
 import { clickDownloadLink } from '../../utils/browser-download';
+import { useConfigTheme } from '../config-provider/composables';
 
 defineOptions({
   name: 'ExBarcode',
@@ -101,8 +102,8 @@ const props = withDefaults(defineProps<ExBarcodeProps>(), {
   fontSize: 20,
   font: 'monospace',
   textAlign: 'center',
-  lineColor: '#000000',
-  background: '#ffffff',
+  lineColor: undefined,
+  background: undefined,
   margin: 10,
   flat: false,
   type: 'default',
@@ -111,6 +112,7 @@ const props = withDefaults(defineProps<ExBarcodeProps>(), {
 });
 
 const { t } = useI18n();
+const configTheme = useConfigTheme();
 
 // 条码状态与浏览器资源引用。
 const barcodeRef = ref<HTMLDivElement>();
@@ -155,6 +157,14 @@ const barcodeStyles = computed(() => {
   return mergeInlineStyles(styles, props.style);
 });
 
+// 解析当前主题下的实际颜色值，确保暗色/浅色主题与离屏 PNG 导出均使用具体色值而非未解析的 var()
+const resolveThemeColor = (token: string, fallback: string): string => {
+  const el = barcodeRef.value;
+  if (!el || typeof getComputedStyle !== 'function') return fallback;
+  const value = getComputedStyle(el).getPropertyValue(token).trim();
+  return value || fallback;
+};
+
 // 生成条码
 const generate = async (): Promise<void> => {
   const requestId = ++generationId;
@@ -173,6 +183,11 @@ const generate = async (): Promise<void> => {
     // 清空 SVG
     svgRef.value.innerHTML = '';
 
+    const resolvedLineColor =
+      props.lineColor ?? resolveThemeColor('--ex-color-text-primary', '#000000');
+    const resolvedBackground =
+      props.background ?? resolveThemeColor('--ex-color-bg-surface', '#ffffff');
+
     // 生成条码
     await generateBarcode(
       svgRef.value,
@@ -187,8 +202,8 @@ const generate = async (): Promise<void> => {
         fontSize: props.fontSize,
         font: props.font,
         textAlign: props.textAlign,
-        lineColor: props.lineColor,
-        background: props.background,
+        lineColor: resolvedLineColor,
+        background: resolvedBackground,
         margin: props.margin,
         marginTop: props.marginTop,
         marginBottom: props.marginBottom,
@@ -367,6 +382,7 @@ watch(
     props.marginLeft,
     props.marginRight,
     props.flat,
+    configTheme.value,
   ],
   () => {
     void generate();

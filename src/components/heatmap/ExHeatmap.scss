@@ -14,12 +14,15 @@
   width: 100%;
   padding: var(--ex-spacing-4);
   color: var(--ex-color-text-primary);
-  background: var(--ex-color-bg-secondary);
+  background: var(--ex-color-bg-surface);
+  border: 1px solid var(--ex-color-border-primary);
   border-radius: var(--ex-radius-lg);
 }
 
 .ex-heatmap__viewport {
   max-width: 100%;
+  padding: 4px;
+  margin: -4px;
   overflow-x: auto;
   overflow-y: hidden;
   @include custom-scrollbar();
@@ -112,6 +115,7 @@
 
   &--level-0 {
     background: var(--ex-heatmap-level-0);
+    border: 1px solid var(--ex-color-border-primary);
   }
 
   &--level-1 {
@@ -223,6 +227,7 @@
 
   &[data-level='0'] {
     background: var(--ex-heatmap-level-0);
+    border: 1px solid var(--ex-color-border-primary);
   }
 
   &[data-level='1'] {
@@ -369,7 +374,7 @@
   }
 }
 
-@media (prefers-contrast: more), (forced-colors: active) {
+@media (prefers-contrast: more) {
   .ex-heatmap__cell,
   .ex-heatmap__legend-item {
     border: 1px solid var(--ex-color-border-primary);
@@ -377,5 +382,17 @@
 
   .ex-heatmap__tooltip {
     border-width: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-heatmap__cell,
+  .ex-heatmap__legend-item {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
+
+  .ex-heatmap__tooltip {
+    border: 2px solid CanvasText;
   }
 }

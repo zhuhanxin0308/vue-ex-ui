@@ -515,3 +515,49 @@
     }
   }
 }
+
+@media (forced-colors: active) {
+  .ex-switch {
+    &__core {
+      forced-color-adjust: none;
+      background: Canvas;
+      border-color: ButtonText;
+      box-shadow: none;
+    }
+
+    &__action {
+      forced-color-adjust: none;
+      background: ButtonText;
+      border: 1px solid Canvas;
+      box-shadow: none;
+    }
+
+    &.is-checked {
+      .ex-switch__core {
+        background: Highlight;
+        border-color: Highlight;
+      }
+
+      .ex-switch__action {
+        background: HighlightText;
+      }
+    }
+
+    &.is-focused .ex-switch__core {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    &.is-disabled {
+      .ex-switch__core,
+      .ex-switch__label {
+        color: GrayText;
+        border-color: GrayText;
+      }
+
+      .ex-switch__action {
+        background: GrayText;
+      }
+    }
+  }
+}

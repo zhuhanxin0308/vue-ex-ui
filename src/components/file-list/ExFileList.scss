@@ -6,7 +6,7 @@
   flex-direction: column;
   overflow: hidden;
   color: var(--ex-color-text-primary);
-  background: var(--ex-color-bg-secondary);
+  background: var(--ex-color-bg-surface);
   border: 1px solid var(--ex-color-border-primary);
   border-radius: var(--ex-radius-lg);
 
@@ -16,7 +16,7 @@
     align-items: center;
     justify-content: space-between;
     padding: var(--ex-spacing-4);
-    background: var(--ex-color-bg-elevated);
+    background: var(--ex-color-bg-tertiary);
     border-bottom: 1px solid var(--ex-color-border-primary);
   }
 
@@ -113,7 +113,7 @@
     gap: var(--ex-spacing-3);
     align-items: center;
     padding: var(--ex-spacing-3);
-    background: var(--ex-color-bg-primary);
+    background: var(--ex-color-bg-surface);
     border: 1px solid var(--ex-color-border-primary);
     border-radius: var(--ex-radius-base);
     transition:
@@ -123,7 +123,7 @@
 
     &:hover,
     &:focus-within {
-      background: var(--ex-color-bg-elevated);
+      background: var(--ex-color-bg-hover);
       border-color: var(--ex-color-primary);
       box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
     }

@@ -14,6 +14,8 @@
   user-select: var(--ex-watermark-user-select, none);
   background-repeat: repeat;
   background-position: 0 0;
+  // 禁用颜色过渡，防止动态切换主题时 nextTick() 读取到过渡中的旧主题颜色并烘焙进 Canvas PNG。
+  transition: none;
 }
 
 .ex-watermark__overlay.is-fixed {

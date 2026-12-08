@@ -139,3 +139,10 @@
     box-shadow: none;
   }
 }
+
+@media (forced-colors: active) {
+  .ex-icon__image-mask {
+    forced-color-adjust: none;
+    background-color: currentColor;
+  }
+}

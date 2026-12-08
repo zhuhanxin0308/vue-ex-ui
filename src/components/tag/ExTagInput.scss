@@ -229,8 +229,29 @@
   }
 }
 
-// 高对比度模式
-@media (prefers-contrast: more), (forced-colors: active) {
+// 增强对比度模式保留主题色，强化边框宽度
+@media (prefers-contrast: more) {
+  .ex-tag-input {
+    &__button-content {
+      border-width: var(--ex-input-focus-ring-width);
+      border-color: var(--ex-color-text-primary);
+      box-shadow: none;
+    }
+
+    &__input {
+      border-color: var(--ex-color-text-primary);
+      border-width: var(--ex-input-focus-ring-width);
+    }
+
+    &__action {
+      border: 1px solid var(--ex-color-text-primary);
+      box-shadow: none;
+    }
+  }
+}
+
+// 强制颜色模式使用系统关键字
+@media (forced-colors: active) {
   .ex-tag-input {
     &__button {
       background: Canvas;

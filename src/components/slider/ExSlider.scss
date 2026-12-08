@@ -238,7 +238,8 @@
   }
 
   &:focus-visible {
-    outline: none;
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: 2px;
     @include neon-glow('blue', 'lg');
   }
 
@@ -546,5 +547,31 @@
 
   .ex-slider__thumb {
     border-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-slider__track {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+
+  .ex-slider__bar {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .ex-slider__thumb {
+    forced-color-adjust: none;
+    background: ButtonFace;
+    border: 2px solid Highlight;
+    box-shadow: none;
+
+    &:focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
   }
 }

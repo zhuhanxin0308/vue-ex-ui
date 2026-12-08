@@ -65,11 +65,7 @@
 
   &--primary {
     color: var(--ex-color-primary);
-    @include optimized-neon-glow('blue', 'sm');
-
-    &:not(.ex-link--disabled):active {
-      transform: translateY(0);
-    }
+    text-shadow: 0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
   }
 
   &--success {
@@ -165,7 +161,12 @@
   .ex-link--primary:not(.ex-link--disabled):hover {
     color: var(--ex-color-primary-hover);
     transform: translateY(-1px);
-    @include optimized-neon-glow('blue', 'md');
+    text-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-40));
+  }
+
+  .ex-link--primary:not(.ex-link--disabled):active {
+    color: var(--ex-color-primary-active);
+    transform: translateY(0);
   }
 
   .ex-link--success:not(.ex-link--disabled):hover {

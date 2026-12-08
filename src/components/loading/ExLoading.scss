@@ -21,18 +21,8 @@
   }
 
   &--no-animation {
-    transition: none;
-
-    @include effect-descendants(
-      (
-        '.ex-loading__spinner-circle',
-        '.ex-loading__spinner-circle svg',
-        '.ex-loading__dot',
-        '.ex-loading__pulse-ring',
-        '.ex-loading__bar',
-        '.ex-loading__neon-ring'
-      )
-    ) {
+    @include effect-boundary {
+      transition: none;
       animation: none;
     }
 
@@ -42,12 +32,15 @@
   }
 
   &--no-neon {
-    @include effect-descendants(('.ex-loading__spinner-circle circle', '.ex-loading__neon-ring')) {
+    @include effect-boundary {
+      box-shadow: none;
+      text-shadow: none;
       filter: none;
     }
 
-    @include effect-descendants('.ex-loading__dot') {
+    @include effect-descendants('.ex-loading__neon-ring', '::before') {
       box-shadow: none;
+      filter: none;
     }
   }
 
@@ -73,7 +66,7 @@
 .ex-loading__mask {
   position: absolute;
   inset: 0;
-  background: var(--ex-color-black-alpha-70);
+  background: rgba(var(--ex-color-bg-primary-rgb), 0.84);
   backdrop-filter: blur(4px);
 }
 
@@ -201,7 +194,7 @@
   height: 100%;
   border: 4px solid transparent;
   border-top-color: currentColor;
-  border-right-color: var(--ex-color-neon-pink-500);
+  border-right-color: var(--ex-loading-color, var(--ex-color-neon-pink-500));
   border-radius: var(--ex-radius-full);
   filter: drop-shadow(0 0 6px var(--ex-glow-color, currentColor));
   animation: ex-loading-neon-spin 1s linear infinite;
@@ -211,7 +204,7 @@
     inset: -4px;
     border: 4px solid transparent;
     border-bottom-color: currentColor;
-    border-left-color: var(--ex-color-neon-pink-500);
+    border-left-color: var(--ex-loading-color, var(--ex-color-neon-pink-500));
     border-radius: inherit;
     content: '';
     animation: ex-loading-neon-spin 1.5s linear infinite reverse;
@@ -220,7 +213,7 @@
 
 .ex-loading__text {
   margin-top: var(--ex-spacing-3);
-  color: var(--ex-color-white);
+  color: var(--ex-color-text-primary);
   font-size: var(--ex-text-base);
   text-align: center;
 }
@@ -323,5 +316,25 @@
   .ex-loading__neon-ring,
   .ex-loading__neon-ring::before {
     animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-loading__spinner {
+    color: Highlight;
+  }
+
+  .ex-loading__dot,
+  .ex-loading__bar {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .ex-loading__pulse-ring,
+  .ex-loading__neon-ring,
+  .ex-loading__neon-ring::before {
+    border-color: Highlight;
+    filter: none;
   }
 }

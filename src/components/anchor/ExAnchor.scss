@@ -31,3 +31,16 @@
     flex-direction: column;
   }
 }
+
+@media (forced-colors: active) {
+  .ex-anchor__ink {
+    background: CanvasText;
+  }
+
+  .ex-anchor__ink-ball {
+    forced-color-adjust: none;
+    background: Highlight;
+    border: 1px solid Highlight;
+    box-shadow: none;
+  }
+}

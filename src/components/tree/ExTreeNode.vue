@@ -502,6 +502,7 @@ const handleDragEnd = (event: DragEvent) => {
     gap: var(--ex-spacing-2);
     padding: var(--ex-spacing-1) var(--ex-spacing-2);
     border-radius: var(--ex-radius-sm);
+    color: var(--ex-color-text-primary);
     cursor: pointer;
     transition:
       color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
@@ -515,7 +516,7 @@ const handleDragEnd = (event: DragEvent) => {
 
   &--selected > &__content {
     background: var(--ex-color-primary-alpha-10);
-    color: var(--ex-color-primary);
+    color: var(--ex-color-primary-hover);
   }
 
   &--disabled {
@@ -595,7 +596,7 @@ const handleDragEnd = (event: DragEvent) => {
   &__label {
     flex: 1;
     overflow: hidden;
-    color: var(--ex-color-text-primary);
+    color: inherit;
     font-size: var(--ex-text-sm);
     text-overflow: ellipsis;
     white-space: nowrap;
