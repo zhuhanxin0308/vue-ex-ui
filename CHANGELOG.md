@@ -2,6 +2,20 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [3.0.5] - 2026-12-08
+
+### 修复 (Fixed)
+
+- **样式隔离与切角架构（#259 / #263）**：将 `.ex-app` 页面级裸元素样式降权至 `:where(.ex-app)` 并排除 `.ex-*` 组件，消除对 `ExTable`、`ExPageHeader`、`ExBreadcrumb`、`ExMenu` 与表单控件的特异度污染；解耦 `ExButton`、`ExCard`、`ExPanel`、`ExAlert`、`ExDialog`、`ExTag` 切角 `clip-path` 与外阴影/焦点环同元素裁切；修复 `ExTooltip`/`ExPopover` 倒置箭头边框与亮色白字白底、`ExNotification`/`ExTimelineItem` 透明渐变透底、`ExCode` 跨主题对比度、`ExTreeSelect`/`ExTree`/`ExCarousel`/`ExCollapse`/`ExFormItem`/`ExTimeline` 的 `<style scoped>` `:deep()` 失配、`ExTypography` 100Hz 频闪、`ExInput` 聚焦指示、`ExModal` Teleport 效果边界、`ExProgress` 低百分比与波浪文字对比度以及 `ExSkeleton` 高对比度隐身问题。
+- **全局无障碍焦点环与双主题适配（#260 / #264）**：将 `@include focus-ring()` 与核心交互控件统一重构为原生 `outline` + `outline-offset`，确保浅色模式、`prefers-reduced-motion`、`forced-colors: active` 与 `ConfigProvider :neon-effect="false"` 下焦点环持续清晰可见；全部 `[data-theme='light']` 选择器补齐 `.ex-theme-light`；修复浅色暗遮罩与选中态 WCAG AA 对比度、数据/文件容器表层语义及 `ExWatermark` 动态主题切换竞态；拆分 `prefers-contrast: more` 与 `forced-colors: active`，为核心自定义绘制组件补齐强制高对比度支持。
+- **圆角 Token、响应式触控与浮层层级对齐（#261 / #265）**：新增 `--ex-radius-rounded: 8px` 修复 `ExBackTop`/`ExSkeleton` 的 `shape="rounded"` 与 `ExProgress` 波浪露角并清零硬编码像素圆角；修补 `480px–767px` 断点真空带与 `--ex-divider-margin` 等变量契约；修复 `ExPanel`/`ExBreadcrumb`/`ExTable`/`ExTabs`/`ExPagination` 移动端特异度死代码以及表单与数据组件布局缺陷；统一 47 个模块的 `@media (hover: hover)` 隔离与粗指针 44px 触控热区；对齐 9 大浮层的 `z-index` Token 与 Teleported `font-family`。
+
+### 性能、字体与维护性 (Performance and Maintenance)
+
+- **字体、类型与清理（#262 / #266）**：补全 `Noto Sans SC 600` 与 `Orbitron 500/600` 字体打包并对齐 `ExChart`/`ExCarousel` 字体栈；同步 `ThemeVariables` 类型定义与设计指南；拉开暗色 `secondary-active`/`danger-active` 按压色差；将 `ExContent`/`ExSkeleton`/`ExLoadingBar`/`ExProgress` 持续动画升级为 GPU 合成属性并统一 `backdrop-filter` 降级混入；清理 `table.scss`/`ExTabPane.scss`/`ExAffix.scss` 死文件及废弃 Sass 语法与死代码。
+
+---
+
 ## [3.0.2] - 2026-11-17
 
 ### 修复 (Fixed)

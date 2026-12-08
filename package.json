@@ -1,6 +1,6 @@
 {
   "name": "vue-ex-ui",
-  "version": "3.0.4",
+  "version": "3.0.5",
   "type": "module",
   "description": "Vue 3 cyberpunk-styled UI component library with TypeScript support",
   "files": [
