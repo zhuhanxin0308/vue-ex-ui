@@ -108,9 +108,11 @@
     background-color 160ms ease;
   @include focus-ring(var(--ex-heatmap-accent));
 
-  &:hover {
-    z-index: 1;
-    transform: scale(1.18);
+  @media (hover: hover) {
+    &:hover {
+      z-index: 1;
+      transform: scale(1.18);
+    }
   }
 
   &--level-0 {
@@ -283,8 +285,10 @@
     @include neon-glow('blue', 'sm');
   }
 
-  .ex-heatmap__cell:hover {
-    @include neon-glow('blue', 'md');
+  @media (hover: hover) {
+    .ex-heatmap__cell:hover {
+      @include neon-glow('blue', 'md');
+    }
   }
 }
 

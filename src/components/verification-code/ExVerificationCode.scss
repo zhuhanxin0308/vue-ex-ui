@@ -127,8 +127,10 @@
     @include focus-ring;
 
     @include hover-capable {
-      &:hover {
-        background: var(--ex-color-bg-tertiary);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-bg-tertiary);
+        }
       }
     }
   }
@@ -200,42 +202,54 @@
 
   &--ghost {
     .ex-verification-code__cell {
-      --ex-verification-cell-border: var(--ex-color-border-control);
       background: transparent;
-      border-color: var(--ex-verification-cell-border);
 
-      &:hover {
-        --ex-verification-cell-border: var(--ex-color-primary-hover);
-        border-color: var(--ex-color-primary-hover);
-        background: var(--ex-color-bg-secondary-alpha-30);
+      &:not(.ex-verification-code__cell--filled):not(.ex-verification-code__cell--focused):not(
+          .ex-verification-code__cell--error
+        ):not(.ex-verification-code__cell--success):not(.ex-verification-code__cell--warning) {
+        --ex-verification-cell-border: var(--ex-color-border-control);
+        border-color: var(--ex-verification-cell-border);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          --ex-verification-cell-border: var(--ex-color-primary-hover);
+          border-color: var(--ex-color-primary-hover);
+          background: var(--ex-color-bg-secondary-alpha-30);
+        }
       }
 
       &--focused {
-        --ex-verification-cell-border: var(--ex-color-primary);
-        border-color: var(--ex-color-primary);
+        --ex-verification-cell-border: var(--ex-color-border-focus);
+        border-color: var(--ex-color-border-focus);
         background: var(--ex-color-bg-secondary-alpha-50);
-        @include chamfer-glow('blue', 'sm');
       }
     }
   }
 
   &--filled {
     .ex-verification-code__cell {
-      --ex-verification-cell-border: var(--ex-color-border-control);
       background: var(--ex-color-bg-tertiary);
-      border-color: var(--ex-verification-cell-border);
 
-      &:hover {
-        --ex-verification-cell-border: var(--ex-color-primary-hover);
-        background: var(--ex-color-bg-secondary);
-        border-color: var(--ex-color-primary-hover);
+      &:not(.ex-verification-code__cell--filled):not(.ex-verification-code__cell--focused):not(
+          .ex-verification-code__cell--error
+        ):not(.ex-verification-code__cell--success):not(.ex-verification-code__cell--warning) {
+        --ex-verification-cell-border: var(--ex-color-border-control);
+        border-color: var(--ex-verification-cell-border);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          --ex-verification-cell-border: var(--ex-color-primary-hover);
+          background: var(--ex-color-bg-secondary);
+          border-color: var(--ex-color-primary-hover);
+        }
       }
 
       &--focused {
-        --ex-verification-cell-border: var(--ex-color-primary);
+        --ex-verification-cell-border: var(--ex-color-border-focus);
         background: var(--ex-color-bg-secondary);
-        border-color: var(--ex-color-primary);
-        @include chamfer-glow('blue', 'sm');
+        border-color: var(--ex-color-border-focus);
       }
     }
   }

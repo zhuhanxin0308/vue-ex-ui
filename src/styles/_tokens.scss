@@ -244,6 +244,8 @@ $radius: (
   xl: 0,
   2xl: 0,
   3xl: 0,
+  // 专用非零圆角令牌，仅供显式 shape="rounded" 变体使用，不影响默认锐角/切角体系
+  rounded: 8px,
   full: 9999px,
 );
 

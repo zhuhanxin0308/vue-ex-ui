@@ -8,11 +8,12 @@
 
 .ex-tooltip__popper {
   position: fixed;
-  max-width: 300px;
-  padding: var(--ex-spacing-1) var(--ex-spacing-2);
-  font-size: var(--ex-text-sm);
+  max-width: var(--ex-tooltip-max-width, 300px);
+  padding: var(--ex-tooltip-padding-y, var(--ex-spacing-1))
+    var(--ex-tooltip-padding-x, var(--ex-spacing-2));
+  font-size: var(--ex-tooltip-font-size, var(--ex-text-sm));
   line-height: var(--ex-leading-normal);
-  border-radius: var(--ex-radius-base);
+  border-radius: var(--ex-tooltip-radius, var(--ex-radius-base));
   word-wrap: break-word;
   z-index: var(--ex-z-tooltip, 1090);
   pointer-events: auto;

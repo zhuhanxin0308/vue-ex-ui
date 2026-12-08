@@ -102,8 +102,15 @@
 // ============================================================================
 // 响应式变量 (Responsive Variables)
 // ============================================================================
+// 在 :root 提供默认值，消除 480px–767px 断点真空带，并补充通用触控/禁用令牌
+:root {
+  --ex-spacing-container: var(--ex-spacing-5);
+  --ex-size-button-height: var(--ex-size-md);
+  --ex-touch-target-min: 44px;
+  --ex-opacity-disabled: 0.5;
+}
 
-// 小屏设备 (手机)
+// 小屏设备 (手机 < 480px)
 @media (max-width: #{map.get($breakpoints, sm) - 1px}) {
   :root {
     --ex-text-base: 14px;
@@ -112,7 +119,7 @@
   }
 }
 
-// 中屏设备 (平板)
+// 中屏及以上设备 (>= 768px)
 @media (min-width: map.get($breakpoints, md)) {
   :root {
     --ex-text-base: 16px;
@@ -252,12 +259,6 @@
   --ex-image-preview-hover-translate-y: #{map.get($components, image, preview-hover-translate-y)};
   --ex-image-preview-hover-scale: #{map.get($components, image, preview-hover-scale)};
 
-  // 导航组件
-  --ex-nav-height: 64px;
-  --ex-nav-padding-x: var(--ex-spacing-4);
-  --ex-nav-item-padding-x: var(--ex-spacing-3);
-  --ex-nav-item-padding-y: var(--ex-spacing-2);
-
   // 表格组件
   --ex-table-cell-padding-x: var(--ex-spacing-3);
   --ex-table-cell-padding-y: var(--ex-spacing-2);
@@ -269,7 +270,7 @@
   --ex-tooltip-padding-y: var(--ex-spacing-1);
   --ex-tooltip-radius: var(--ex-radius-base);
   --ex-tooltip-font-size: var(--ex-text-sm);
-  --ex-tooltip-max-width: 200px;
+  --ex-tooltip-max-width: 300px;
 
   // 徽章组件
   --ex-badge-z-index: 10;
@@ -306,9 +307,9 @@
   --ex-badge-status-dot-size: 6px;
   --ex-badge-status-dot-ring-width: 1px;
 
-  // 分割线组件
+  // 分割线组件（水平/垂直使用独立间距变量，避免 :root 覆盖组件内 --ex-divider-margin 兜底值）
   --ex-divider-font-size: #{map.get($components, divider, font-size)};
-  --ex-divider-margin: #{map.get($components, divider, margin)};
+  --ex-divider-horizontal-margin: #{map.get($components, divider, margin)};
   --ex-divider-vertical-margin: #{map.get($components, divider, vertical-margin)};
   --ex-divider-text-padding: #{map.get($components, divider, text-padding)};
   --ex-divider-orientation-margin: #{map.get($components, divider, orientation-margin)};

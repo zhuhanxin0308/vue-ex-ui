@@ -40,11 +40,13 @@
     cursor: pointer;
     @include transition(all);
 
-    &:hover {
-      border-color: var(--ex-color-primary);
-      background: var(--ex-color-primary-alpha-10);
-      color: var(--ex-color-primary-hover);
-      @include neon-glow('blue', 'sm');
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--ex-color-primary);
+        background: var(--ex-color-primary-alpha-10);
+        color: var(--ex-color-primary-hover);
+        @include neon-glow('blue', 'sm');
+      }
     }
 
     img {
@@ -65,19 +67,19 @@
   }
 
   &__year {
-    color: var(--ex-color-neon-blue-500);
+    color: var(--ex-color-text-primary);
   }
 
   &__month {
-    color: var(--ex-color-neon-pink-500);
+    color: var(--ex-color-text-primary);
   }
 
   &__day {
-    color: var(--ex-color-secondary);
+    color: var(--ex-color-primary);
   }
 
   &__week {
-    color: var(--ex-color-success);
+    color: var(--ex-color-text-secondary);
     font-size: var(--ex-text-sm);
   }
 
@@ -108,9 +110,11 @@
     cursor: pointer;
     @include transition(all);
 
-    &:hover:not(&--active) {
-      color: var(--ex-color-primary-hover);
-      background: var(--ex-color-primary-alpha-10);
+    @media (hover: hover) {
+      &:hover:not(&--active) {
+        color: var(--ex-color-primary-hover);
+        background: var(--ex-color-primary-alpha-10);
+      }
     }
 
     &--active {
@@ -133,9 +137,11 @@
     @include transition(all);
     @include neon-glow('blue', 'sm');
 
-    &:hover {
-      @include neon-glow('blue', 'md');
-      transform: translateY(-2px);
+    @media (hover: hover) {
+      &:hover {
+        @include neon-glow('blue', 'md');
+        transform: translateY(-2px);
+      }
     }
 
     &:active {
@@ -199,10 +205,12 @@
     cursor: pointer;
     @include transition(all);
 
-    &:hover {
-      border-color: var(--ex-color-neon-blue-500);
-      transform: translateX(4px);
-      @include neon-glow('blue', 'sm');
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--ex-color-neon-blue-500);
+        transform: translateX(4px);
+        @include neon-glow('blue', 'sm');
+      }
     }
 
     &:focus-visible {
@@ -310,11 +318,13 @@
     position: relative;
     overflow: hidden;
 
-    &:hover:not(&--disabled) {
-      border-color: var(--ex-color-primary);
-      background: var(--ex-color-primary-alpha-05);
-      transform: translateY(-2px);
-      @include neon-glow('blue', 'sm');
+    @media (hover: hover) {
+      &:hover:not(&--disabled) {
+        border-color: var(--ex-color-primary);
+        background: var(--ex-color-primary-alpha-05);
+        transform: translateY(-2px);
+        @include neon-glow('blue', 'sm');
+      }
     }
 
     // 其他月份
@@ -474,14 +484,17 @@
     gap: var(--ex-spacing-1);
     padding: var(--ex-spacing-1) var(--ex-spacing-2);
     background: var(--ex-color-primary-alpha-10);
+    border: 0;
     border-left: 2px solid var(--ex-color-primary);
     border-radius: var(--ex-radius-sm);
     font-size: var(--ex-text-xs);
     @include transition(all);
 
-    &:hover {
-      background: var(--ex-color-primary-alpha-20);
-      transform: translateX(2px);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-primary-alpha-20);
+        transform: translateX(2px);
+      }
     }
 
     &:focus-visible {
@@ -497,8 +510,10 @@
         background: var(--ex-color-success);
       }
 
-      &:hover {
-        background: var(--ex-color-success-alpha-20);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-success-alpha-20);
+        }
       }
     }
 
@@ -510,8 +525,10 @@
         background: var(--ex-color-warning);
       }
 
-      &:hover {
-        background: var(--ex-color-warning-alpha-20);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-warning-alpha-20);
+        }
       }
     }
 
@@ -523,8 +540,10 @@
         background: var(--ex-color-danger);
       }
 
-      &:hover {
-        background: var(--ex-color-error-alpha-20);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-error-alpha-20);
+        }
       }
     }
 
@@ -536,8 +555,10 @@
         background: var(--ex-color-info);
       }
 
-      &:hover {
-        background: var(--ex-color-info-alpha-20);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-info-alpha-20);
+        }
       }
     }
 
@@ -549,8 +570,10 @@
         background: var(--ex-color-primary);
       }
 
-      &:hover {
-        background: var(--ex-color-primary-alpha-20);
+      @media (hover: hover) {
+        &:hover {
+          background: var(--ex-color-primary-alpha-20);
+        }
       }
     }
   }
@@ -599,10 +622,12 @@
     cursor: pointer;
     @include transition(all);
 
-    &:hover {
-      border-color: var(--ex-color-neon-blue-500);
-      transform: translateY(-2px);
-      @include neon-glow('blue', 'sm');
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--ex-color-neon-blue-500);
+        transform: translateY(-2px);
+        @include neon-glow('blue', 'sm');
+      }
     }
 
     &:focus-visible {

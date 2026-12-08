@@ -337,6 +337,19 @@
     }
   }
 
+  // 独立交互徽章在触屏设备通过透明伪元素扩展点击热区至 44px
+  @media (pointer: coarse) {
+    &--clickable {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -10px;
+      }
+    }
+  }
+
   // 状态文本
   &__status-text {
     color: var(--ex-color-text-primary);

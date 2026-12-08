@@ -138,12 +138,14 @@
     cursor: pointer;
     @include transition((transform, border-color, filter));
 
-    &:hover:not(.ex-card--loading) {
-      transform: translateY(-2px);
-      filter: component-var(card, filter-shadow-lg) drop-shadow(0 0 8px var(--ex-card-glow));
+    @media (hover: hover) {
+      &:hover:not(.ex-card--loading) {
+        transform: translateY(-2px);
+        filter: component-var(card, filter-shadow-lg) drop-shadow(0 0 8px var(--ex-card-glow));
 
-      .ex-card__cover-image {
-        transform: scale(1.05);
+        .ex-card__cover-image {
+          transform: scale(1.05);
+        }
       }
     }
 
@@ -216,8 +218,10 @@
       }
 
       // 点击监听器也会创建主操作按钮，无需同时设置 hoverable 才能获得语义反馈。
-      &:is(.ex-card--hoverable, .ex-card--clickable):hover:not(.ex-card--loading) {
-        --ex-card-border-color: var(--ex-color-#{$type}-hover);
+      @media (hover: hover) {
+        &:is(.ex-card--hoverable, .ex-card--clickable):hover:not(.ex-card--loading) {
+          --ex-card-border-color: var(--ex-color-#{$type}-hover);
+        }
       }
     }
   }
@@ -303,8 +307,10 @@
     @include transition(opacity);
   }
 
-  .ex-card--hoverable:hover &::after {
-    opacity: 1;
+  @media (hover: hover) {
+    .ex-card--hoverable:hover &::after {
+      opacity: 1;
+    }
   }
 }
 

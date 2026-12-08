@@ -8,11 +8,18 @@
 // Notification 组件样式 - 赛博朋克风格
 // ============================================================================
 
+// 命令式容器兜底 z-index 与字体栈，与 ConfigProvider toast 层对齐
+.ex-notification-container {
+  z-index: var(--ex-z-toast, 1080);
+  font-family: var(--ex-font-secondary);
+}
+
 .ex-notification {
   display: flex;
   align-items: flex-start;
   width: 330px;
   padding: var(--ex-spacing-4);
+  font-family: var(--ex-font-secondary);
   border-radius: var(--ex-radius-lg);
   border: 1px solid transparent;
   background-color: var(--ex-color-bg-surface);
@@ -27,8 +34,10 @@
     cursor: pointer;
   }
 
-  &--clickable:hover {
-    transform: translateX(-4px);
+  @media (hover: hover) {
+    &--clickable:hover {
+      transform: translateX(-4px);
+    }
   }
 
   &:focus-visible {
@@ -117,11 +126,13 @@
     opacity: 0.75;
     @include safe-transition(all);
 
-    &:hover {
-      opacity: 1;
-      color: var(--ex-color-text-primary);
-      background: var(--ex-color-bg-hover);
-      transform: scale(1.1);
+    @media (hover: hover) {
+      &:hover {
+        opacity: 1;
+        color: var(--ex-color-text-primary);
+        background: var(--ex-color-bg-hover);
+        transform: scale(1.1);
+      }
     }
 
     &:active {
@@ -159,7 +170,9 @@
       rgba(var(--ex-color-neon-blue-500-rgb), 0.05) 100%
     );
     border-color: var(--ex-color-neon-blue-alpha-30);
-    @include optimized-neon-glow('blue', 'sm');
+    box-shadow:
+      var(--ex-shadow-xl),
+      0 0 10px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-20));
 
     .ex-notification__title {
       color: var(--ex-color-neon-blue-500);
@@ -221,17 +234,21 @@
   // 位置变体
   // ============================================================================
 
-  &--top-right,
-  &--bottom-right {
-    &:hover {
-      transform: translateX(-4px);
+  &--clickable.ex-notification--top-right,
+  &--clickable.ex-notification--bottom-right {
+    @media (hover: hover) {
+      &:hover {
+        transform: translateX(-4px);
+      }
     }
   }
 
-  &--top-left,
-  &--bottom-left {
-    &:hover {
-      transform: translateX(4px);
+  &--clickable.ex-notification--top-left,
+  &--clickable.ex-notification--bottom-left {
+    @media (hover: hover) {
+      &:hover {
+        transform: translateX(4px);
+      }
     }
   }
 

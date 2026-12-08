@@ -30,11 +30,18 @@
       border-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       box-shadow var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover,
     &:focus-visible {
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-primary);
       box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-bg-elevated);
+        border-color: var(--ex-color-primary);
+        box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+      }
     }
 
     &:focus-visible {
@@ -67,12 +74,19 @@
       transform var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
   }
 
-  &__drag:hover &__drag-icon,
   &__drag:focus-visible &__drag-icon,
   &__drag.is-dragover &__drag-icon {
     color: var(--ex-color-primary);
     opacity: 1;
     transform: translateY(-4px);
+  }
+
+  @media (hover: hover) {
+    &__drag:hover &__drag-icon {
+      color: var(--ex-color-primary);
+      opacity: 1;
+      transform: translateY(-4px);
+    }
   }
 
   &__drag-text {
@@ -126,11 +140,18 @@
       opacity var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       transform var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover,
     &:focus-within {
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-primary);
       box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-bg-elevated);
+        border-color: var(--ex-color-primary);
+        box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
+      }
     }
 
     &--text {
@@ -236,9 +257,14 @@
     cursor: pointer;
     transition: color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:not(:disabled):hover,
     &:not(:disabled):focus-visible {
       color: var(--ex-color-primary);
+    }
+
+    @media (hover: hover) {
+      &:not(:disabled):hover {
+        color: var(--ex-color-primary);
+      }
     }
 
     &:disabled {
@@ -257,9 +283,11 @@
     flex: 0 0 auto;
     color: var(--ex-color-text-secondary);
 
-    &:not(:disabled):hover {
-      color: var(--ex-color-primary);
-      background: var(--ex-color-primary-alpha-10);
+    @media (hover: hover) {
+      &:not(:disabled):hover {
+        color: var(--ex-color-primary);
+        background: var(--ex-color-primary-alpha-10);
+      }
     }
   }
 
@@ -360,9 +388,11 @@
     .ex-button {
       color: var(--ex-color-white);
 
-      &:not(:disabled):hover {
-        color: var(--ex-color-white);
-        background: var(--ex-color-white-alpha-10);
+      @media (hover: hover) {
+        &:not(:disabled):hover {
+          color: var(--ex-color-white);
+          background: var(--ex-color-white-alpha-10);
+        }
       }
 
       &:focus-visible {
@@ -371,9 +401,29 @@
     }
   }
 
-  &__list-item--picture-card:hover &__list-item-card-actions,
   &__list-item--picture-card:focus-within &__list-item-card-actions {
     opacity: 1;
+  }
+
+  @media (hover: hover) {
+    &__list-item--picture-card:hover &__list-item-card-actions {
+      opacity: 1;
+    }
+  }
+
+  // 无悬浮能力触屏设备上直接展示图片卡片操作栏，避免操作入口永远不可见
+  @media (hover: none) {
+    &__list-item--picture-card &__list-item-card-actions {
+      opacity: 1;
+    }
+  }
+
+  @media (pointer: coarse) {
+    &__list-item-actions .ex-button,
+    &__list-item-card-actions .ex-button {
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
+    }
   }
 
   &__list-item-card-progress {
@@ -423,9 +473,14 @@
     border: 0;
     cursor: pointer;
 
-    &:not(:disabled):hover,
     &:not(:disabled):focus-visible {
       color: var(--ex-color-primary);
+    }
+
+    @media (hover: hover) {
+      &:not(:disabled):hover {
+        color: var(--ex-color-primary);
+      }
     }
 
     &:disabled {
@@ -452,9 +507,14 @@
     transition: transform var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
   }
 
-  &__upload-trigger-content:not(:disabled):hover &__upload-trigger-icon,
   &__upload-trigger-content:not(:disabled):focus-visible &__upload-trigger-icon {
     transform: scale(1.12);
+  }
+
+  @media (hover: hover) {
+    &__upload-trigger-content:not(:disabled):hover &__upload-trigger-icon {
+      transform: scale(1.12);
+    }
   }
 
   &__upload-trigger-text {

@@ -101,7 +101,7 @@ const props = withDefaults(defineProps<ExQRCodeProps>(), {
   fgColor: '#000000',
   includeMargin: true,
   bordered: true,
-  borderRadius: 8,
+  borderRadius: 0,
   iconSize: 40,
   type: 'default',
 });
@@ -139,7 +139,7 @@ const normalizedIconSize = computed(() =>
   clampFiniteNumber(props.iconSize, 0, normalizedSize.value, Math.min(40, normalizedSize.value))
 );
 const normalizedBorderRadius = computed(() =>
-  clampFiniteNumber(props.borderRadius, 0, normalizedSize.value / 2, 8)
+  clampFiniteNumber(props.borderRadius, 0, normalizedSize.value / 2, 0)
 );
 
 // 计算属性

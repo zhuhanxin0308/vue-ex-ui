@@ -5,6 +5,8 @@
 .ex-modal-root {
   position: fixed;
   inset: 0;
+  z-index: var(--ex-z-modal, 1050);
+  font-family: var(--ex-font-secondary);
   overflow: hidden;
   isolation: isolate;
 
@@ -339,6 +341,18 @@
     .ex-button {
       inline-size: 100%;
     }
+  }
+
+  .ex-modal-close {
+    min-width: var(--ex-touch-target-min, 44px);
+    min-height: var(--ex-touch-target-min, 44px);
+  }
+}
+
+@media (pointer: coarse) {
+  .ex-modal-close {
+    min-width: var(--ex-touch-target-min, 44px);
+    min-height: var(--ex-touch-target-min, 44px);
   }
 }
 

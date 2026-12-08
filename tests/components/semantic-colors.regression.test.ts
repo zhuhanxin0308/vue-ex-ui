@@ -2,6 +2,7 @@ import { resolve } from 'node:path';
 import { afterEach, beforeAll, afterAll, describe, expect, it } from 'vitest';
 import { enableAutoUnmount, mount } from '@vue/test-utils';
 import { compile } from 'sass-embedded';
+import postcss from 'postcss';
 import ExAlert from '../../src/components/alert/ExAlert.vue';
 import ExBadge from '../../src/components/badge/ExBadge.vue';
 import ExCard from '../../src/components/card/ExCard.vue';
@@ -9,10 +10,21 @@ import ExCard from '../../src/components/card/ExCard.vue';
 enableAutoUnmount(afterEach);
 const styles = document.createElement('style');
 
+/** jsdom 不评估 @media 块内的层叠样式，测试桌面悬停契约时展开 @media (hover: hover)。 */
+function unwrapDesktopHoverMedia(css: string): string {
+  const root = postcss.parse(css);
+  root.walkAtRules('media', atRule => {
+    if (atRule.params.replace(/\s+/g, '') === '(hover:hover)') {
+      atRule.replaceWith(atRule.nodes ?? []);
+    }
+  });
+  return root.toString();
+}
+
 beforeAll(() => {
   // 在实际组件节点上读取层叠后的语义变量，悬停由 jsdom 的指针状态触发。
   styles.textContent = ['alert/ExAlert', 'badge/ExBadge', 'card/ExCard']
-    .map(file => compile(resolve(`src/components/${file}.scss`)).css)
+    .map(file => unwrapDesktopHoverMedia(compile(resolve(`src/components/${file}.scss`)).css))
     .join('\n');
   document.head.appendChild(styles);
 });

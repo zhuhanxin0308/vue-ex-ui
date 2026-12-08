@@ -175,7 +175,7 @@ describe('ExLoading', () => {
       (wrapper.get('.ex-loading').element as HTMLElement).style.getPropertyValue(
         '--ex-loading-z-index'
       )
-    ).toBe('1040');
+    ).toBe('1100');
   });
 
   it('遮罩默认不可关闭，启用后发送受控更新与 close 事件', async () => {
@@ -232,11 +232,11 @@ describe('ExLoading', () => {
     await nextTick();
 
     const loading = document.body.querySelector<HTMLElement>('.ex-loading');
-    expect(loading?.style.getPropertyValue('--ex-loading-z-index')).toBe('3050');
+    expect(loading?.style.getPropertyValue('--ex-loading-z-index')).toBe('3100');
 
     await wrapper.setProps({ zIndex: 3200 });
     await nextTick();
-    expect(loading?.style.getPropertyValue('--ex-loading-z-index')).toBe('3250');
+    expect(loading?.style.getPropertyValue('--ex-loading-z-index')).toBe('3300');
   });
 
   it('全屏 Teleport 显式继承动画与霓虹开关', async () => {

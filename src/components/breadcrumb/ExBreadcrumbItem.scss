@@ -55,23 +55,25 @@
       pointer-events: none;
     }
 
-    &:hover {
-      color: var(--ex-color-primary);
-      background: var(--ex-color-bg-hover);
-      border-color: var(--ex-color-primary-alpha-30);
-      transform: translateY(-1px);
-
-      &::before {
-        opacity: 1;
-      }
-
-      .ex-breadcrumb-item__icon {
-        transform: scale(1.1);
-      }
-
-      ~ .ex-breadcrumb-item__separator {
-        opacity: 1;
+    @media (hover: hover) {
+      &:hover {
         color: var(--ex-color-primary);
+        background: var(--ex-color-bg-hover);
+        border-color: var(--ex-color-primary-alpha-30);
+        transform: translateY(-1px);
+
+        &::before {
+          opacity: 1;
+        }
+
+        .ex-breadcrumb-item__icon {
+          transform: scale(1.1);
+        }
+
+        ~ .ex-breadcrumb-item__separator {
+          opacity: 1;
+          color: var(--ex-color-primary);
+        }
       }
     }
 
@@ -231,14 +233,14 @@
 // ============================================================================
 
 @include mobile {
-  .ex-breadcrumb-item {
-    &__link,
-    &__text-wrapper {
+  .ex-breadcrumb-item.ex-breadcrumb-item {
+    .ex-breadcrumb-item__link,
+    .ex-breadcrumb-item__text-wrapper {
       padding: var(--ex-spacing-1) var(--ex-spacing-2);
       font-size: var(--ex-text-sm);
     }
 
-    &__separator {
+    .ex-breadcrumb-item__separator {
       font-size: var(--ex-text-xs);
       margin: 0 var(--ex-spacing-1);
     }

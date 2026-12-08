@@ -51,7 +51,7 @@
   }
 }
 
-.ex-list--split .ex-list__item {
+.ex-list--split:not(.ex-list--grid) .ex-list__item {
   border-bottom: 1px solid var(--ex-color-border-primary);
 
   &:last-child {
@@ -90,9 +90,15 @@
   }
 
   &:focus-visible {
+    z-index: 2;
     outline: 2px solid var(--ex-color-border-focus);
     outline-offset: -2px;
   }
+}
+
+.ex-list__item:has(> .ex-list__item-primary-action:focus-visible) {
+  outline: 2px solid var(--ex-color-border-focus);
+  outline-offset: -2px;
 }
 
 .ex-list--clickable .ex-list__item-surface {
@@ -113,12 +119,14 @@
   }
 }
 
-.ex-list--hoverable .ex-list__item:not(.ex-list__item--disabled):hover .ex-list__item-surface {
-  background: var(--ex-color-bg-hover);
-  box-shadow: inset 3px 0 0 var(--ex-color-neon-blue-500);
+@media (hover: hover) {
+  .ex-list--hoverable .ex-list__item:not(.ex-list__item--disabled):hover .ex-list__item-surface {
+    background: var(--ex-color-bg-hover);
+    box-shadow: inset 3px 0 0 var(--ex-color-neon-blue-500);
 
-  .ex-list__item-extra {
-    color: var(--ex-color-text-secondary);
+    .ex-list__item-extra {
+      color: var(--ex-color-text-secondary);
+    }
   }
 }
 

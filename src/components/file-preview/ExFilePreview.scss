@@ -70,10 +70,12 @@
       filter: brightness(0) invert(1);
     }
 
-    &:not(:disabled):hover {
-      color: var(--ex-color-white);
-      background: var(--ex-color-primary-alpha-20);
-      border-color: transparent;
+    @media (hover: hover) {
+      &:not(:disabled):hover {
+        color: var(--ex-color-white);
+        background: var(--ex-color-primary-alpha-20);
+        border-color: transparent;
+      }
     }
 
     &:disabled {
@@ -132,9 +134,11 @@
       background-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       box-shadow var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:not(:disabled):hover {
-      background: var(--ex-color-primary-alpha-60);
-      box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
+    @media (hover: hover) {
+      &:not(:disabled):hover {
+        background: var(--ex-color-primary-alpha-60);
+        box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
+      }
     }
   }
 
@@ -351,8 +355,8 @@
     }
 
     &__toolbar-btn.ex-button {
-      width: 32px;
-      height: 32px;
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
     }
 
     &__toolbar-scale {
@@ -364,8 +368,8 @@
     }
 
     &__nav.ex-button {
-      width: 40px;
-      height: 40px;
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
     }
 
     &__nav--prev {
@@ -387,6 +391,14 @@
 
     &__code-lines li {
       grid-template-columns: 2.75rem minmax(0, 1fr);
+    }
+  }
+
+  @media (pointer: coarse) {
+    &__toolbar-btn.ex-button,
+    &__nav.ex-button {
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
     }
   }
 

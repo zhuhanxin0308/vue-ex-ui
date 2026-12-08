@@ -210,11 +210,13 @@
       box-shadow var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       transform var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover {
-      background: var(--ex-color-bg-hover);
-      border-color: var(--ex-color-neon-blue-500);
-      color: var(--ex-color-neon-blue-500);
-      box-shadow: 0 0 10px var(--ex-glow-color, rgba(var(--ex-color-neon-blue-500-rgb), 0.3));
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-bg-hover);
+        border-color: var(--ex-color-neon-blue-500);
+        color: var(--ex-color-neon-blue-500);
+        box-shadow: 0 0 10px var(--ex-glow-color, rgba(var(--ex-color-neon-blue-500-rgb), 0.3));
+      }
     }
 
     &:focus-visible {
@@ -230,10 +232,12 @@
       border-color: var(--ex-color-success);
       color: var(--ex-color-success);
 
-      &:hover {
-        border-color: var(--ex-color-success);
-        color: var(--ex-color-success);
-        box-shadow: 0 0 10px var(--ex-glow-color, rgba(var(--ex-color-success-rgb), 0.3));
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--ex-color-success);
+          color: var(--ex-color-success);
+          box-shadow: 0 0 10px var(--ex-glow-color, rgba(var(--ex-color-success-rgb), 0.3));
+        }
       }
     }
   }
@@ -265,7 +269,7 @@
 
     &::-webkit-scrollbar-thumb {
       background: var(--ex-color-border-primary);
-      border-radius: 5px;
+      border-radius: var(--ex-radius-sm);
 
       &:hover {
         background: var(--ex-color-neon-blue-500);
@@ -515,6 +519,14 @@
 
     .ex-code__header {
       padding: var(--ex-spacing-2) var(--ex-spacing-3);
+    }
+  }
+
+  @media (pointer: coarse) {
+    &__copy-btn {
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
+      justify-content: center;
     }
   }
 

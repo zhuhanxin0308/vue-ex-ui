@@ -202,8 +202,10 @@
     top: 50%;
     transform: translate(var(--ex-slider-center-x), var(--ex-slider-center-y));
 
-    &:hover {
-      transform: translate(var(--ex-slider-center-x), var(--ex-slider-center-y)) scale(1.1);
+    @media (hover: hover) {
+      &:hover {
+        transform: translate(var(--ex-slider-center-x), var(--ex-slider-center-y)) scale(1.1);
+      }
     }
 
     &:focus-visible {
@@ -220,8 +222,10 @@
     left: 50%;
     transform: translate(var(--ex-slider-center-x), var(--ex-slider-center-y));
 
-    &:hover {
-      transform: translate(var(--ex-slider-center-x), var(--ex-slider-center-y)) scale(1.1);
+    @media (hover: hover) {
+      &:hover {
+        transform: translate(var(--ex-slider-center-x), var(--ex-slider-center-y)) scale(1.1);
+      }
     }
 
     &:focus-visible {
@@ -233,14 +237,25 @@
     }
   }
 
-  &:hover {
-    @include neon-glow('blue', 'md');
+  @media (hover: hover) {
+    &:hover {
+      @include neon-glow('blue', 'md');
+    }
   }
 
   &:focus-visible {
     outline: 2px solid var(--ex-color-border-focus);
     outline-offset: 2px;
     @include neon-glow('blue', 'lg');
+  }
+
+  // 扩展触屏点击热区至 44px 而不改变桌面视觉圆钮大小
+  @media (pointer: coarse) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -13px;
+    }
   }
 
   &.is-dragging {
@@ -367,8 +382,10 @@
     transform: translate(var(--ex-slider-center-x), var(--ex-slider-center-y));
   }
 
-  .ex-slider:hover & {
-    background: var(--ex-color-border-secondary);
+  @media (hover: hover) {
+    .ex-slider:hover & {
+      background: var(--ex-color-border-secondary);
+    }
   }
 }
 
@@ -407,8 +424,10 @@
   white-space: nowrap;
   @include transition(color);
 
-  .ex-slider:hover & {
-    color: var(--ex-color-text-primary);
+  @media (hover: hover) {
+    .ex-slider:hover & {
+      color: var(--ex-color-text-primary);
+    }
   }
 }
 

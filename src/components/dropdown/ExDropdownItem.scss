@@ -11,10 +11,16 @@
     color var(--ex-motion-duration-fast) var(--ex-motion-ease-out),
     background-color var(--ex-motion-duration-fast) var(--ex-motion-ease-out);
 
-  &:hover:not(&--disabled),
   &--active:not(&--disabled) {
     color: var(--ex-color-primary-hover);
     background: var(--ex-color-primary-alpha-10);
+  }
+
+  @media (hover: hover) {
+    &:hover:not(&--disabled) {
+      color: var(--ex-color-primary-hover);
+      background: var(--ex-color-primary-alpha-10);
+    }
   }
 
   &--disabled {

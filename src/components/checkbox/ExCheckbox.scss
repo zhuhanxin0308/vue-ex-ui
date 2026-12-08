@@ -10,6 +10,7 @@
 .ex-checkbox {
   position: relative;
   display: inline-flex;
+  flex-direction: column;
   box-sizing: border-box;
   min-width: 0;
   max-width: 100%;

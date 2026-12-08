@@ -142,8 +142,7 @@ const configTheme = useConfigTheme();
 const themeOverrides = useThemeOverrides();
 const animationEnabled = useAnimation();
 const neonEnabled = useNeonEffect();
-const overlayZIndex = useZIndexLayer('overlay');
-const modalZIndex = useZIndexLayer('modal');
+const loadingZIndex = useZIndexLayer('loading');
 
 const OBSOLETE_ATTRS = new Set([
   'loading',
@@ -198,9 +197,7 @@ const loadingStyles = computed<Record<string, string>>(() => {
   const color = normalizeLoadingColor(props.color);
   const zIndex = normalizeLoadingZIndex(props.zIndex);
   if (color) styles['--ex-loading-color'] = color;
-  styles['--ex-loading-z-index'] = String(
-    zIndex ?? (props.fullscreen ? modalZIndex.value : overlayZIndex.value)
-  );
+  styles['--ex-loading-z-index'] = String(zIndex ?? loadingZIndex.value);
   return styles;
 });
 

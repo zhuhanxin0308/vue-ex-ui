@@ -16,7 +16,7 @@
   --ex-color-secondary-hover: #553aa8;
   --ex-color-secondary-active: #452f8c;
   --ex-color-secondary-on-soft: var(--ex-color-secondary-active);
-  @include theme-color(accent, #c2298a, 10 20);
+  @include theme-color(accent, #c2298a, 10 20 30);
 
   @include theme-color(success, #18794e, $semantic-stops);
   --ex-color-success-hover: #0f5f3d;

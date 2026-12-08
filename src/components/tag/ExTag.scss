@@ -196,9 +196,11 @@
     touch-action: manipulation;
     @include transition((background-color, color, box-shadow, transform));
 
-    &:hover {
-      // 细轮廓沿用标签墨色，实心标签不会在关闭图标后再叠一层暗底。
-      box-shadow: inset 0 0 0 1px currentColor;
+    @media (hover: hover) {
+      &:hover {
+        // 细轮廓沿用标签墨色，实心标签不会在关闭图标后再叠一层暗底。
+        box-shadow: inset 0 0 0 1px currentColor;
+      }
     }
 
     &:active {

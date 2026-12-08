@@ -35,8 +35,10 @@
       color: var(--ex-color-text-tertiary);
     }
 
-    &:hover:not(:disabled) {
-      border-color: var(--ex-color-neon-blue-500);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        border-color: var(--ex-color-neon-blue-500);
+      }
     }
 
     &:focus-visible {
@@ -80,8 +82,10 @@
     pointer-events: auto;
     transition: color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover {
-      color: var(--ex-color-neon-blue-500);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ex-color-neon-blue-500);
+      }
     }
 
     &:focus-visible {
@@ -146,10 +150,12 @@
       background-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       border-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover {
-      color: var(--ex-color-neon-blue-500);
-      background: var(--ex-color-neon-blue-alpha-10);
-      border-color: var(--ex-color-neon-blue-500);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ex-color-neon-blue-500);
+        background: var(--ex-color-neon-blue-alpha-10);
+        border-color: var(--ex-color-neon-blue-500);
+      }
     }
 
     &:focus-visible {
@@ -212,9 +218,11 @@
       border-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       box-shadow var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover:not(:disabled):not(&--selected, &--range-start, &--range-end) {
-      background: var(--ex-color-neon-blue-alpha-10);
-      border-color: var(--ex-color-neon-blue-500);
+    @media (hover: hover) {
+      &:hover:not(:disabled):not(&--selected, &--range-start, &--range-end) {
+        background: var(--ex-color-neon-blue-alpha-10);
+        border-color: var(--ex-color-neon-blue-500);
+      }
     }
 
     &:focus-visible {
@@ -365,10 +373,12 @@
     background: transparent;
     border: 1px solid var(--ex-color-border-control);
 
-    &:hover:not(:disabled) {
-      color: var(--ex-color-neon-blue-500);
-      background: var(--ex-color-neon-blue-alpha-10);
-      border-color: var(--ex-color-neon-blue-500);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        color: var(--ex-color-neon-blue-500);
+        background: var(--ex-color-neon-blue-alpha-10);
+        border-color: var(--ex-color-neon-blue-500);
+      }
     }
   }
 
@@ -379,9 +389,11 @@
     border: 1px solid transparent;
     @include neon-glow('blue', 'sm');
 
-    &:hover:not(:disabled) {
-      box-shadow: var(--ex-shadow-md);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        box-shadow: var(--ex-shadow-md);
+        transform: translateY(-1px);
+      }
     }
   }
 
@@ -439,10 +451,9 @@
     }
 
     &__dropdown {
-      right: 0;
-      left: 0;
-      width: auto;
+      width: min(360px, calc(100vw - 16px));
       min-width: 0;
+      max-width: calc(100vw - 16px);
     }
 
     &__panel {
@@ -452,6 +463,33 @@
     &__calendar-grid {
       grid-template-columns: repeat(7, minmax(28px, 1fr));
     }
+  }
+}
+
+@media (pointer: coarse) {
+  .ex-datetime-picker__clear {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+    }
+  }
+
+  .ex-datetime-picker__nav-btn {
+    min-width: var(--ex-touch-target-min, 44px);
+    min-height: var(--ex-touch-target-min, 44px);
+  }
+
+  .ex-datetime-picker__day {
+    min-height: var(--ex-touch-target-min, 44px);
+  }
+
+  .ex-datetime-picker__time-input,
+  .ex-datetime-picker__today-btn,
+  .ex-datetime-picker__confirm-btn {
+    min-height: var(--ex-touch-target-min, 44px);
   }
 }
 

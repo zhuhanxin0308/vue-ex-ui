@@ -67,8 +67,10 @@
       border-color 0.2s ease,
       box-shadow 0.2s ease;
 
-    &:hover {
-      border-color: var(--ex-color-primary-alpha-50);
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--ex-color-primary-alpha-50);
+      }
     }
 
     &:focus-visible {
@@ -104,8 +106,10 @@
     border: 0;
     transition: color 0.2s ease;
 
-    &:hover {
-      color: var(--ex-color-text-secondary);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ex-color-text-secondary);
+      }
     }
   }
 
@@ -201,9 +205,11 @@
       outline-offset: -2px;
     }
 
-    &:hover:not(.is-disabled) {
-      background: var(--ex-color-bg-hover);
-      color: var(--ex-color-text-primary);
+    @media (hover: hover) {
+      &:hover:not(.is-disabled) {
+        background: var(--ex-color-bg-hover);
+        color: var(--ex-color-text-primary);
+      }
     }
 
     &.is-selected {
@@ -215,6 +221,12 @@
     &.is-disabled {
       color: var(--ex-color-text-disabled);
       cursor: not-allowed;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .ex-time-picker__cell {
+      min-height: var(--ex-touch-target-min, 44px);
     }
   }
 
@@ -234,8 +246,10 @@
     cursor: pointer;
     font-size: var(--ex-text-sm);
 
-    &:hover {
-      color: var(--ex-color-primary);
+    @media (hover: hover) {
+      &:hover {
+        color: var(--ex-color-primary);
+      }
     }
   }
 
@@ -248,8 +262,10 @@
     cursor: pointer;
     font-size: var(--ex-text-sm);
 
-    &:hover {
-      background: var(--ex-color-primary-hover);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-primary-hover);
+      }
     }
   }
 }

@@ -22,7 +22,7 @@ import type {
 const DEFAULT_CONFIG: NotificationGlobalConfig = {
   duration: 4500,
   offset: 16,
-  zIndex: 2000,
+  zIndex: resolveZIndexLayer(1000, 'toast'),
   maxCount: 10,
   showIcon: true,
   closable: true,

@@ -12,10 +12,12 @@
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: var(--ex-z-modal, 1050);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--ex-spacing-4);
+  font-family: var(--ex-font-secondary);
   overflow-y: auto;
 
   // 居中模式
@@ -279,11 +281,13 @@
   flex-shrink: 0;
   @include transition(all);
 
-  &:hover {
-    background: var(--ex-color-primary-hover);
-    border-color: var(--ex-color-primary-hover);
-    color: var(--ex-button-ink-on-bright);
-    @include neon-glow('blue', 'sm');
+  @media (hover: hover) {
+    &:hover {
+      background: var(--ex-color-primary-hover);
+      border-color: var(--ex-color-primary-hover);
+      color: var(--ex-button-ink-on-bright);
+      @include neon-glow('blue', 'sm');
+    }
   }
 
   &:active {
@@ -348,6 +352,13 @@
     .ex-button {
       width: 100%;
     }
+  }
+}
+
+@media (pointer: coarse) {
+  .ex-dialog__close {
+    min-width: var(--ex-touch-target-min, 44px);
+    min-height: var(--ex-touch-target-min, 44px);
   }
 }
 

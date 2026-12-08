@@ -4,9 +4,9 @@
   position: relative;
   display: flex;
   clear: both;
-  margin: var(--ex-divider-margin, 24px 0);
+  margin: var(--ex-divider-margin, var(--ex-divider-horizontal-margin, 24px 0));
   font-family: var(--ex-font-secondary);
-  font-size: var(--ex-text-base);
+  font-size: var(--ex-divider-font-size, var(--ex-text-base));
   color: var(--ex-divider-text-color, var(--ex-color-text-primary));
 
   &--horizontal {
@@ -23,7 +23,7 @@
     width: auto;
     min-width: 0;
     height: 1em;
-    margin: var(--ex-divider-margin, 0 8px);
+    margin: var(--ex-divider-margin, var(--ex-divider-vertical-margin, 0 8px));
     vertical-align: middle;
   }
 
@@ -144,17 +144,6 @@
     --ex-divider-size: 2px;
 
     font-size: var(--ex-text-lg);
-  }
-
-  &:hover {
-    &.ex-divider--horizontal .ex-divider__line::after {
-      opacity: 0.3;
-    }
-
-    &:not(.ex-divider--plain) .ex-divider__content {
-      color: var(--ex-color-neon-blue-500);
-      text-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-30));
-    }
   }
 
   @include mobile {

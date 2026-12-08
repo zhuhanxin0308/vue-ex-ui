@@ -169,7 +169,7 @@
                 y="0"
                 :width="waveWidth"
                 :height="waveHeight"
-                :rx="8"
+                :rx="0"
               />
             </clipPath>
 

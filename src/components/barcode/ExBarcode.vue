@@ -108,7 +108,7 @@ const props = withDefaults(defineProps<ExBarcodeProps>(), {
   flat: false,
   type: 'default',
   bordered: true,
-  borderRadius: 8,
+  borderRadius: 0,
 });
 
 const { t } = useI18n();

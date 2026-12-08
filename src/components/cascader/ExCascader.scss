@@ -28,7 +28,9 @@
     border: 1px solid var(--ex-color-border-control);
     border-radius: var(--ex-radius-base);
     &:focus-within {
-      border-color: var(--ex-color-primary);
+      border-color: var(--ex-color-border-focus);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
       box-shadow: 0 0 0 2px var(--ex-color-primary-alpha-20);
     }
   }
@@ -37,11 +39,18 @@
     flex: 1;
     min-width: 80px;
     width: auto;
-    min-height: 32px;
+    height: auto;
+    min-height: 28px;
     padding: 0;
     border: 0;
     box-shadow: none;
     background: transparent;
+
+    &:focus {
+      border: 0;
+      box-shadow: none;
+      outline: none;
+    }
   }
 
   &__tags {
@@ -106,11 +115,12 @@
     }
   }
 
-  // 输入框
+  // 输入框（对齐表单家族 32 / 40 / 48px 高度梯度）
   &__input {
     width: 100%;
+    height: var(--ex-input-height-md, 40px);
     min-height: var(--ex-input-height-md, 40px);
-    padding: var(--ex-spacing-2) var(--ex-spacing-3);
+    padding: 0 var(--ex-spacing-3);
     padding-right: calc(var(--ex-input-action-width-md, 36px) + var(--ex-spacing-3));
     background: var(--ex-color-bg-secondary);
     border: 1px solid var(--ex-color-border-control);
@@ -131,8 +141,10 @@
       color: var(--ex-color-text-tertiary);
     }
 
-    &:hover:not(:disabled) {
-      border-color: var(--ex-color-neon-blue-500);
+    @media (hover: hover) {
+      &:hover:not(:disabled) {
+        border-color: var(--ex-color-neon-blue-500);
+      }
     }
 
     &:focus {
@@ -173,9 +185,11 @@
     transition-duration: var(--ex-motion-duration-base);
     transition-timing-function: var(--ex-motion-ease-in-out);
 
-    &:hover {
-      background: var(--ex-color-bg-hover);
-      color: var(--ex-color-primary-hover);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-bg-hover);
+        color: var(--ex-color-primary-hover);
+      }
     }
   }
 
@@ -240,9 +254,11 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 
-    &:hover {
-      background: var(--ex-color-bg-hover);
-      color: var(--ex-color-neon-blue-500);
+    @media (hover: hover) {
+      &:hover {
+        background: var(--ex-color-bg-hover);
+        color: var(--ex-color-neon-blue-500);
+      }
     }
 
     &:focus-visible {
@@ -325,7 +341,7 @@
 
     &::-webkit-scrollbar-thumb {
       background: var(--ex-color-border-primary);
-      border-radius: 3px;
+      border-radius: var(--ex-radius-sm);
 
       &:hover {
         background: var(--ex-color-neon-blue-500);
@@ -367,9 +383,11 @@
       background-color var(--ex-motion-duration-base) var(--ex-motion-ease-in-out),
       opacity var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
-    &:hover:not(&--disabled) {
-      background: var(--ex-color-bg-hover);
-      color: var(--ex-color-primary-hover);
+    @media (hover: hover) {
+      &:hover:not(&--disabled) {
+        background: var(--ex-color-bg-hover);
+        color: var(--ex-color-primary-hover);
+      }
     }
 
     &--active,
@@ -389,9 +407,14 @@
       font-weight: var(--ex-font-medium);
     }
 
-    &:is(:hover, &--active, &--keyboard, &--selected):not(&--disabled)
-      .ex-cascader__search-result-path {
+    &:is(&--active, &--keyboard, &--selected):not(&--disabled) .ex-cascader__search-result-path {
       color: var(--ex-color-text-secondary);
+    }
+
+    @media (hover: hover) {
+      &:hover:not(&--disabled) .ex-cascader__search-result-path {
+        color: var(--ex-color-text-secondary);
+      }
     }
 
     &--disabled {
@@ -439,9 +462,10 @@
 
   // 尺寸
   &--small {
-    .ex-cascader__input {
+    &:not(.ex-cascader--multiple) .ex-cascader__input {
+      height: var(--ex-input-height-sm, 32px);
       min-height: var(--ex-input-height-sm, 32px);
-      padding: var(--ex-spacing-1) var(--ex-spacing-2);
+      padding: 0 var(--ex-spacing-2);
       padding-right: calc(var(--ex-input-action-width-sm, 32px) + var(--ex-spacing-2));
       font-size: var(--ex-text-sm);
     }
@@ -459,9 +483,10 @@
   }
 
   &--large {
-    .ex-cascader__input {
+    &:not(.ex-cascader--multiple) .ex-cascader__input {
+      height: var(--ex-input-height-lg, 48px);
       min-height: var(--ex-input-height-lg, 48px);
-      padding: var(--ex-spacing-3) var(--ex-spacing-4);
+      padding: 0 var(--ex-spacing-4);
       padding-right: calc(var(--ex-input-action-width-lg, 40px) + var(--ex-spacing-3));
       font-size: var(--ex-text-lg);
     }
@@ -554,40 +579,39 @@
     }
   }
 
-  // 触摸设备使用统一的 44px 交互目标，桌面端继续保留紧凑尺寸。
-  @media (pointer: coarse) {
-    .ex-cascader__input {
-      min-height: var(--ex-input-touch-target, 44px);
-      padding-right: calc(var(--ex-input-touch-target, 44px) + var(--ex-spacing-2));
-    }
-
-    .ex-cascader__option {
-      min-height: var(--ex-input-touch-target, 44px);
-    }
-
-    .ex-cascader__clear {
-      width: var(--ex-input-touch-target, 44px);
-      min-width: var(--ex-input-touch-target, 44px);
-      height: var(--ex-input-touch-target, 44px);
-      min-height: var(--ex-input-touch-target, 44px);
-      padding: 0;
-    }
-  }
-
-  // 减少动态效果
-  @media (prefers-reduced-motion: reduce) {
-    .ex-cascader__input,
-    .ex-cascader__option,
-    .ex-cascader__arrow {
-      transition: none;
-    }
-  }
-
   // 高对比度模式
   @media (prefers-contrast: more) {
     .ex-cascader__input {
       border-width: 2px;
     }
+  }
+}
+
+// 顶层触摸与减弱动效规则，同时覆盖 Teleport 至 body 的下拉选项
+@media (pointer: coarse) {
+  .ex-cascader__input {
+    min-height: var(--ex-input-touch-target, 44px);
+    padding-right: calc(var(--ex-input-touch-target, 44px) + var(--ex-spacing-2));
+  }
+
+  .ex-cascader__option {
+    min-height: var(--ex-input-touch-target, 44px);
+  }
+
+  .ex-cascader__clear {
+    width: var(--ex-input-touch-target, 44px);
+    min-width: var(--ex-input-touch-target, 44px);
+    height: var(--ex-input-touch-target, 44px);
+    min-height: var(--ex-input-touch-target, 44px);
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-cascader__input,
+  .ex-cascader__option,
+  .ex-cascader__arrow {
+    transition: none;
   }
 }
 

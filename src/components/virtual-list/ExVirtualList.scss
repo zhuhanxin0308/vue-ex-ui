@@ -25,16 +25,17 @@
   @include neon-glow('blue', 'sm');
 
   // 悬停效果
-  &:hover {
-    border-color: var(--ex-color-border-hover);
-    @include neon-glow('blue', 'sm');
+  @media (hover: hover) {
+    &:hover {
+      border-color: var(--ex-color-border-hover);
+      @include neon-glow('blue', 'sm');
+    }
   }
 
-  // 聚焦效果（当内部有焦点时）
+  // 聚焦效果（当内部有焦点时保持容器稳定，不整体上跳抖动）
   &:focus-within {
     border-color: var(--ex-color-border-focus);
     @include neon-glow('blue', 'md');
-    transform: translateY(-1px);
   }
 }
 
@@ -55,7 +56,7 @@
 
   &::-webkit-scrollbar-track {
     background: var(--ex-color-bg-tertiary-alpha-50);
-    border-radius: 5px;
+    border-radius: var(--ex-radius-sm);
     margin: 4px;
   }
 
@@ -65,7 +66,7 @@
       var(--ex-color-neon-blue-500) 0%,
       var(--ex-color-secondary) 100%
     );
-    border-radius: 5px;
+    border-radius: var(--ex-radius-sm);
     border: 2px solid var(--ex-color-bg-tertiary-alpha-50);
     @include transition(all);
 
@@ -136,31 +137,33 @@
   }
 
   // 悬停效果 - 赛博朋克风格
-  &:hover {
-    background: linear-gradient(
-      90deg,
-      var(--ex-color-neon-blue-alpha-05) 0%,
-      var(--ex-color-neon-blue-alpha-10) 50%,
-      var(--ex-color-neon-blue-alpha-05) 100%
-    );
-    border-bottom-color: var(--ex-color-neon-blue-alpha-30);
-
-    // 左侧霓虹指示条
-    &::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
+  @media (hover: hover) {
+    &:hover {
       background: linear-gradient(
-        to bottom,
-        var(--ex-color-neon-blue-500),
-        var(--ex-color-secondary)
+        90deg,
+        var(--ex-color-neon-blue-alpha-05) 0%,
+        var(--ex-color-neon-blue-alpha-10) 50%,
+        var(--ex-color-neon-blue-alpha-05) 100%
       );
-      @include neon-glow('blue', 'sm');
-      opacity: 1;
-      @include transition(opacity);
+      border-bottom-color: var(--ex-color-neon-blue-alpha-30);
+
+      // 左侧霓虹指示条
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(
+          to bottom,
+          var(--ex-color-neon-blue-500),
+          var(--ex-color-secondary)
+        );
+        @include neon-glow('blue', 'sm');
+        opacity: 1;
+        @include transition(opacity);
+      }
     }
   }
 

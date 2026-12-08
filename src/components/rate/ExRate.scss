@@ -41,9 +41,11 @@
     cursor: pointer;
     @include safe-transition(all);
 
-    &.is-interactive:hover {
-      transform: scale(1.2);
-      animation: pulse 0.9s ease-in-out;
+    @media (hover: hover) {
+      &.is-interactive:hover {
+        transform: scale(1.2);
+        animation: pulse 0.9s ease-in-out;
+      }
     }
 
     // 未选中状态
@@ -62,9 +64,9 @@
       opacity: 0;
       @include safe-transition(all);
 
-      // 发光效果应用到图标
+      // 沿星形轮廓施加 drop-shadow 发光，避免方形 box-shadow 在半星模式下被裁成矩形
       :deep(.ex-icon) {
-        @include optimized-neon-glow('blue', 'md');
+        filter: drop-shadow(0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-40)));
       }
     }
 
@@ -104,10 +106,12 @@
     }
 
     // 悬停增加主色光晕强度，与已选星形保持一致。
-    &.is-interactive:hover {
-      .ex-rate__icon--active {
-        :deep(.ex-icon) {
-          @include optimized-neon-glow('blue', 'lg');
+    @media (hover: hover) {
+      &.is-interactive:hover {
+        .ex-rate__icon--active {
+          :deep(.ex-icon) {
+            filter: drop-shadow(0 0 10px var(--ex-glow-color, var(--ex-color-primary-alpha-60)));
+          }
         }
       }
     }
@@ -221,9 +225,22 @@
 @include mobile {
   .ex-rate {
     &__star {
-      &.is-interactive:hover {
-        transform: scale(1.1);
+      @media (hover: hover) {
+        &.is-interactive:hover {
+          transform: scale(1.1);
+        }
       }
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .ex-rate {
+    &__star {
+      align-items: center;
+      justify-content: center;
+      min-width: var(--ex-touch-target-min, 44px);
+      min-height: var(--ex-touch-target-min, 44px);
     }
   }
 }

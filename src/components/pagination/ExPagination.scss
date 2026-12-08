@@ -101,12 +101,14 @@
   cursor: pointer;
   @include transition(all);
 
-  &:hover:not(:disabled):not(.ex-pagination__item--active) {
-    background: var(--ex-color-bg-hover);
-    border-color: var(--ex-color-neon-blue-500);
-    color: var(--ex-color-neon-blue-500);
-    transform: translateY(-2px);
-    @include neon-glow('blue', 'sm');
+  @media (hover: hover) {
+    &:hover:not(:disabled):not(.ex-pagination__item--active) {
+      background: var(--ex-color-bg-hover);
+      border-color: var(--ex-color-neon-blue-500);
+      color: var(--ex-color-neon-blue-500);
+      transform: translateY(-2px);
+      @include neon-glow('blue', 'sm');
+    }
   }
 
   &:active:not(:disabled) {
@@ -146,13 +148,15 @@
       display: none;
     }
 
-    &:hover {
-      .ex-pagination__more-icon {
-        display: none;
-      }
+    @media (hover: hover) {
+      &:hover {
+        .ex-pagination__more-icon {
+          display: none;
+        }
 
-      .ex-pagination__more-icon-hover {
-        display: block;
+        .ex-pagination__more-icon-hover {
+          display: block;
+        }
       }
     }
   }
@@ -242,8 +246,10 @@
   cursor: pointer;
   @include transition(border-color);
 
-  &:hover:not(:disabled) {
-    border-color: var(--ex-color-neon-blue-500);
+  @media (hover: hover) {
+    &:hover:not(:disabled) {
+      border-color: var(--ex-color-neon-blue-500);
+    }
   }
 
   &:focus {
@@ -454,10 +460,10 @@
 // ============================================================================
 
 @media (prefers-reduced-motion: reduce) {
-  .ex-pagination__item {
+  .ex-pagination .ex-pagination__item {
     transition: none;
 
-    &:hover {
+    &:hover:not(:disabled):not(.ex-pagination__item--active) {
       transform: none;
     }
   }

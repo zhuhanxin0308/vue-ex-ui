@@ -19,6 +19,7 @@ describe('z-index 层级契约', () => {
       '--ex-z-overlay': '2040',
       '--ex-z-modal': '2050',
       '--ex-z-popover': '2060',
+      '--ex-z-skipLink': '2070',
       '--ex-z-toast': '2080',
       '--ex-z-tooltip': '2090',
       '--ex-z-loading': '2100',
