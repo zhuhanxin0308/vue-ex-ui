@@ -76,6 +76,12 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
     color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
     text-shadow var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out);
 
+  // 浅色主题默认正文去除 ±1px 水平阴影，避免细字体发糊；显式开启 glow/cyberpunk/terminal 时仍保留专属效果。
+  :where([data-theme='light'], .ex-theme-light)
+    &:not(.ex-typography--glow):not(.ex-typography--terminal):not(.ex-typography--cyberpunk) {
+    text-shadow: none;
+  }
+
   // ============================================================================
   // 变体样式
   // ============================================================================
@@ -285,7 +291,7 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
     box-shadow:
       inset 0 0 18rem #000,
       inset 0 0 3rem #000,
-      0 0 10rem #000;
+      0 12px 32px rgba(0, 0, 0, 0.45);
     color: var(--ex-typography-terminal-color);
     font-family: var(--ex-typography-terminal-font-family);
     font-size: var(--ex-typography-size, var(--ex-text-base, 1rem));
@@ -387,8 +393,7 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
     border-radius: 2rem;
     box-shadow:
       inset 0 0 18rem #000,
-      inset 0 0 3rem #000,
-      0 0 10rem #000;
+      inset 0 0 3rem #000;
     pointer-events: none;
   }
 

@@ -195,3 +195,24 @@
   color: var(--ex-color-error);
   background: currentColor;
 }
+
+@media (forced-colors: active) {
+  .ex-step__icon {
+    forced-color-adjust: none;
+    background: Canvas;
+    color: CanvasText;
+    border: 2px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .ex-step--process .ex-step__icon,
+  .ex-step--finish .ex-step__icon {
+    background: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .ex-step__line {
+    background: CanvasText;
+  }
+}

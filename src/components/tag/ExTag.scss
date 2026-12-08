@@ -211,8 +211,22 @@
     }
   }
 
-  // 高对比度与强制颜色模式下优先使用系统色，避免自定义颜色或霓虹效果降低可读性。
-  @media (prefers-contrast: more), (forced-colors: active) {
+  // 增强对比度偏好保留当前深浅主题与语义色，强化描边并收敛光晕。
+  @media (prefers-contrast: more) {
+    box-shadow: none;
+    filter: none;
+
+    > .ex-tag__surface {
+      border-width: 2px;
+    }
+
+    &__close {
+      border: 1px solid currentColor;
+    }
+  }
+
+  // 强制颜色模式下遵循系统配色并退回直角边框，保证高对比度清晰可辨。
+  @media (forced-colors: active) {
     --ex-tag-current-border-color: CanvasText;
     color: CanvasText !important;
     box-shadow: none !important;

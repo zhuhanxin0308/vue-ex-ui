@@ -264,7 +264,7 @@
 // 卡片类型
 .ex-tabs--card {
   .ex-tabs__nav-wrap {
-    background: var(--ex-color-bg-elevated);
+    background: var(--ex-color-bg-tertiary);
     border: 1px solid var(--ex-color-border-primary);
     border-radius: var(--ex-radius-lg) var(--ex-radius-lg) 0 0;
   }
@@ -287,7 +287,7 @@
     }
 
     &--active {
-      background: var(--ex-color-bg-primary);
+      background: var(--ex-color-bg-surface);
       border-bottom: 2px solid var(--ex-color-neon-blue-500);
     }
   }
@@ -297,6 +297,7 @@
   }
 
   .ex-tabs__content {
+    background: var(--ex-color-bg-surface);
     border: 1px solid var(--ex-color-border-primary);
     border-top: none;
     border-radius: 0 0 var(--ex-radius-lg) var(--ex-radius-lg);
@@ -306,7 +307,7 @@
 // 按钮类型
 .ex-tabs--button {
   .ex-tabs__nav-wrap {
-    background: var(--ex-color-bg-elevated);
+    background: var(--ex-color-bg-tertiary);
     border: 1px solid var(--ex-color-border-primary);
     border-radius: var(--ex-radius-lg);
     padding: var(--ex-spacing-1);
@@ -421,6 +422,27 @@
 
   .ex-tabs__tab--active {
     outline: 2px solid var(--ex-color-neon-blue-500);
+    outline-offset: -2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-tabs__nav-wrap,
+  .ex-tabs--card .ex-tabs__content {
+    border-color: CanvasText;
+  }
+
+  .ex-tabs__indicator {
+    forced-color-adjust: none;
+    background: Highlight;
+    box-shadow: none;
+  }
+
+  .ex-tabs__tab--active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    outline: 2px solid Highlight;
     outline-offset: -2px;
   }
 }

@@ -40,8 +40,9 @@
     }
 
     &:focus-visible {
-      border-color: var(--ex-color-neon-blue-500);
-      outline: none;
+      border-color: var(--ex-color-border-focus);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
       @include neon-glow('blue', 'sm');
     }
 
@@ -103,8 +104,9 @@
     background: var(--ex-color-bg-secondary);
     border: 1px solid var(--ex-color-border-subtle);
     border-radius: var(--ex-radius-lg);
-    box-shadow: var(--ex-shadow-lg);
-    @include neon-glow('blue', 'sm');
+    box-shadow:
+      var(--ex-shadow-lg),
+      0 0 8px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-30));
   }
 
   &__panel {
@@ -314,8 +316,9 @@
       box-shadow var(--ex-motion-duration-base) var(--ex-motion-ease-in-out);
 
     &:focus-visible {
-      border-color: var(--ex-color-neon-blue-500);
-      outline: none;
+      border-color: var(--ex-color-border-focus);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
       @include neon-glow('blue', 'sm');
     }
   }

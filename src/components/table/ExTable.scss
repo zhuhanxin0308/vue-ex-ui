@@ -8,7 +8,7 @@
 .ex-table {
   position: relative;
   width: 100%;
-  background: var(--ex-color-bg-secondary);
+  background: var(--ex-color-bg-surface);
   border-radius: var(--ex-radius-lg);
   overflow: hidden;
 
@@ -41,7 +41,7 @@
   // 斑马纹
   &--striped {
     .ex-table__row--striped {
-      --ex-table-row-bg: var(--ex-color-bg-elevated);
+      --ex-table-row-bg: var(--ex-color-bg-tertiary);
     }
   }
 
@@ -207,7 +207,7 @@
 
 // 表头
 .ex-table__header {
-  background: var(--ex-color-bg-elevated);
+  background: var(--ex-color-bg-tertiary);
   border-bottom: 2px solid var(--ex-color-neon-blue-500);
 }
 
@@ -254,7 +254,7 @@
 
 .ex-table__cell--fixed-left,
 .ex-table__cell--fixed-right {
-  background: var(--ex-color-bg-elevated);
+  background: var(--ex-color-bg-tertiary);
 }
 
 .ex-table__body-cell.ex-table__cell--fixed-left,
@@ -288,7 +288,7 @@
 
 // 表格行
 .ex-table__row {
-  --ex-table-row-bg: var(--ex-color-bg-secondary);
+  --ex-table-row-bg: var(--ex-color-bg-surface);
   background: var(--ex-table-row-bg);
   @include transition(background-color);
 
@@ -297,6 +297,19 @@
       border-bottom: none;
     }
   }
+}
+
+// 浅色主题斑马行使用次级灰（#f5f7fa），形成 白色正文行 -> 淡灰斑马行 -> 悬浮灰(#f0f3f7) -> 表头灰(#eff2f6) 的自然层级
+:where([data-theme='light'], .ex-theme-light)
+  .ex-table--striped
+  .ex-table__row--striped:not(.ex-table__row--selected) {
+  --ex-table-row-bg: var(--ex-color-bg-secondary);
+}
+
+:where([data-theme='light'], .ex-theme-light)
+  .ex-table--hoverable
+  .ex-table__row--striped:not(.ex-table__row--selected):hover {
+  --ex-table-row-bg: var(--ex-color-bg-hover);
 }
 
 // 选择列（复选框 / 单选框）
@@ -317,7 +330,7 @@
       var(--ex-color-primary-alpha-10),
       var(--ex-color-primary-alpha-10)
     )
-    var(--ex-color-bg-secondary);
+    var(--ex-color-bg-surface);
 }
 
 .ex-table--hoverable .ex-table__row--selected:hover {
@@ -325,7 +338,7 @@
       var(--ex-color-primary-alpha-20),
       var(--ex-color-primary-alpha-20)
     )
-    var(--ex-color-bg-secondary);
+    var(--ex-color-bg-surface);
 }
 
 // 单元格
@@ -418,7 +431,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--ex-color-black-alpha-70);
+  background: rgba(var(--ex-color-bg-primary-rgb), 0.82);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -760,5 +773,23 @@
 
   .ex-table__header {
     border-bottom-width: 3px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-table,
+  .ex-table__header-cell,
+  .ex-table__body-cell {
+    border-color: CanvasText;
+  }
+
+  .ex-table .ex-table__row--selected {
+    forced-color-adjust: none;
+    --ex-table-row-bg: Highlight;
+    color: HighlightText;
+
+    .ex-table__body-cell {
+      color: HighlightText;
+    }
   }
 }

@@ -13,8 +13,8 @@
 
   &:hover:not(&--disabled),
   &--active:not(&--disabled) {
-    color: var(--ex-color-neon-blue-500);
-    background: var(--ex-color-neon-blue-alpha-10);
+    color: var(--ex-color-primary-hover);
+    background: var(--ex-color-primary-alpha-10);
   }
 
   &--disabled {
@@ -53,5 +53,20 @@
 @media (prefers-contrast: more) {
   .ex-dropdown-item__divider {
     height: 2px;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-dropdown-item {
+    &:hover:not(&--disabled),
+    &--active:not(&--disabled) {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    &__divider {
+      background: CanvasText;
+    }
   }
 }

@@ -83,7 +83,14 @@
 
 // 减少动画
 @media (prefers-reduced-motion: reduce) {
-  :where([data-theme='neon-blue'], [data-theme='light'], .ex-app, .ex-config-provider) {
+  :where(
+    [data-theme='neon-blue'],
+    [data-theme='light'],
+    .ex-theme-neon-blue,
+    .ex-theme-light,
+    .ex-app,
+    .ex-config-provider
+  ) {
     --ex-motion-duration-fast: 0ms;
     --ex-motion-duration-base: 0ms;
     --ex-motion-duration-medium: 0ms;

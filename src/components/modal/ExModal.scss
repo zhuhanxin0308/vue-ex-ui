@@ -146,7 +146,12 @@
   }
 }
 
-.ex-modal-root[data-theme='light'] .ex-modal--neon .ex-modal-title {
+.ex-modal-root[data-theme='light'] .ex-modal--neon .ex-modal-title,
+.ex-modal-root.ex-theme-light .ex-modal--neon .ex-modal-title,
+:where([data-theme='light'], .ex-theme-light)
+  .ex-modal-root:not([data-theme='neon-blue']):not(.ex-theme-neon-blue)
+  .ex-modal--neon
+  .ex-modal-title {
   text-shadow: none;
 }
 

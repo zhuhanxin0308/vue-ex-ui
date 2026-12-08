@@ -196,4 +196,26 @@
       border-width: 2px;
     }
   }
+
+  @media (forced-colors: active) {
+    &--horizontal .ex-divider__line {
+      height: 0;
+      background: transparent;
+      border-top: 1px solid CanvasText;
+
+      &::after {
+        display: none;
+      }
+    }
+
+    &--vertical .ex-divider__line {
+      width: 0;
+      background: transparent;
+      border-left: 1px solid CanvasText;
+
+      &::after {
+        display: none;
+      }
+    }
+  }
 }

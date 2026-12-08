@@ -2,7 +2,7 @@
 @use '../../styles/mixins' as *;
 
 .ex-calendar {
-  background: var(--ex-color-bg-secondary);
+  background: var(--ex-color-bg-surface);
   border: 1px solid var(--ex-color-border-subtle);
   border-radius: var(--ex-radius-lg);
   padding: var(--ex-spacing-4);

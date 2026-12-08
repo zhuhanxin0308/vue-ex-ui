@@ -194,7 +194,8 @@
   }
 
   .ex-progress__circle-track {
-    opacity: 0.3;
+    stroke: var(--ex-color-border-secondary);
+    opacity: 1;
   }
 
   .ex-progress__circle-path {
@@ -385,6 +386,30 @@
 
     .ex-progress__bar {
       border: 1px solid currentColor;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .ex-progress__track {
+      forced-color-adjust: none;
+      background: Canvas;
+      border: 1px solid CanvasText;
+    }
+
+    .ex-progress__bar {
+      forced-color-adjust: none;
+      background: Highlight;
+      box-shadow: none;
+    }
+
+    .ex-progress__circle-track {
+      stroke: CanvasText;
+      opacity: 0.4;
+    }
+
+    .ex-progress__circle-path {
+      stroke: Highlight;
+      filter: none;
     }
   }
 }

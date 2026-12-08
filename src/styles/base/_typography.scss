@@ -6,15 +6,16 @@
 // ============================================================================
 // 字体说明
 // ============================================================================
-// 整包入口和独立 font.css 入口都会加载 Orbitron、JetBrains Mono、Share Tech Mono 与 Audiowide。
-// CJK 字符继续使用宿主系统字体回退，避免引入体积过大的中文字库。
+// 整包入口和独立 font.css 入口都会加载 Orbitron、JetBrains Mono、Share Tech Mono、Audiowide 与 Noto Sans SC。
 
 // 节能模式下使用系统字体
 @media (prefers-reduced-data: reduce) {
   .ex-app,
   .ex-config-provider,
   [data-theme='neon-blue'],
-  [data-theme='light'] {
+  [data-theme='light'],
+  .ex-theme-neon-blue,
+  .ex-theme-light {
     // 低数据模式仍保留随包 CJK 字体，避免中文重新落到平台默认字体。
     --ex-font-primary: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
     --ex-font-secondary: 'Noto Sans SC', system-ui, -apple-system, sans-serif;

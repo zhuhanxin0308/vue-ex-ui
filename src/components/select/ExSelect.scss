@@ -138,7 +138,7 @@ $select-touch-target: 44px;
     height: 24px;
     min-height: 24px;
     font-size: var(--ex-text-sm);
-    color: var(--ex-color-primary);
+    color: var(--ex-color-primary-hover);
     background: var(--ex-color-primary-alpha-10);
     border: 1px solid var(--ex-color-primary-alpha-30);
     border-radius: var(--ex-radius-md);
@@ -175,7 +175,7 @@ $select-touch-target: 44px;
     flex-shrink: 0;
     font-size: 14px;
     line-height: 1;
-    opacity: 0.7;
+    opacity: 1;
     @include transition(opacity, background-color);
 
     &:hover {
@@ -265,6 +265,11 @@ $select-touch-target: 44px;
       transform: scale(1.1);
     }
 
+    &:focus-visible {
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
+    }
+
     svg {
       width: 14px;
       height: 14px;
@@ -306,7 +311,10 @@ $select-touch-target: 44px;
     overflow: hidden;
     max-height: var(--ex-select-dropdown-max-height, 300px);
 
-    &[data-theme='light'] {
+    &[data-theme='light'],
+    &.ex-theme-light,
+    :where([data-theme='light'], .ex-theme-light)
+      &:not([data-theme='neon-blue']):not(.ex-theme-neon-blue) {
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-border-primary);
       box-shadow: var(--ex-shadow-lg);
@@ -521,14 +529,20 @@ $select-touch-target: 44px;
 
   // 无障碍支持
   &__trigger:focus-visible {
-    outline: none;
-    border-color: var(--ex-color-primary);
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: 2px;
+    border-color: var(--ex-color-border-focus);
     @include neon-glow('blue', 'sm');
   }
 
   &__trigger:focus-within {
-    border-color: var(--ex-color-primary);
+    border-color: var(--ex-color-border-focus);
     @include neon-glow('blue', 'sm');
+
+    &:has(.ex-select__input:focus-visible) {
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
+    }
   }
 }
 

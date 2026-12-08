@@ -386,6 +386,28 @@
       }
     }
   }
+
+  @media (forced-colors: active) {
+    &__sup {
+      forced-color-adjust: none;
+      background: Highlight !important;
+      color: HighlightText !important;
+      border: 1px solid CanvasText !important;
+      box-shadow: none !important;
+
+      &--status {
+        background: transparent !important;
+        color: CanvasText !important;
+        border: 0 !important;
+
+        .ex-badge__status-dot {
+          forced-color-adjust: none;
+          background: Highlight !important;
+          border: 1px solid CanvasText;
+        }
+      }
+    }
+  }
 }
 
 // 状态点动画

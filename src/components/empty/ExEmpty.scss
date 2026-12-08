@@ -28,7 +28,7 @@
     object-fit: contain;
   }
 
-  // 插图仅使用语义色，确保所有主题下都有稳定对比度。
+  // 插图使用具足够层次差的语义色，确保深浅双主题下轮廓清晰可见。
   &__ellipse {
     fill: var(--ex-color-bg-tertiary);
   }
@@ -36,19 +36,21 @@
   &__path-1,
   &__path-3 {
     fill: var(--ex-color-bg-secondary);
+    stroke: var(--ex-color-border-secondary);
+    stroke-width: 1;
   }
 
   &__path-2,
   &__path-4 {
-    fill: var(--ex-color-bg-elevated);
+    fill: var(--ex-color-border-primary);
   }
 
   &__path-5 {
-    fill: var(--ex-color-border-secondary);
+    fill: var(--ex-color-border-control);
   }
 
   &__g {
-    fill: var(--ex-color-text-disabled);
+    fill: var(--ex-color-text-tertiary);
   }
 
   &__description {

@@ -98,3 +98,11 @@
     animation: none !important;
   }
 }
+
+@media (forced-colors: active) {
+  .ex-dropdown__menu {
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

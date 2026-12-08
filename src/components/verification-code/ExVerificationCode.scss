@@ -65,9 +65,11 @@
     }
 
     &--focused {
-      --ex-verification-cell-border: var(--ex-color-primary);
-      border-color: var(--ex-color-primary);
-      @include chamfer-glow('blue', 'md');
+      --ex-verification-cell-border: var(--ex-color-border-focus);
+      border-color: var(--ex-color-border-focus);
+      background: var(--ex-color-bg-elevated);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: -4px;
     }
 
     &--filled {
@@ -122,11 +124,7 @@
     width: 44px;
     height: 44px;
     border-radius: var(--ex-radius-sm);
-
-    &:focus-visible {
-      outline: none;
-      @include focus-ring;
-    }
+    @include focus-ring;
 
     @include hover-capable {
       &:hover {

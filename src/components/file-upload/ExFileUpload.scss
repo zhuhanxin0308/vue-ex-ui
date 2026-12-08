@@ -35,7 +35,11 @@
       background: var(--ex-color-bg-elevated);
       border-color: var(--ex-color-primary);
       box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-primary-alpha-20));
-      outline: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
     }
 
     &.is-dragover {
@@ -373,7 +377,7 @@
   }
 
   &__list-item-card-progress {
-    color: var(--ex-color-primary);
+    color: var(--ex-color-white);
     font-size: var(--ex-text-xl);
     font-variant-numeric: tabular-nums;
     font-weight: var(--ex-font-bold);

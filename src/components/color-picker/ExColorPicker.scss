@@ -45,8 +45,9 @@
     }
 
     &:focus-visible {
-      border-color: var(--ex-color-primary);
-      outline: none;
+      border-color: var(--ex-color-border-focus);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
       box-shadow: 0 0 0 2px var(--ex-color-primary-alpha-20);
     }
   }
@@ -397,5 +398,33 @@
   @include effect-boundary {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-color-picker__trigger,
+  .ex-color-picker__panel {
+    border: 1px solid CanvasText;
+  }
+
+  // 颜色选择器必须保留真实色块、饱和度画布与色相/透明度条，禁止强制色系统抹平色相。
+  .ex-color-picker__swatch,
+  .ex-color-picker__swatch-inner,
+  .ex-color-picker__sv,
+  .ex-color-picker__sv-white,
+  .ex-color-picker__sv-black,
+  .ex-color-picker__hue,
+  .ex-color-picker__alpha,
+  .ex-color-picker__alpha-bar,
+  .ex-color-picker__predefine-item {
+    forced-color-adjust: none;
+  }
+
+  .ex-color-picker__sv,
+  .ex-color-picker__hue,
+  .ex-color-picker__alpha,
+  .ex-color-picker__swatch,
+  .ex-color-picker__predefine-item {
+    border: 1px solid CanvasText;
   }
 }
