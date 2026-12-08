@@ -388,7 +388,7 @@
   .text-gradient {
     background: none !important;
     -webkit-text-fill-color: unset !important;
-    color: map.get($colors, text-primary) !important;
+    color: var(--ex-color-text-primary) !important;
   }
 
   .text-glow-blue,

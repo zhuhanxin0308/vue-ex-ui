@@ -356,12 +356,7 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
     pointer-events: none;
   }
 
-  &--terminal:not(.ex-typography--cyberpunk):not(.ex-typography--display):not(
-      .ex-typography--gradient-animated
-    ) {
-    animation: ex-typography-terminal-flicker 10ms steps(1, end) infinite;
-  }
-
+  // 终端模式保留慢速辉光呼吸与扫描线质感，禁用 100Hz 高频透明度闪烁以满足 WCAG 2.3.1 光敏安全要求。
   &--terminal .ex-typography__terminal-overlay {
     position: absolute;
     inset: 0;
@@ -702,20 +697,7 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
   }
 }
 
-// 撕裂动画保持绝大多数时间静止，只在短暂窗口内切出不同高度的信号片段。
-// 終端輸出只做極低幅度的不透明度變化，模擬 CRT 輸出但不改變文字位置。
-@keyframes ex-typography-terminal-flicker {
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.94;
-  }
-}
-
-// 終端螢幕輝光以長週期緩慢變化，避免持續快速閃爍干擾閱讀。
+// 终端屏幕辉光以长周期缓慢变化，避免快速闪烁干扰阅读。
 @keyframes ex-typography-terminal-glow {
   0%,
   100% {

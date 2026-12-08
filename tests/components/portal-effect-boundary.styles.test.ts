@@ -15,6 +15,7 @@ import Dropdown from '../../src/components/dropdown/ExDropdown.vue';
 import FilePreview from '../../src/components/file-preview/ExFilePreview.vue';
 import Loading from '../../src/components/loading/ExLoading.vue';
 import Message from '../../src/components/message/ExMessage.vue';
+import Modal from '../../src/components/modal/ExModal.vue';
 import Notification from '../../src/components/notification/ExNotification.vue';
 import Popover from '../../src/components/popover/ExPopover.vue';
 import Select from '../../src/components/select/ExSelect.vue';
@@ -65,6 +66,7 @@ const cases = [
     ':visible="true" file="/preview.png"',
   ],
   ['message/ExMessage.scss', Message, '.ex-message', 'default', ':duration="0"'],
+  ['modal/ExModal.scss', Modal, '.ex-modal-root', 'default', ':model-value="true"'],
   [
     'notification/ExNotification.scss',
     Notification,

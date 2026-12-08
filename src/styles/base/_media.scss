@@ -1,34 +1,43 @@
 // ExUI Media Styles
 // 媒体元素样式
 
-// 页面级媒体样式仅在宿主主动添加 `.ex-app` 时生效，避免污染宿主全局裸元素。
+// 页面级媒体样式仅在宿主主动添加 `.ex-app` 时以零特异度生效，
+// 并排除携带 ex-* 类名的组件节点，避免覆盖组件图标和媒体元素尺寸。
+$ex-bare: ":not([class^='ex-'], [class*=' ex-'])";
+
 @mixin base-styles {
   // ============================================================================
   // 媒体元素
   // ============================================================================
 
-  img,
-  video,
-  canvas,
-  svg {
+  :where(img#{$ex-bare}, video#{$ex-bare}, canvas#{$ex-bare}) {
     display: block;
     max-width: 100%;
     height: auto;
   }
 
-  img {
+  :where(svg#{$ex-bare}) {
+    display: block;
+    max-width: 100%;
+  }
+
+  :where(svg#{$ex-bare}:not([height])) {
+    height: auto;
+  }
+
+  :where(img#{$ex-bare}) {
     border-radius: var(--ex-radius-md);
   }
 
-  figure {
+  :where(figure#{$ex-bare}) {
     margin: var(--ex-spacing-6) 0;
-
-    img {
-      margin-bottom: var(--ex-spacing-2);
-    }
   }
 
-  figcaption {
+  :where(figure#{$ex-bare} img#{$ex-bare}) {
+    margin-bottom: var(--ex-spacing-2);
+  }
+
+  :where(figcaption#{$ex-bare}) {
     font-size: var(--ex-text-sm);
     color: var(--ex-color-text-tertiary);
     text-align: center;
@@ -39,7 +48,7 @@
   // 分隔元素
   // ============================================================================
 
-  hr {
+  :where(hr#{$ex-bare}) {
     border: none;
     height: 1px;
     background: linear-gradient(

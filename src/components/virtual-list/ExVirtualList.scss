@@ -180,12 +180,12 @@
     }
   }
 
-  // 聚焦效果（键盘导航）
+  // 聚焦效果（键盘导航：保留原生 outline，确保 forced-colors 与减弱动效下焦点始终清晰可见）
   &:focus-visible {
-    outline: none;
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: -2px;
     background: var(--ex-color-neon-blue-alpha-10);
-    border-bottom-color: var(--ex-color-neon-blue-500);
-    box-shadow: inset 0 0 0 2px var(--ex-color-neon-blue-500);
+    border-bottom-color: var(--ex-color-border-focus);
 
     &::before {
       opacity: 1;
@@ -370,10 +370,21 @@
   .ex-virtual-list__item {
     border-bottom-width: 2px;
 
-    &:hover,
-    &:focus-visible {
-      box-shadow: inset 0 0 0 3px var(--ex-color-neon-blue-500);
+    &:hover {
+      box-shadow: inset 0 0 0 3px var(--ex-color-border-focus);
     }
+
+    &:focus-visible {
+      outline: 3px solid var(--ex-color-border-focus);
+      outline-offset: -3px;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-virtual-list__item:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
   }
 }
 

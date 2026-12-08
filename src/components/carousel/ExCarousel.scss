@@ -322,7 +322,7 @@
   // 无障碍支持
   @media (prefers-reduced-motion: reduce) {
     .ex-carousel__track,
-    .ex-carousel-item,
+    :deep(.ex-carousel-item),
     .ex-carousel__arrow,
     .ex-carousel__indicator-dot {
       transition: none;

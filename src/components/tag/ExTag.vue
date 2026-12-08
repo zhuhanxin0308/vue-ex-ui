@@ -10,6 +10,11 @@
     @keydown.space.prevent="handleKeydown"
   >
     <span
+      class="ex-tag__surface"
+      aria-hidden="true"
+    ></span>
+
+    <span
       class="ex-tag__body"
       :role="clickable && closable ? 'button' : undefined"
       :tabindex="clickable && closable ? 0 : undefined"

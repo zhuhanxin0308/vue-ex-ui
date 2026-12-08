@@ -110,7 +110,7 @@ for (const theme of THEMES) {
       await page.mouse.down();
       try {
         const semantic = type === 'error' ? 'danger' : type;
-        await expect(element).toHaveCSS(
+        await expect(element.locator('> .ex-button__surface')).toHaveCSS(
           'background-color',
           await tokenColor(element, `--ex-color-${semantic}-active`)
         );
@@ -140,14 +140,18 @@ for (const theme of THEMES) {
   test(`语义组件 ${theme} 错误、次要与卡片悬停保持色彩职责`, async ({ page }) => {
     await openScene(page, 'semantics', theme);
     const alert = page.locator('.ex-alert--error');
-    await expect(alert).toHaveCSS('border-top-color', await tokenColor(alert, '--ex-color-error'));
+    await expect(alert.locator('> .ex-alert__surface')).toHaveCSS(
+      'border-top-color',
+      await tokenColor(alert, '--ex-color-error')
+    );
     const badge = page.locator('.ex-badge__sup--secondary');
     await expect(badge).toHaveCSS(
       'background-color',
       await tokenColor(badge, '--ex-color-secondary')
     );
     const defaultCard = page.locator('.ex-card[data-case="default"]');
-    await expect(defaultCard).toHaveCSS(
+    const defaultCardSurface = defaultCard.locator('> .ex-card__surface');
+    await expect(defaultCardSurface).toHaveCSS(
       'background-color',
       await tokenColor(defaultCard, '--ex-color-bg-surface')
     );
@@ -158,7 +162,7 @@ for (const theme of THEMES) {
       );
     }
     if (theme === 'light')
-      await expect(defaultCard).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      await expect(defaultCardSurface).toHaveCSS('background-color', 'rgb(255, 255, 255)');
     for (const type of ['primary', 'success', 'warning', 'danger', 'info']) {
       const card = page.locator(`.ex-card[data-case="${type}"]`);
       await card.hover();
@@ -166,7 +170,11 @@ for (const theme of THEMES) {
       const allowed = await Promise.all(
         [`--ex-color-${type}`, `--ex-color-${type}-hover`].map(token => tokenColor(card, token))
       );
-      expect(allowed).toContain(await card.evaluate(node => getComputedStyle(node).borderTopColor));
+      expect(allowed).toContain(
+        await card
+          .locator('> .ex-card__surface')
+          .evaluate(node => getComputedStyle(node).borderTopColor)
+      );
     }
     const striped = page.locator('.ex-table__body tr').nth(1);
     const rowCheckbox = striped.locator('.ex-checkbox__box');
@@ -201,8 +209,8 @@ test.describe('系统增强对比偏好', () => {
     for (const selector of [
       '[data-case="outer-light"] .ex-input__inner',
       '[data-case="inner-dark"] .ex-input__inner',
-      '[data-case="outer-card"]',
-      '[data-case="inner-card"]',
+      '[data-case="outer-card"] > .ex-card__surface',
+      '[data-case="inner-card"] > .ex-card__surface',
     ]) {
       const element = page.locator(selector);
       await expect(element).toHaveCSS(
@@ -226,12 +234,24 @@ test('嵌套主题恢复各自发光策略且亮色使用中性阴影', async ({
     [outer, inner, deep].map(element =>
       element.evaluate(node => {
         const style = getComputedStyle(node);
-        return { background: style.backgroundColor, shadow: style.filter };
+        const surface = node.querySelector(':scope > .ex-button__surface');
+        const surfaceStyle = surface ? getComputedStyle(surface) : style;
+        return {
+          background: surfaceStyle.backgroundColor,
+          shadow: style.filter,
+          hostClip: style.clipPath,
+          surfaceClip: surfaceStyle.clipPath,
+        };
       })
     )
   );
   expect(styles[0]).toEqual(styles[2]);
   expect(styles[0].shadow).not.toBe(styles[1].shadow);
+  for (const item of styles) {
+    // 根元素承载外投影且不被 clip-path 裁切，切角只作用于内层 surface。
+    expect(item.hostClip).toBe('none');
+    expect(item.surfaceClip).toContain('polygon(');
+  }
   for (const element of [outer, deep]) {
     const shadow = await element.evaluate(node => getComputedStyle(node).filter);
     expect(shadow).toContain(await tokenColor(element, '--ex-glow-color'));

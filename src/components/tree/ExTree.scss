@@ -16,11 +16,11 @@
   &--show-line {
     // 仅为「有子节点」的节点绘制竖向引导线，并随其缩进定位，
     // ::before 覆盖整个子树高度，自然成为该层级的连接线（不再各层重叠在 8px）
-    .ex-tree-node {
+    :deep(.ex-tree-node) {
       position: relative;
     }
 
-    .ex-tree-node--expanded::before {
+    :deep(.ex-tree-node--expanded::before) {
       content: '';
       position: absolute;
       inset-inline-start: calc(var(--ex-tree-indent, 0px) + 11px);
@@ -45,10 +45,10 @@
 @include mobile {
   .ex-tree {
     padding: var(--ex-spacing-1);
-  }
 
-  .ex-tree-node__content {
-    padding: var(--ex-spacing-2);
+    :deep(.ex-tree-node__content) {
+      padding: var(--ex-spacing-2);
+    }
   }
 }
 
@@ -57,15 +57,19 @@
 // ============================================================================
 
 @media (prefers-reduced-motion: reduce) {
-  .ex-tree-node__content,
-  .ex-tree-node__expand-icon {
-    transition: none;
+  .ex-tree {
+    :deep(.ex-tree-node__content),
+    :deep(.ex-tree-node__expand-icon) {
+      transition: none;
+    }
   }
 }
 
 // 高对比度模式
 @media (prefers-contrast: more) {
-  .ex-tree-node--selected > .ex-tree-node__content {
-    outline: 2px solid var(--ex-color-primary);
+  .ex-tree {
+    :deep(.ex-tree-node--selected > .ex-tree-node__content) {
+      outline: 2px solid var(--ex-color-primary);
+    }
   }
 }

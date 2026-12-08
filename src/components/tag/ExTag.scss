@@ -19,16 +19,31 @@
   justify-content: center;
   box-sizing: border-box;
   white-space: nowrap;
-  border: var(--ex-tag-border-width) solid var(--ex-tag-current-border-color);
+  // 根元素保留等宽透明边框以稳定盒模型尺寸，将背景/边框/切角隔离到 __surface，
+  // 使 chamfer-glow 外发光与主体/关闭按钮的 :focus-visible 焦点环均不被 clip-path 裁切。
+  border: var(--ex-tag-border-width) solid transparent;
   border-radius: var(--ex-tag-radius);
-  background-color: var(--ex-tag-bg-color, var(--ex-tag-default-bg-color));
+  background-color: transparent;
   color: var(--ex-tag-text-color, var(--ex-tag-default-text-color));
   font-weight: var(--ex-font-medium);
   line-height: var(--ex-leading-tight);
-  @include transition((background-color, border-color, color, transform, filter, box-shadow));
+  overflow: visible;
+  @include transition((color, transform, filter, box-shadow));
 
-  // 默认保留组件库的赛博朋克切角与 45° 斜面描边，键盘聚焦时暂时解除切角以保证焦点环完整可见。
-  &:not(.is-round) {
+  &__surface {
+    position: absolute;
+    inset: calc(-1 * var(--ex-tag-border-width));
+    z-index: 0;
+    box-sizing: border-box;
+    border: var(--ex-tag-border-width) solid var(--ex-tag-current-border-color);
+    border-radius: inherit;
+    background-color: var(--ex-tag-bg-color, var(--ex-tag-default-bg-color));
+    pointer-events: none;
+    @include transition((background-color, border-color));
+  }
+
+  // 默认保留组件库的赛博朋克切角与 45° 斜面描边
+  &:not(.is-round) > .ex-tag__surface {
     @include chamfer(var(--ex-chamfer-sm));
 
     &::after {
@@ -53,12 +68,6 @@
     &:focus-visible {
       outline: var(--ex-input-focus-ring-width) solid var(--ex-color-border-focus);
       outline-offset: 2px;
-      clip-path: none;
-      border-radius: var(--ex-tag-radius);
-
-      &::after {
-        display: none;
-      }
     }
 
     &:active {
@@ -66,22 +75,15 @@
     }
   }
 
-  // 仅键盘聚焦关闭按钮时解除切角，避免鼠标点击后把标签变成完整边框。
-  &.is-closable:not(.is-round):has(> .ex-tag__close:focus-visible) {
-    clip-path: none;
-    border-radius: var(--ex-tag-radius);
-
-    &::after {
-      display: none;
-    }
-  }
-
   @media (hover: hover) {
     &.is-clickable:hover {
       --ex-tag-current-border-color: var(--ex-tag-border-color, var(--ex-tag-hover-border-color));
-      background-color: var(--ex-tag-bg-color, var(--ex-tag-hover-bg-color));
-      border-color: var(--ex-tag-border-color, var(--ex-tag-hover-border-color));
       color: var(--ex-tag-text-color, var(--ex-tag-hover-text-color));
+
+      > .ex-tag__surface {
+        background-color: var(--ex-tag-bg-color, var(--ex-tag-hover-bg-color));
+        border-color: var(--ex-tag-border-color, var(--ex-tag-hover-border-color));
+      }
     }
   }
 
@@ -146,6 +148,8 @@
 
   // --- Elements ---
   @include e(body) {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     min-width: 0;
     align-items: center;
@@ -170,6 +174,8 @@
   }
 
   @include e(close) {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     flex: none;
     align-items: center;
@@ -208,12 +214,20 @@
   // 高对比度与强制颜色模式下优先使用系统色，避免自定义颜色或霓虹效果降低可读性。
   @media (prefers-contrast: more), (forced-colors: active) {
     --ex-tag-current-border-color: CanvasText;
-    border-width: 2px;
-    border-color: CanvasText !important;
-    background-color: Canvas !important;
     color: CanvasText !important;
     box-shadow: none !important;
     filter: none !important;
+
+    > .ex-tag__surface {
+      border-width: 2px;
+      border-color: CanvasText !important;
+      background-color: Canvas !important;
+      clip-path: none;
+
+      &::after {
+        display: none;
+      }
+    }
 
     &__close {
       border: 1px solid CanvasText;

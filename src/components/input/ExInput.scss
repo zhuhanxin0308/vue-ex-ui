@@ -277,6 +277,7 @@
 
 .ex-input--focused {
   --ex-input-border-color: var(--ex-color-primary);
+  --ex-input-border-width: 2px;
 
   .ex-input__label {
     color: var(--ex-color-primary);
@@ -286,6 +287,18 @@
   .ex-input__prepend,
   .ex-input__append {
     border-color: var(--ex-color-primary);
+  }
+
+  // 外层未裁切容器承载聚焦外框与投影，确保默认 neon 变体也具备明确可见的焦点指示（WCAG 2.4.7）。
+  &:not(.ex-input--with-prepend):not(.ex-input--with-append) .ex-input__wrapper {
+    outline: var(--ex-input-focus-ring-width, 2px) solid var(--ex-color-border-focus);
+    outline-offset: 2px;
+    filter: drop-shadow(0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
+  }
+
+  &.ex-input--with-prepend .ex-input__inner,
+  &.ex-input--with-append .ex-input__inner {
+    box-shadow: inset 0 0 0 1px var(--ex-color-border-focus);
   }
 }
 

@@ -8,76 +8,81 @@
     :aria-disabled="hasClickListener() && loading ? 'true' : undefined"
     @click.self="handleClick"
   >
-    <button
-      v-if="hasClickListener()"
-      class="ex-card__primary-action"
-      type="button"
-      :disabled="loading"
-      :aria-label="ariaLabel || t('card.more')"
-      @click="handleClick"
-    ></button>
-
-    <!-- 封面图片 -->
     <div
-      v-if="cover || $slots.cover"
-      class="ex-card__cover"
-      :style="coverStyle"
-      :inert="loading || undefined"
+      class="ex-card__surface"
+      @click.self="handleClick"
     >
-      <slot name="cover">
-        <img
-          :src="cover"
-          :alt="ariaLabel || ''"
-          class="ex-card__cover-image"
-        />
-      </slot>
-    </div>
+      <button
+        v-if="hasClickListener()"
+        class="ex-card__primary-action"
+        type="button"
+        :disabled="loading"
+        :aria-label="ariaLabel || t('card.more')"
+        @click="handleClick"
+      ></button>
 
-    <!-- 卡片头部 -->
-    <div
-      v-if="$slots.header"
-      class="ex-card__header"
-      :style="headerStyle"
-      :inert="loading || undefined"
-    >
-      <slot name="header" />
-    </div>
+      <!-- 封面图片 -->
+      <div
+        v-if="cover || $slots.cover"
+        class="ex-card__cover"
+        :style="coverStyle"
+        :inert="loading || undefined"
+      >
+        <slot name="cover">
+          <img
+            :src="cover"
+            :alt="ariaLabel || ''"
+            class="ex-card__cover-image"
+          />
+        </slot>
+      </div>
 
-    <!-- 卡片内容 -->
-    <div
-      class="ex-card__body"
-      :style="bodyStyle"
-      :inert="loading || undefined"
-    >
-      <slot />
-    </div>
+      <!-- 卡片头部 -->
+      <div
+        v-if="$slots.header"
+        class="ex-card__header"
+        :style="headerStyle"
+        :inert="loading || undefined"
+      >
+        <slot name="header" />
+      </div>
 
-    <!-- 卡片底部 -->
-    <div
-      v-if="$slots.footer || $slots.actions"
-      class="ex-card__footer"
-      :style="footerStyle"
-      :inert="loading || undefined"
-    >
-      <slot name="footer">
-        <div
-          v-if="$slots.actions"
-          class="ex-card__actions"
-        >
-          <slot name="actions" />
-        </div>
-      </slot>
-    </div>
+      <!-- 卡片内容 -->
+      <div
+        class="ex-card__body"
+        :style="bodyStyle"
+        :inert="loading || undefined"
+      >
+        <slot />
+      </div>
 
-    <!-- 加载遮罩 -->
-    <div
-      v-if="loading"
-      class="ex-card__loading"
-      role="status"
-      aria-live="polite"
-      :aria-label="t('common.loading')"
-    >
-      <div class="ex-card__loading-spinner" />
+      <!-- 卡片底部 -->
+      <div
+        v-if="$slots.footer || $slots.actions"
+        class="ex-card__footer"
+        :style="footerStyle"
+        :inert="loading || undefined"
+      >
+        <slot name="footer">
+          <div
+            v-if="$slots.actions"
+            class="ex-card__actions"
+          >
+            <slot name="actions" />
+          </div>
+        </slot>
+      </div>
+
+      <!-- 加载遮罩 -->
+      <div
+        v-if="loading"
+        class="ex-card__loading"
+        role="status"
+        aria-live="polite"
+        :aria-label="t('common.loading')"
+      >
+        <div class="ex-card__loading-spinner" />
+      </div>
     </div>
   </div>
 </template>

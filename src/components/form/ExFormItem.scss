@@ -248,12 +248,16 @@
         border-color: var(--ex-color-success);
       }
 
-      input:not(.ex-input__control):not(.ex-number-input__input):not(.ex-select__input),
-      textarea:not(.ex-input__control),
-      select,
+      :deep(
+        input:not(.ex-input__control):not(.ex-number-input__input):not(.ex-select__input):not(
+            .ex-cascader__input
+          )
+      ),
+      :deep(textarea:not(.ex-input__control)),
+      :deep(select),
       :deep(.ex-number-input),
       :deep(.ex-select__trigger),
-      :deep(.ex-cascader__input),
+      :deep(.ex-cascader:not(.ex-cascader--multiple) .ex-cascader__input),
       :deep(.ex-cascader--multiple .ex-cascader__input-wrapper),
       :deep(.ex-tree-select__trigger),
       :deep(.ex-datetime-picker__input),
@@ -282,12 +286,16 @@
         border-color: var(--ex-color-warning);
       }
 
-      input:not(.ex-input__control):not(.ex-number-input__input):not(.ex-select__input),
-      textarea:not(.ex-input__control),
-      select,
+      :deep(
+        input:not(.ex-input__control):not(.ex-number-input__input):not(.ex-select__input):not(
+            .ex-cascader__input
+          )
+      ),
+      :deep(textarea:not(.ex-input__control)),
+      :deep(select),
       :deep(.ex-number-input),
       :deep(.ex-select__trigger),
-      :deep(.ex-cascader__input),
+      :deep(.ex-cascader:not(.ex-cascader--multiple) .ex-cascader__input),
       :deep(.ex-cascader--multiple .ex-cascader__input-wrapper),
       :deep(.ex-tree-select__trigger),
       :deep(.ex-datetime-picker__input),
@@ -315,12 +323,16 @@
         border-color: var(--ex-color-error);
       }
 
-      input:not(.ex-input__control):not(.ex-number-input__input):not(.ex-select__input),
-      textarea:not(.ex-input__control),
-      select,
+      :deep(
+        input:not(.ex-input__control):not(.ex-number-input__input):not(.ex-select__input):not(
+            .ex-cascader__input
+          )
+      ),
+      :deep(textarea:not(.ex-input__control)),
+      :deep(select),
       :deep(.ex-number-input),
       :deep(.ex-select__trigger),
-      :deep(.ex-cascader__input),
+      :deep(.ex-cascader:not(.ex-cascader--multiple) .ex-cascader__input),
       :deep(.ex-cascader--multiple .ex-cascader__input-wrapper),
       :deep(.ex-tree-select__trigger),
       :deep(.ex-datetime-picker__input),

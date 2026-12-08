@@ -3,13 +3,16 @@
 
 @use '../mixins' as *;
 
-// 页面级表单样式仅在宿主主动添加 `.ex-app` 时生效，避免污染宿主全局裸元素。
+// 页面级表单样式仅在宿主主动添加 `.ex-app` 时以零特异度生效，
+// 并排除携带 ex-* 类名的组件控件，避免覆盖 ExButton / ExInput / ExNumberInput / ExSelect 等组件。
+$ex-bare: ":not([class^='ex-'], [class*=' ex-'])";
+
 @mixin base-styles {
   // ============================================================================
   // 表单元素基础样式
   // ============================================================================
 
-  fieldset {
+  :where(fieldset#{$ex-bare}) {
     border: 1px solid var(--ex-color-border-primary);
     border-radius: var(--ex-radius-md);
     padding: var(--ex-spacing-4);
@@ -17,7 +20,7 @@
     background: var(--ex-color-bg-surface);
   }
 
-  legend {
+  :where(legend#{$ex-bare}) {
     padding: 0 var(--ex-spacing-2);
     font-weight: var(--ex-font-semibold);
     color: var(--ex-color-text-primary);
@@ -26,17 +29,15 @@
     letter-spacing: var(--ex-tracking-wide);
   }
 
-  label {
+  :where(label#{$ex-bare}) {
     @include form-label;
   }
 
-  input,
-  textarea,
-  select {
+  :where(input#{$ex-bare}, textarea#{$ex-bare}, select#{$ex-bare}) {
     @include input-base;
   }
 
-  button {
+  :where(button#{$ex-bare}) {
     @include button-base;
   }
 }

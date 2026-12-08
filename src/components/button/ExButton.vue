@@ -12,6 +12,12 @@
     @focus="handleFocus"
     @blur="handleBlur"
   >
+    <!-- 独立的切角背景与边框层：与根按钮解耦后，根按钮的 filter: drop-shadow 与外置 focus outline 不再被 clip-path 裁切。 -->
+    <span
+      class="ex-button__surface"
+      aria-hidden="true"
+    ></span>
+
     <!-- 将生成的装饰文字限制在隐藏子树内，按钮正文只出现一次。 -->
     <span
       v-if="glitchText"

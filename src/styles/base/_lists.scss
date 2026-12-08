@@ -3,65 +3,67 @@
 
 @use '../mixins' as *;
 
-// 页面级列表样式仅在宿主主动添加 `.ex-app` 时生效，避免污染宿主全局裸元素。
+// 页面级列表样式仅在宿主主动添加 `.ex-app` 时以零特异度生效，
+// 并排除携带 ex-* 类名的组件列表，避免污染 ExBreadcrumb / ExMenu / ExList 等组件。
+$ex-bare: ":not([class^='ex-'], [class*=' ex-'])";
+
 @mixin base-styles {
   // ============================================================================
   // 列表元素
   // ============================================================================
 
-  ul,
-  ol {
+  :where(ul#{$ex-bare}, ol#{$ex-bare}) {
     margin: 0 0 var(--ex-spacing-4) 0;
     padding-left: var(--ex-spacing-6);
     color: var(--ex-color-text-secondary);
   }
 
-  li {
+  :where(ul#{$ex-bare} > li#{$ex-bare}, ol#{$ex-bare} > li#{$ex-bare}) {
     margin-bottom: var(--ex-spacing-1);
     line-height: var(--ex-leading-relaxed);
-
-    &:last-child {
-      margin-bottom: 0;
-    }
   }
 
-  ul {
+  :where(ul#{$ex-bare} > li#{$ex-bare}:last-child, ol#{$ex-bare} > li#{$ex-bare}:last-child) {
+    margin-bottom: 0;
+  }
+
+  :where(ul#{$ex-bare}) {
     list-style-type: none;
-
-    > li {
-      position: relative;
-
-      // 正文装饰不进入 ExUI 组件的列表项，避免上传卡片和数据列表出现额外圆点。
-      &:not(:where([class^='ex-'], [class*=' ex-']))::before {
-        content: '';
-        position: absolute;
-        left: -var(--ex-spacing-4);
-        top: 0.6em;
-        width: 6px;
-        height: 6px;
-        background: var(--ex-color-neon-blue-500);
-        border-radius: 50%;
-        @include neon-glow('blue', 'sm');
-      }
-    }
   }
 
-  ol > li:not(:where([class^='ex-'], [class*=' ex-']))::marker {
+  :where(ul#{$ex-bare} > li#{$ex-bare}) {
+    position: relative;
+  }
+
+  // 正文装饰不进入 ExUI 组件的列表项，避免上传卡片和数据列表出现额外圆点。
+  :where(ul#{$ex-bare} > li#{$ex-bare})::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--ex-spacing-4));
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    background: var(--ex-color-neon-blue-500);
+    border-radius: 50%;
+    @include neon-glow('blue', 'sm');
+  }
+
+  :where(ol#{$ex-bare} > li#{$ex-bare})::marker {
     color: var(--ex-color-primary);
     font-weight: var(--ex-font-bold);
   }
 
-  dl {
+  :where(dl#{$ex-bare}) {
     margin: var(--ex-spacing-4) 0;
   }
 
-  dt {
+  :where(dl#{$ex-bare} dt#{$ex-bare}) {
     font-weight: var(--ex-font-semibold);
     color: var(--ex-color-text-primary);
     margin-bottom: var(--ex-spacing-1);
   }
 
-  dd {
+  :where(dl#{$ex-bare} dd#{$ex-bare}) {
     margin: 0 0 var(--ex-spacing-3) var(--ex-spacing-4);
     color: var(--ex-color-text-secondary);
   }

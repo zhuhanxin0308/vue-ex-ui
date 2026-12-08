@@ -1,5 +1,6 @@
 @use '../../styles/mixins' as *;
 @use '../../styles/functions' as *;
+@use '../../styles/effect-boundary' as *;
 
 .ex-modal-root {
   position: fixed;
@@ -282,13 +283,30 @@
 .ex-modal-root--no-motion.ex-modal-fade-enter-active,
 .ex-modal-root--no-motion.ex-modal-fade-leave-active,
 .ex-modal-root--no-motion.ex-modal-fade-enter-active .ex-modal,
-.ex-modal-root--no-motion.ex-modal-fade-leave-active .ex-modal {
+.ex-modal-root--no-motion.ex-modal-fade-leave-active .ex-modal,
+.ex-modal-root--no-motion .ex-modal-close {
   transition: none;
 }
 
 .ex-modal-root--no-motion.ex-modal-fade-enter-from .ex-modal,
 .ex-modal-root--no-motion.ex-modal-fade-leave-to .ex-modal {
   transform: none;
+}
+
+// Teleport 浮层脱离 ConfigProvider DOM 子树后，仍需显式执行效果边界开关。
+.ex-modal-root.ex-no-neon {
+  @include effect-boundary {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+  }
+}
+
+.ex-modal-root.ex-no-animation {
+  @include effect-boundary {
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 @include mobile {
@@ -323,7 +341,8 @@
   .ex-modal-fade-enter-active,
   .ex-modal-fade-leave-active,
   .ex-modal-fade-enter-active .ex-modal,
-  .ex-modal-fade-leave-active .ex-modal {
+  .ex-modal-fade-leave-active .ex-modal,
+  .ex-modal-close {
     transition: none;
   }
 

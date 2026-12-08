@@ -48,7 +48,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ex-timeline {
-    * {
+    :deep(*) {
       transition: none !important;
       animation: none !important;
     }

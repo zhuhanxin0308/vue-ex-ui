@@ -107,8 +107,8 @@ defineExpose({ focus: () => rootRef.value?.focus() });
     background: var(--ex-color-bg-hover);
   }
   &:focus-visible {
-    outline: none;
-    box-shadow: inset 0 0 0 2px var(--ex-color-primary-alpha-50);
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: -2px;
   }
   &.is-selected {
     background: var(--ex-color-primary-alpha-10);
@@ -154,7 +154,7 @@ defineExpose({ focus: () => rootRef.value?.focus() });
     top: 1px;
     width: 4px;
     height: 8px;
-    border: solid var(--ex-color-white);
+    border: solid var(--ex-button-ink-on-bright);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
   }
@@ -165,7 +165,7 @@ defineExpose({ focus: () => rootRef.value?.focus() });
     top: 6px;
     width: 7px;
     height: 2px;
-    background: var(--ex-color-white);
+    background: var(--ex-button-ink-on-bright);
   }
 }
 .ex-tree-select__node-label {

@@ -11,50 +11,65 @@
   --ex-card-glow: var(--ex-glow-color, var(--ex-color-primary-alpha-30));
 
   position: relative;
-  background: var(--ex-color-bg-surface);
+  display: flex;
+  flex-direction: column;
   border-radius: var(--ex-radius-none);
-  overflow: hidden;
-  @include chamfer(var(--ex-chamfer-md));
-  @include transition((transform, border-color, filter, background-color));
+  overflow: visible;
+  @include transition((transform, filter));
 
-  // 顶部 HUD 光带强化层级，同时保持内容和交互区域不变
-  &::before {
-    position: absolute;
-    top: 0;
-    right: var(--ex-spacing-4);
-    left: var(--ex-spacing-4);
-    z-index: 2;
-    height: 1px;
-    content: '';
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--ex-color-primary),
-      var(--ex-color-cyber-magenta),
-      transparent
-    );
-    opacity: 0.75;
-    pointer-events: none;
+  // 独立的切角表面层：将 clip-path 与外层 filter: drop-shadow / focus outline 解耦，避免投影被裁切。
+  &__surface {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    background: var(--ex-color-bg-surface);
+    border-radius: var(--ex-radius-none);
+    overflow: hidden;
+    @include chamfer(var(--ex-chamfer-md));
+    @include transition((border-color, background-color));
+
+    // 顶部 HUD 光带强化层级，同时保持内容和交互区域不变
+    &::before {
+      position: absolute;
+      top: 0;
+      right: var(--ex-spacing-4);
+      left: var(--ex-spacing-4);
+      z-index: 2;
+      height: 1px;
+      content: '';
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--ex-color-primary),
+        var(--ex-color-cyber-magenta),
+        transparent
+      );
+      opacity: 0.75;
+      pointer-events: none;
+    }
   }
 
   // 通过 class prop 提供终端面板和全息面板两种可组合的视觉变体
   &.ex-terminal {
-    background: var(--ex-color-bg-primary);
+    > .ex-card__surface {
+      background: var(--ex-color-bg-primary);
 
-    &::after {
-      position: absolute;
-      top: var(--ex-spacing-3);
-      left: var(--ex-spacing-4);
-      z-index: 3;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      content: '';
-      background: var(--ex-color-error);
-      box-shadow:
-        12px 0 var(--ex-color-warning),
-        24px 0 var(--ex-color-success);
-      pointer-events: none;
+      &::after {
+        position: absolute;
+        top: var(--ex-spacing-3);
+        left: var(--ex-spacing-4);
+        z-index: 3;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        content: '';
+        background: var(--ex-color-error);
+        box-shadow:
+          12px 0 var(--ex-color-warning),
+          24px 0 var(--ex-color-success);
+        pointer-events: none;
+      }
     }
 
     .ex-card__header {
@@ -64,19 +79,28 @@
 
   &.ex-holographic {
     --ex-card-border-color: var(--ex-color-primary-alpha-30);
-    border-color: var(--ex-color-primary-alpha-30);
-    background: rgba(var(--ex-color-bg-tertiary-rgb), 0.32);
-    backdrop-filter: blur(8px);
     filter: drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-20)));
+
+    > .ex-card__surface {
+      border-color: var(--ex-color-primary-alpha-30);
+      background: rgba(var(--ex-color-bg-tertiary-rgb), 0.32);
+      backdrop-filter: blur(8px);
+    }
   }
 
   // 边框与 45° 斜切面描边补全（终端变体已占用 ::after 绘制状态指示灯）
-  &:not(.ex-card--borderless) {
+  &:not(.ex-card--borderless) > .ex-card__surface {
     border: 1px solid var(--ex-card-border-color);
   }
 
-  &:not(.ex-card--borderless):not(.ex-terminal)::after {
+  &:not(.ex-card--borderless):not(.ex-terminal) > .ex-card__surface::after {
     @include chamfer-bevel(var(--ex-chamfer-md), var(--ex-card-border-color), 1px);
+  }
+
+  // 可点击卡片焦点轮廓承载在外层未裁切根元素上，避免被切角裁断
+  &:has(> .ex-card__surface > .ex-card__primary-action:focus-visible) {
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: 2px;
   }
 
   // 阴影变体
@@ -174,8 +198,11 @@
     &--#{$type} {
       --ex-card-border-color: var(--ex-color-#{$type});
       --ex-card-glow: var(--ex-glow-color, var(--ex-color-#{$tint}-alpha-30));
-      background: linear-gradient(135deg, var(--ex-color-#{$tint}-alpha-05), transparent)
-        var(--ex-color-bg-surface);
+
+      > .ex-card__surface {
+        background: linear-gradient(135deg, var(--ex-color-#{$tint}-alpha-05), transparent)
+          var(--ex-color-bg-surface);
+      }
 
       .ex-card__header {
         background: linear-gradient(135deg, var(--ex-color-#{$tint}-alpha-15), transparent)
@@ -409,7 +436,7 @@
 
 // 高对比度模式
 @media (prefers-contrast: more) {
-  .ex-card:not(.ex-card--borderless) {
+  .ex-card:not(.ex-card--borderless) > .ex-card__surface {
     border-width: 2px;
   }
 

@@ -391,11 +391,8 @@
 
     .ex-timeline-item__card {
       border-color: var(--ex-color-neon-blue-500);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-neon-blue-alpha-05),
-        var(--ex-color-bg-secondary)
-      );
+      background-color: var(--ex-color-bg-secondary);
+      background-image: linear-gradient(135deg, var(--ex-color-neon-blue-alpha-05), transparent);
     }
 
     &.ex-timeline-item--hollow .ex-timeline-item__dot {
@@ -420,11 +417,8 @@
 
     .ex-timeline-item__card {
       border-color: var(--ex-color-success);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-success-alpha-05),
-        var(--ex-color-bg-secondary)
-      );
+      background-color: var(--ex-color-bg-secondary);
+      background-image: linear-gradient(135deg, var(--ex-color-success-alpha-05), transparent);
     }
 
     &.ex-timeline-item--hollow .ex-timeline-item__dot {
@@ -449,11 +443,8 @@
 
     .ex-timeline-item__card {
       border-color: var(--ex-color-warning);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-warning-alpha-05),
-        var(--ex-color-bg-secondary)
-      );
+      background-color: var(--ex-color-bg-secondary);
+      background-image: linear-gradient(135deg, var(--ex-color-warning-alpha-05), transparent);
     }
 
     &.ex-timeline-item--hollow .ex-timeline-item__dot {
@@ -478,11 +469,8 @@
 
     .ex-timeline-item__card {
       border-color: var(--ex-color-danger);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-error-alpha-05),
-        var(--ex-color-bg-secondary)
-      );
+      background-color: var(--ex-color-bg-secondary);
+      background-image: linear-gradient(135deg, var(--ex-color-error-alpha-05), transparent);
     }
 
     &.ex-timeline-item--hollow .ex-timeline-item__dot {
@@ -507,11 +495,8 @@
 
     .ex-timeline-item__card {
       border-color: var(--ex-color-info);
-      background: linear-gradient(
-        135deg,
-        var(--ex-color-info-alpha-05),
-        var(--ex-color-bg-secondary)
-      );
+      background-color: var(--ex-color-bg-secondary);
+      background-image: linear-gradient(135deg, var(--ex-color-info-alpha-05), transparent);
     }
 
     &.ex-timeline-item--hollow .ex-timeline-item__dot {

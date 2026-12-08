@@ -11,17 +11,25 @@
   --ex-alert-border-color: transparent;
 
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  padding: var(--ex-spacing-4);
-  // 赛博朋克切角（左上 + 右下斜切）
-  @include chamfer(var(--ex-chamfer-md));
-  border: 2px solid var(--ex-alert-border-color);
+  display: block;
   @include safe-transition(all);
   @include optimized-text-rendering;
 
+  // 独立的切角表面层：使根元素上的 filter: drop-shadow 沿切角外轮廓投影而不被同元素 clip-path 裁切。
+  &__surface {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    padding: var(--ex-spacing-4);
+    // 赛博朋克切角（左上 + 右下斜切）
+    @include chamfer(var(--ex-chamfer-md));
+    border: 2px solid var(--ex-alert-border-color);
+  }
+
   // 补齐切角警告条在 45° 斜切面处的 2px 描边
-  &:not(.ex-alert--borderless)::after {
+  &:not(.ex-alert--borderless) > .ex-alert__surface::after {
     @include chamfer-bevel(var(--ex-chamfer-md), var(--ex-alert-border-color), 2px);
   }
 
@@ -129,7 +137,9 @@
   // ============================================================================
 
   &--small {
-    padding: var(--ex-spacing-2) var(--ex-spacing-3);
+    > .ex-alert__surface {
+      padding: var(--ex-spacing-2) var(--ex-spacing-3);
+    }
 
     .ex-alert__icon {
       margin-right: var(--ex-spacing-2);
@@ -155,7 +165,9 @@
   }
 
   &--medium {
-    padding: var(--ex-spacing-4);
+    > .ex-alert__surface {
+      padding: var(--ex-spacing-4);
+    }
 
     .ex-alert__icon img {
       width: 20px;
@@ -169,7 +181,9 @@
   }
 
   &--large {
-    padding: var(--ex-spacing-5) var(--ex-spacing-6);
+    > .ex-alert__surface {
+      padding: var(--ex-spacing-5) var(--ex-spacing-6);
+    }
 
     .ex-alert__icon {
       margin-right: var(--ex-spacing-4);
@@ -195,7 +209,7 @@
   }
 
   // ============================================================================
-  // 类型变体 - 游戏主题增强（切角容器统一采用 drop-shadow 沿轮廓投影）
+  // 类型变体 - 游戏主题增强（切角容器统一采用外层 drop-shadow 沿轮廓投影）
   // ============================================================================
 
   &--filled .ex-alert__close:hover {
@@ -210,21 +224,27 @@
       color: var(--ex-color-#{$interaction}-hover);
 
       &.ex-alert--standard {
-        background: var(--ex-color-#{$type}-alpha-10);
         filter: drop-shadow(0 0 6px var(--ex-alert-glow));
+
+        > .ex-alert__surface {
+          background: var(--ex-color-#{$type}-alpha-10);
+        }
       }
 
       &.ex-alert--filled {
         color: var(--ex-button-ink-on-bright);
-        background: linear-gradient(
-          135deg,
-          var(--ex-color-#{$type}),
-          var(--ex-color-#{$interaction}-hover)
-        );
         filter: drop-shadow(0 0 10px var(--ex-alert-glow));
+
+        > .ex-alert__surface {
+          background: linear-gradient(
+            135deg,
+            var(--ex-color-#{$type}),
+            var(--ex-color-#{$interaction}-hover)
+          );
+        }
       }
 
-      &.ex-alert--outlined {
+      &.ex-alert--outlined > .ex-alert__surface {
         background: transparent;
       }
     }
@@ -235,8 +255,11 @@
   // ============================================================================
 
   &--center {
-    justify-content: center;
     text-align: center;
+
+    > .ex-alert__surface {
+      justify-content: center;
+    }
 
     .ex-alert__content {
       display: flex;
@@ -247,7 +270,10 @@
 
   &--borderless {
     --ex-alert-border-color: transparent;
-    border-color: transparent;
+
+    > .ex-alert__surface {
+      border-color: transparent;
+    }
   }
 
   // ============================================================================
@@ -276,7 +302,9 @@
 
 @include mobile {
   .ex-alert {
-    padding: var(--ex-spacing-3);
+    > .ex-alert__surface {
+      padding: var(--ex-spacing-3);
+    }
 
     &__icon {
       margin-right: var(--ex-spacing-2);

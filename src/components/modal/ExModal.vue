@@ -261,6 +261,8 @@ const resolvedCancelText = computed(() => props.cancelText?.trim() || t('cancel'
 const rootClasses = computed(() => ({
   'ex-modal-root--modeless': !props.mask,
   'ex-modal-root--no-motion': !animation.value,
+  'ex-no-neon': !neonEffect.value,
+  'ex-no-animation': !animation.value,
 }));
 const requestedZIndex = computed(() => {
   const fallback =

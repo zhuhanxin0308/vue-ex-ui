@@ -11,79 +11,81 @@
     @click.capture="guardLoadingClick"
     @keydown="triggerPanelClick"
   >
-    <span
-      v-if="loading"
-      class="ex-panel__loading-status"
-      role="status"
-      aria-live="polite"
-    >
-      {{ t('loading') }}
-    </span>
-
-    <!-- 面板头部 -->
-    <div
-      v-if="hasHeader"
-      class="ex-panel__header"
-      :style="headerStyle"
-      :inert="loading ? true : undefined"
-    >
-      <!-- 标题区域 -->
-      <div class="ex-panel__title">
-        <!-- 图标 -->
-        <div
-          v-if="$slots.icon"
-          class="ex-panel__icon"
-        >
-          <slot name="icon" />
-        </div>
-
-        <!-- 标题内容 -->
-        <div class="ex-panel__title-content">
-          <slot name="title">
-            <h3
-              v-if="title"
-              class="ex-panel__title-text"
-            >
-              {{ title }}
-            </h3>
-          </slot>
-          <p
-            v-if="subtitle || $slots.subtitle"
-            class="ex-panel__subtitle"
-          >
-            <slot name="subtitle">
-              {{ subtitle }}
-            </slot>
-          </p>
-        </div>
-      </div>
-
-      <!-- 额外内容 -->
-      <div
-        v-if="$slots.extra"
-        class="ex-panel__extra"
+    <div class="ex-panel__surface">
+      <span
+        v-if="loading"
+        class="ex-panel__loading-status"
+        role="status"
+        aria-live="polite"
       >
-        <slot name="extra" />
+        {{ t('loading') }}
+      </span>
+
+      <!-- 面板头部 -->
+      <div
+        v-if="hasHeader"
+        class="ex-panel__header"
+        :style="headerStyle"
+        :inert="loading ? true : undefined"
+      >
+        <!-- 标题区域 -->
+        <div class="ex-panel__title">
+          <!-- 图标 -->
+          <div
+            v-if="$slots.icon"
+            class="ex-panel__icon"
+          >
+            <slot name="icon" />
+          </div>
+
+          <!-- 标题内容 -->
+          <div class="ex-panel__title-content">
+            <slot name="title">
+              <h3
+                v-if="title"
+                class="ex-panel__title-text"
+              >
+                {{ title }}
+              </h3>
+            </slot>
+            <p
+              v-if="subtitle || $slots.subtitle"
+              class="ex-panel__subtitle"
+            >
+              <slot name="subtitle">
+                {{ subtitle }}
+              </slot>
+            </p>
+          </div>
+        </div>
+
+        <!-- 额外内容 -->
+        <div
+          v-if="$slots.extra"
+          class="ex-panel__extra"
+        >
+          <slot name="extra" />
+        </div>
       </div>
-    </div>
 
-    <!-- 面板内容 -->
-    <div
-      class="ex-panel__body"
-      :style="bodyStyle"
-      :inert="loading ? true : undefined"
-    >
-      <slot />
-    </div>
+      <!-- 面板内容 -->
+      <div
+        class="ex-panel__body"
+        :style="bodyStyle"
+        :inert="loading ? true : undefined"
+      >
+        <slot />
+      </div>
 
-    <!-- 面板底部 -->
-    <div
-      v-if="$slots.footer"
-      class="ex-panel__footer"
-      :style="footerStyle"
-      :inert="loading ? true : undefined"
-    >
-      <slot name="footer" />
+      <!-- 面板底部 -->
+      <div
+        v-if="$slots.footer"
+        class="ex-panel__footer"
+        :style="footerStyle"
+        :inert="loading ? true : undefined"
+      >
+        <slot name="footer" />
+      </div>
     </div>
   </div>
 </template>
