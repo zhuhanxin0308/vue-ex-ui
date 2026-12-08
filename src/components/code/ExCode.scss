@@ -57,6 +57,24 @@
   }
 
   &--theme-dark {
+    --ex-color-bg-primary: #1a1f26;
+    --ex-color-bg-secondary: var(--ex-code-dark-bg);
+    --ex-color-bg-tertiary: var(--ex-code-dark-header);
+    --ex-color-bg-hover: #2f3540;
+    --ex-color-border-primary: var(--ex-code-dark-border);
+    --ex-color-text-primary: var(--ex-code-dark-text);
+    --ex-color-text-secondary: #b4becb;
+    --ex-color-text-tertiary: #8d99a8;
+    --ex-color-neon-blue-500: #4ec1f0;
+    --ex-color-neon-blue-500-rgb: 78, 193, 240;
+    --ex-color-neon-pink-500: #ff69b4;
+    --ex-color-success: #34d399;
+    --ex-color-success-rgb: 52, 211, 153;
+    --ex-color-warning: #fbbf24;
+    --ex-color-primary-alpha-10: rgba(78, 193, 240, 0.14);
+    --ex-color-primary-alpha-30: rgba(78, 193, 240, 0.3);
+    --ex-glow-color: initial;
+
     background: var(--ex-code-dark-bg);
     border-color: var(--ex-code-dark-border);
 
@@ -75,6 +93,24 @@
   }
 
   &--theme-light {
+    --ex-color-bg-primary: #ffffff;
+    --ex-color-bg-secondary: var(--ex-code-light-bg);
+    --ex-color-bg-tertiary: var(--ex-code-light-header);
+    --ex-color-bg-hover: #eaeef2;
+    --ex-color-border-primary: var(--ex-code-light-border);
+    --ex-color-text-primary: var(--ex-code-light-text);
+    --ex-color-text-secondary: #424a53;
+    --ex-color-text-tertiary: #57606a;
+    --ex-color-neon-blue-500: #0550ae;
+    --ex-color-neon-blue-500-rgb: 5, 80, 174;
+    --ex-color-neon-pink-500: #cf222e;
+    --ex-color-success: #116329;
+    --ex-color-success-rgb: 17, 99, 41;
+    --ex-color-warning: #8a5700;
+    --ex-color-primary-alpha-10: rgba(5, 80, 174, 0.1);
+    --ex-color-primary-alpha-30: rgba(5, 80, 174, 0.25);
+    --ex-glow-color: rgba(16, 24, 40, 0.1);
+
     background: var(--ex-code-light-bg);
     border-color: var(--ex-code-light-border);
 

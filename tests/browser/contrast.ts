@@ -23,6 +23,11 @@ export const contrast = async (foreground: Locator, background?: string, propert
       const ancestors: Element[] = [];
       for (let current: Element | null = element; current; current = current.parentElement)
         ancestors.unshift(current);
+      // 切角组件将实际底色绘制在直接子级 `__surface` 层，未指定自定义背景目标时需纳入合成。
+      if (!options.background) {
+        const surface = element.querySelector(':scope > [class$="__surface"]');
+        if (surface) ancestors.push(surface);
+      }
       let backgrounds = [[255, 255, 255]];
       for (const ancestor of ancestors) {
         const style = getComputedStyle(ancestor);

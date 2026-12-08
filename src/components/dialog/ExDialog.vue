@@ -28,88 +28,93 @@
           <div
             v-if="shouldRender"
             v-show="overlayActive"
-            ref="dialogContainerRef"
-            v-bind="panelAttrs"
-            class="ex-dialog"
-            :class="dialogClasses"
-            :role="dialogRole"
-            :aria-modal="hasMask ? 'true' : undefined"
-            :aria-label="accessibleLabel"
-            :aria-labelledby="labelledBy"
-            @click.stop
+            class="ex-dialog-frame"
+            :class="dialogFrameClasses"
           >
             <div
-              v-if="showHeader"
-              class="ex-dialog__header"
+              ref="dialogContainerRef"
+              v-bind="panelAttrs"
+              class="ex-dialog"
+              :class="dialogClasses"
+              :role="dialogRole"
+              :aria-modal="hasMask ? 'true' : undefined"
+              :aria-label="accessibleLabel"
+              :aria-labelledby="labelledBy"
+              @click.stop
             >
               <div
-                v-if="hasIcon"
-                class="ex-dialog__icon"
+                v-if="showHeader"
+                class="ex-dialog__header"
               >
-                <slot name="icon"></slot>
-              </div>
-
-              <div
-                v-if="hasTitle"
-                class="ex-dialog__title-wrapper"
-              >
-                <h3
-                  :id="titleId"
-                  class="ex-dialog__title"
+                <div
+                  v-if="hasIcon"
+                  class="ex-dialog__icon"
                 >
-                  <slot name="title">
-                    {{ title }}
+                  <slot name="icon"></slot>
+                </div>
+
+                <div
+                  v-if="hasTitle"
+                  class="ex-dialog__title-wrapper"
+                >
+                  <h3
+                    :id="titleId"
+                    class="ex-dialog__title"
+                  >
+                    <slot name="title">
+                      {{ title }}
+                    </slot>
+                  </h3>
+                </div>
+
+                <button
+                  v-if="showClose"
+                  type="button"
+                  class="ex-dialog__close"
+                  :aria-label="t('close')"
+                  @click="handleClose"
+                >
+                  <slot name="closeIcon">
+                    <slot name="close">
+                      <ExIcon
+                        icon="close-line"
+                        :size="20"
+                        aria-hidden="true"
+                      />
+                    </slot>
                   </slot>
-                </h3>
+                </button>
               </div>
 
-              <button
-                v-if="showClose"
-                type="button"
-                class="ex-dialog__close"
-                :aria-label="t('close')"
-                @click="handleClose"
+              <div class="ex-dialog__body">
+                <slot></slot>
+              </div>
+
+              <div
+                v-if="hasFooter"
+                class="ex-dialog__footer"
               >
-                <slot name="closeIcon">
-                  <slot name="close">
-                    <ExIcon
-                      icon="close-line"
-                      :size="20"
-                      aria-hidden="true"
-                    />
-                  </slot>
+                <slot name="footer">
+                  <div class="ex-dialog__footer-actions">
+                    <ExButton
+                      v-if="showCancel"
+                      type="default"
+                      @click="handleCancel"
+                    >
+                      {{ cancelText || t('cancel') }}
+                    </ExButton>
+                    <ExButton
+                      v-if="showConfirm"
+                      type="primary"
+                      :loading="okLoading ?? confirmLoading"
+                      :disabled="confirmDisabled"
+                      @click="handleConfirm"
+                    >
+                      {{ (okText ?? confirmText) || t('confirm') }}
+                    </ExButton>
+                  </div>
                 </slot>
-              </button>
-            </div>
-
-            <div class="ex-dialog__body">
-              <slot></slot>
-            </div>
-
-            <div
-              v-if="hasFooter"
-              class="ex-dialog__footer"
-            >
-              <slot name="footer">
-                <div class="ex-dialog__footer-actions">
-                  <ExButton
-                    v-if="showCancel"
-                    type="default"
-                    @click="handleCancel"
-                  >
-                    {{ cancelText || t('cancel') }}
-                  </ExButton>
-                  <ExButton
-                    v-if="showConfirm"
-                    type="primary"
-                    :loading="okLoading ?? confirmLoading"
-                    :disabled="confirmDisabled"
-                    @click="handleConfirm"
-                  >
-                    {{ (okText ?? confirmText) || t('confirm') }}
-                  </ExButton>
-                </div>
-              </slot>
+              </div>
             </div>
           </div>
         </Transition>
@@ -261,6 +266,12 @@ const normalizedSize = computed(() =>
   props.size && DIALOG_SIZES.has(props.size) ? props.size : globalSize.value
 );
 const normalizedType = computed(() => (DIALOG_TYPES.has(props.type) ? props.type : 'default'));
+const dialogFrameClasses = computed(() => [
+  `ex-dialog-frame--${normalizedType.value}`,
+  {
+    'ex-dialog-frame--fullscreen': props.fullscreen,
+  },
+]);
 const dialogClasses = computed(() => [
   `ex-dialog--${normalizedSize.value}`,
   `ex-dialog--${normalizedType.value}`,

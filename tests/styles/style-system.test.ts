@@ -393,7 +393,8 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     expect(typographyCss).toContain('background-repeat: repeat');
     expect(typographyCss).toContain('z-index: 2');
     expect(typographyCss).toContain('pointer-events: none');
-    expect(typographyCss).toContain('@keyframes ex-typography-terminal-flicker');
+    expect(typographyCss).not.toContain('@keyframes ex-typography-terminal-flicker');
+    expect(typographyCss).not.toContain('10ms');
     expect(typographyCss).toContain('@keyframes ex-typography-terminal-glow');
     expect(typographyCss).toContain('.ex-typography--gradient-animated');
     expect(typographyCss).toContain(
@@ -460,7 +461,7 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     expect(css).not.toContain('box-shadow:');
   });
 
-  it('切角组件统一补全 45° 斜面描边并使用 drop-shadow 替代被裁切的阴影', () => {
+  it('切角组件将 clip-path 与外层 filter: drop-shadow 解耦并补全 45° 斜面描边', () => {
     const buttonCss = compile("@use 'src/components/button/ExButton';");
     const inputCss = compile("@use 'src/components/input/ExInput';");
     const cardCss = compile("@use 'src/components/card/ExCard';");
@@ -470,16 +471,22 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     const descriptionsCss = compile("@use 'src/components/descriptions/ExDescriptions';");
 
     expect(buttonCss).toContain('linear-gradient(135deg, var(--ex-button-bevel-color)');
+    expect(buttonCss).toContain(
+      '.ex-button--shape-default:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface'
+    );
     expect(inputCss).toContain('.ex-input__inner::after');
     expect(inputCss).toContain('.ex-input--with-prepend .ex-input__inner::after');
-    expect(cardCss).toContain('.ex-card:not(.ex-card--borderless):not(.ex-terminal)::after');
+    expect(cardCss).toContain(
+      '.ex-card:not(.ex-card--borderless):not(.ex-terminal) > .ex-card__surface::after'
+    );
+    expect(dialogCss).toContain('.ex-dialog-frame');
     expect(dialogCss).toContain('.ex-dialog:not(.ex-dialog--fullscreen)::after');
     expect(dialogCss).toMatch(/\.ex-dialog--fullscreen\s*\{[\s\S]*?clip-path:\s*none;/);
     expect(dialogCss).not.toMatch(/\.ex-dialog--primary\s*\{[^}]*box-shadow:/);
-    expect(alertCss).toContain('.ex-alert:not(.ex-alert--borderless)::after');
+    expect(alertCss).toContain('.ex-alert:not(.ex-alert--borderless) > .ex-alert__surface::after');
     expect(alertCss).toContain('filter: drop-shadow(');
     expect(alertCss).not.toContain('box-shadow:');
-    expect(tagCss).toContain('.ex-tag:not(.is-round)::after');
+    expect(tagCss).toContain('.ex-tag:not(.is-round) > .ex-tag__surface::after');
     expect(descriptionsCss).toContain('clip-path: polygon(var(--ex-chamfer-md) 0%');
     expect(descriptionsCss).not.toContain('calc(100% - 10px) 0');
   });
@@ -500,6 +507,10 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     const notificationCss = compile("@use 'src/components/notification/ExNotification';");
     const tabsCss = compile("@use 'src/components/tabs/ExTabs';");
     const progressCss = compile("@use 'src/components/progress/ExProgress';");
+    const treeSelectNodeSource = readFileSync(
+      join(root, 'src/components/tree-select/ExTreeSelectNode.vue'),
+      'utf8'
+    );
     const treeSelectCss = compile("@use 'src/components/tree-select/ExTreeSelect';");
     const badgeCss = compile("@use 'src/components/badge/ExBadge';");
     const heatmapCss = compile("@use 'src/components/heatmap/ExHeatmap';");
@@ -515,7 +526,8 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     expect(notificationCss).not.toContain('hue-rotate(');
     expect(tabsCss).toContain('color: var(--ex-button-ink-on-bright);');
     expect(progressCss).toContain('color: var(--ex-button-ink-on-bright);');
-    expect(treeSelectCss).toContain('var(--ex-button-ink-on-bright)');
+    expect(treeSelectNodeSource).toContain('var(--ex-button-ink-on-bright)');
+    expect(treeSelectCss).not.toContain('.ex-tree-select__node.is-selected');
     expect(badgeCss).toContain('color: var(--ex-button-ink-on-bright);');
     expect(heatmapCss).toContain('--ex-heatmap-level-4: var(--ex-color-text-primary);');
 
@@ -562,10 +574,10 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     );
     expect(panelCss).toContain('clip-path: polygon(var(--ex-chamfer-md) 0%');
     expect(panelCss).toContain(
-      '.ex-panel:not(.ex-panel--borderless):not(.ex-panel--loading)::after'
+      '.ex-panel:not(.ex-panel--borderless):not(.ex-panel--loading) > .ex-panel__surface::after'
     );
     expect(panelCss).toMatch(
-      /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.ex-panel--loading::before\s*\{\s*animation:\s*none;/
+      /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.ex-panel--loading > \.ex-panel__surface::before\s*\{\s*animation:\s*none;/
     );
     expect(drawerCss).toContain('.ex-drawer-wrapper[data-theme=light]');
     expect(drawerCss).not.toContain('invert(1)');
@@ -590,9 +602,7 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     const variablesCss = compile("@use 'src/styles/variables';");
 
     expect(tagCss).not.toContain('.ex-tag + .ex-tag');
-    expect(tagCss).toContain(
-      '.ex-tag.is-closable:not(.is-round):has(> .ex-tag__close:focus-visible)'
-    );
+    expect(tagCss).toContain('.ex-tag:not(.is-round) > .ex-tag__surface');
     expect(tagCss).not.toContain('.ex-tag.is-closable:not(.is-round):focus-within');
     expect(tagCss).toContain('border-color: CanvasText !important;');
     expect(tagCss).toContain('(forced-colors: active)');

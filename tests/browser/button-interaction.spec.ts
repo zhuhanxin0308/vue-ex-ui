@@ -1,10 +1,12 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { contrast } from './contrast';
 
-// 等候按钮自身的颜色、位移过渡结束，再读取真实命中元素。
+// 等候按钮及其切角表面层的颜色、位移过渡结束，再读取真实命中元素。
 const settleButton = (button: Locator) =>
   button.evaluate(async element => {
-    await Promise.all(element.getAnimations().map(animation => animation.finished));
+    await Promise.all(
+      element.getAnimations({ subtree: true }).map(animation => animation.finished)
+    );
   });
 
 async function pressAt(page: Page, button: Locator, point: { x: number; y: number }) {
@@ -51,7 +53,10 @@ for (const theme of ['neon-blue', 'light']) {
     const activeColor = await output.evaluate(element => getComputedStyle(element).color);
     await button.hover();
     await page.mouse.down();
-    await expect(button).toHaveCSS('background-color', activeColor);
+    await expect(button.locator('> .ex-button__surface')).toHaveCSS(
+      'background-color',
+      activeColor
+    );
     expect(await contrast(button)).toBeGreaterThanOrEqual(4.5);
     await page.mouse.up();
     await expect(output).toHaveText('1');

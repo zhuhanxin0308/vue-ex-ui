@@ -17,7 +17,7 @@
     border: none;
     background: transparent;
 
-    .ex-collapse-item {
+    :deep(.ex-collapse-item) {
       border: none;
       border-bottom: 1px solid var(--ex-color-border-primary);
 

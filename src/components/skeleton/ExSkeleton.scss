@@ -427,7 +427,8 @@
     &__row,
     &__element {
       border-width: 2px;
-      background: var(--ex-color-white-alpha-10);
+      border-color: var(--ex-color-border-control);
+      background: var(--ex-color-bg-tertiary);
     }
   }
 }

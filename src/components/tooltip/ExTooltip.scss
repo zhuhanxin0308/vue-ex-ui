@@ -41,9 +41,9 @@
     z-index: 0;
   }
 
-  // 深色主题
+  // 深色主题（使用不透明深色表面消除半透明重叠接缝，并在双主题下保持一致高对比度）
   &--dark {
-    background: var(--ex-color-black-alpha-90);
+    background: var(--ex-tooltip-dark-bg, #0f1720);
     color: var(--ex-color-white);
     border: 1px solid var(--ex-color-primary);
     box-shadow: 0 0 15px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
@@ -53,16 +53,16 @@
     }
 
     .ex-tooltip__arrow {
-      background: var(--ex-color-black-alpha-90);
+      background: var(--ex-tooltip-dark-bg, #0f1720);
       border: 1px solid var(--ex-color-primary);
       box-shadow: 0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
     }
   }
 
-  // 浅色主题
+  // 浅色主题（固定深色墨字，避免在默认暗色全局主题下出现白底浅字不可读）
   &--light {
     background: var(--ex-color-white);
-    color: var(--ex-color-text-primary);
+    color: var(--ex-tooltip-light-color, #1a2332);
     border: 1px solid var(--ex-color-border-primary);
     box-shadow: var(--ex-shadow-lg);
 
@@ -76,14 +76,14 @@
     }
   }
 
-  // 位置样式 - 箭头位置
+  // 位置样式 - 箭头位置（顺时针旋转 45deg 后仅保留朝外尖端的两条边，隐藏伸入气泡内侧的两条边）
   &--top,
   &--top-start,
   &--top-end {
     .ex-tooltip__arrow {
       bottom: -5px;
-      border-bottom: none;
-      border-right: none;
+      border-top: none;
+      border-left: none;
     }
   }
 
@@ -105,8 +105,8 @@
   &--bottom-end {
     .ex-tooltip__arrow {
       top: -5px;
-      border-top: none;
-      border-left: none;
+      border-bottom: none;
+      border-right: none;
     }
   }
 
@@ -128,8 +128,8 @@
   &--left-end {
     .ex-tooltip__arrow {
       right: -5px;
-      border-right: none;
       border-bottom: none;
+      border-left: none;
     }
   }
 
@@ -151,8 +151,8 @@
   &--right-end {
     .ex-tooltip__arrow {
       left: -5px;
-      border-left: none;
       border-top: none;
+      border-right: none;
     }
   }
 
@@ -204,12 +204,26 @@
 
     &--dark {
       background: var(--ex-color-black);
+      color: var(--ex-color-white);
       border-color: var(--ex-color-white);
+
+      .ex-tooltip__arrow {
+        background: var(--ex-color-black);
+        border-color: var(--ex-color-white);
+        border-width: 2px;
+      }
     }
 
     &--light {
       background: var(--ex-color-white);
+      color: var(--ex-color-black);
       border-color: var(--ex-color-black);
+
+      .ex-tooltip__arrow {
+        background: var(--ex-color-white);
+        border-color: var(--ex-color-black);
+        border-width: 2px;
+      }
     }
   }
 }

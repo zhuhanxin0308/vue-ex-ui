@@ -35,12 +35,14 @@
   margin: 0;
   padding: var(--ex-spacing-2) var(--ex-spacing-4);
   min-height: var(--ex-button-touch-target);
-  overflow: hidden;
-  border: 2px solid var(--ex-button-border);
+  overflow: visible;
+  // 根按钮保留等宽透明边框以保持盒模型几何不变，实际背景/边框/切角绘制在 __surface 层，
+  // 使根按钮的 filter: drop-shadow 与 :focus-visible outline 不再被同元素 clip-path 裁切。
+  border: 2px solid transparent;
   border-radius: var(--ex-button-radius);
   appearance: none;
   color: var(--ex-button-fg);
-  background: var(--ex-button-bg);
+  background: transparent;
   font-family: var(--ex-font-label);
   font-size: var(--ex-text-base);
   font-weight: var(--ex-font-medium);
@@ -56,13 +58,46 @@
   touch-action: manipulation;
   transition:
     color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
-    background-color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
-    border-color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
     filter var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
     transform var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out);
 
+  &__surface {
+    position: absolute;
+    inset: -2px;
+    z-index: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 2px solid var(--ex-button-border);
+    border-radius: inherit;
+    background: var(--ex-button-bg);
+    pointer-events: none;
+    transition:
+      background-color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
+      border-color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out);
+
+    // 发光开关同时控制外发光和掠光，避免各类型自行决定造成不一致。
+    &::before {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      content: '';
+      background: linear-gradient(
+        105deg,
+        transparent 20%,
+        var(--ex-color-white-alpha-30) 48%,
+        transparent 76%
+      );
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-140%);
+      transition:
+        opacity var(--ex-motion-duration-fast) var(--ex-motion-ease-out),
+        transform var(--ex-motion-duration-slow) var(--ex-motion-ease-out);
+    }
+  }
+
   // 默认形态保留组件库的切角语言，其他形态由独立 shape 类控制。
-  &--shape-default:not(.ex-button--text):not(.ex-button--link) {
+  &--shape-default:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface {
     @include chamfer(var(--ex-chamfer-sm));
 
     // 补全 45° 斜切面处的 2px 描边，消除矩形 border 被 clip-path 截断的缺口。
@@ -71,31 +106,11 @@
     }
   }
 
-  // 发光开关同时控制外发光和掠光，避免各类型自行决定造成不一致。
-  &::before {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    content: '';
-    background: linear-gradient(
-      105deg,
-      transparent 20%,
-      var(--ex-color-white-alpha-30) 48%,
-      transparent 76%
-    );
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-140%);
-    transition:
-      opacity var(--ex-motion-duration-fast) var(--ex-motion-ease-out),
-      transform var(--ex-motion-duration-slow) var(--ex-motion-ease-out);
-  }
-
   &--glow:not(:disabled):not(.ex-button--disabled) {
     filter: drop-shadow(0 0 5px var(--ex-glow-color, var(--ex-button-glow-color)));
   }
 
-  &--glow:not(.ex-button--text):not(.ex-button--link)::before {
+  &--glow:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface::before {
     opacity: 0.6;
   }
 
@@ -144,14 +159,8 @@
     filter: drop-shadow(0 0 8px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
   }
 
-  // 切角会裁掉外部焦点轮廓，按钮内部的墨色描边对实心和朴素背景都可见。
-  &:focus-visible:not(.ex-button--text):not(.ex-button--link) {
-    outline-color: currentColor;
-    outline-offset: -4px;
-  }
-
   &--no-neon {
-    &::before,
+    > .ex-button__surface::before,
     > .ex-button__glitch {
       opacity: 0;
     }
@@ -165,22 +174,38 @@
   &--disabled:not(.ex-button--loading) {
     --ex-button-bevel-color: var(--ex-color-border-secondary);
     color: var(--ex-button-disabled-fg);
-    background: var(--ex-color-bg-tertiary);
-    border-color: var(--ex-color-border-secondary);
     filter: grayscale(0.35);
     cursor: not-allowed;
     transform: none;
 
-    &::before,
+    > .ex-button__surface {
+      background: var(--ex-color-bg-tertiary);
+      border-color: var(--ex-color-border-secondary);
+
+      &::before {
+        display: none;
+      }
+    }
+
     > .ex-button__glitch {
       display: none;
+    }
+  }
+
+  &--text:disabled:not(.ex-button--loading),
+  &--text.ex-button--disabled:not(.ex-button--loading),
+  &--link:disabled:not(.ex-button--loading),
+  &--link.ex-button--disabled:not(.ex-button--loading) {
+    > .ex-button__surface {
+      background: transparent;
+      border-color: transparent;
     }
   }
 
   &--loading {
     cursor: wait;
 
-    &::before,
+    > .ex-button__surface::before,
     > .ex-button__glitch {
       display: none;
     }
@@ -202,7 +227,8 @@
   &--no-animation {
     transition: none !important;
 
-    &::before {
+    > .ex-button__surface,
+    > .ex-button__surface::before {
       transition: none !important;
     }
 
@@ -214,7 +240,7 @@
       animation: none !important;
     }
 
-    &.ex-button--glow:hover::before {
+    &.ex-button--glow:hover > .ex-button__surface::before {
       transform: translateX(-140%) !important;
     }
 
@@ -378,6 +404,12 @@
 
     overflow: visible;
     border-width: 0;
+
+    > .ex-button__surface {
+      inset: 0;
+      border-width: 0;
+      clip-path: none;
+    }
   }
 
   &--text {
@@ -397,13 +429,19 @@
   &--plain:not(.ex-button--text):not(.ex-button--link) {
     --ex-button-bevel-color: var(--ex-button-accent);
     color: var(--ex-button-accent);
-    background: transparent;
-    border-color: var(--ex-button-accent);
+
+    > .ex-button__surface {
+      background: transparent;
+      border-color: var(--ex-button-accent);
+    }
   }
 
   &--plain:not(.ex-button--text):not(.ex-button--link):active:not(:disabled) {
     color: var(--ex-button-soft-fg);
-    background: var(--ex-button-soft-bg);
+
+    > .ex-button__surface {
+      background: var(--ex-button-soft-bg);
+    }
   }
 
   &--small {
@@ -456,7 +494,7 @@
   }
 
   // 斜切形态对应经典赛博朋克按钮的单侧断面。
-  &--shape-slice:not(.ex-button--text):not(.ex-button--link) {
+  &--shape-slice:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface {
     --ex-button-shape-cut: var(--ex-chamfer-md);
 
     clip-path: polygon(
@@ -474,7 +512,7 @@
   }
 
   // 平行四边形形态让按钮拥有明显的高速切入方向。
-  &--shape-slant:not(.ex-button--text):not(.ex-button--link) {
+  &--shape-slant:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface {
     --ex-button-shape-cut: var(--ex-chamfer-md);
 
     clip-path: polygon(
@@ -486,7 +524,7 @@
   }
 
   // 八边形括号形态适合状态按钮和 HUD 工具栏。
-  &--shape-bracket:not(.ex-button--text):not(.ex-button--link) {
+  &--shape-bracket:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface {
     --ex-button-shape-cut: var(--ex-chamfer-sm);
 
     clip-path: polygon(
@@ -502,7 +540,7 @@
   }
 
   // 六边形形态保留中轴对称，适合短标签或紧凑操作。
-  &--shape-hex:not(.ex-button--text):not(.ex-button--link) {
+  &--shape-hex:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface {
     --ex-button-shape-cut: var(--ex-chamfer-md);
 
     clip-path: polygon(
@@ -516,7 +554,7 @@
   }
 
   // 两侧凹口形态模拟票据式断面，避免所有边框都只使用外凸切角。
-  &--shape-notched:not(.ex-button--text):not(.ex-button--link) {
+  &--shape-notched:not(.ex-button--text):not(.ex-button--link) > .ex-button__surface {
     --ex-button-shape-cut: var(--ex-chamfer-sm);
 
     clip-path: polygon(
@@ -538,21 +576,27 @@
   .ex-button:hover:not(:disabled):not(.ex-button--loading) {
     --ex-button-bevel-color: var(--ex-button-border-hover);
     color: var(--ex-button-fg-hover);
-    background: var(--ex-button-bg-hover);
-    border-color: var(--ex-button-border-hover);
+
+    > .ex-button__surface {
+      background: var(--ex-button-bg-hover);
+      border-color: var(--ex-button-border-hover);
+    }
   }
 
   .ex-button--plain:hover:not(:disabled):not(.ex-button--loading) {
     --ex-button-bevel-color: var(--ex-button-accent);
     color: var(--ex-button-soft-fg);
-    background: var(--ex-button-soft-bg);
+
+    > .ex-button__surface {
+      background: var(--ex-button-soft-bg);
+    }
   }
 
   .ex-button--glow:hover:not(:disabled):not(.ex-button--loading) {
     filter: drop-shadow(0 0 9px var(--ex-glow-color, var(--ex-button-glow-color)));
   }
 
-  .ex-button--glow:hover:not(:disabled):not(.ex-button--loading)::before {
+  .ex-button--glow:hover:not(:disabled):not(.ex-button--loading) > .ex-button__surface::before {
     transform: translateX(140%);
   }
 
@@ -573,13 +617,17 @@
 .ex-button:active:not(:disabled):not(.ex-button--loading) {
   --ex-button-bevel-color: var(--ex-button-border-hover);
   color: var(--ex-button-fg-hover);
-  background: var(--ex-button-bg-active);
-  border-color: var(--ex-button-border-hover);
+
+  > .ex-button__surface {
+    background: var(--ex-button-bg-active);
+    border-color: var(--ex-button-border-hover);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ex-button,
-  .ex-button::before,
+  .ex-button__surface,
+  .ex-button__surface::before,
   .ex-button__glitch {
     transition: none;
   }
@@ -600,8 +648,11 @@
 
 @media (prefers-contrast: more), (forced-colors: active) {
   .ex-button {
-    border-width: 2px;
     filter: none;
+
+    > .ex-button__surface {
+      border-width: 2px;
+    }
   }
 
   .ex-button__glitch {
@@ -617,6 +668,10 @@
   .ex-button--text,
   .ex-button--link {
     border-width: 0;
+
+    > .ex-button__surface {
+      border-width: 0;
+    }
   }
 }
 

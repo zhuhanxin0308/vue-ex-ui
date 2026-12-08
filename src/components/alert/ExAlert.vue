@@ -10,74 +10,76 @@
       role="alert"
       :aria-live="normalizedType === 'error' ? 'assertive' : 'polite'"
     >
-      <!-- 图标 -->
-      <div
-        v-if="showIcon"
-        class="ex-alert__icon"
-      >
-        <slot name="icon">
-          <ExIcon
-            v-bind="iconSource"
-            :size="20"
-            aria-hidden="true"
-          />
-        </slot>
-      </div>
-
-      <!-- 内容区域 -->
-      <div class="ex-alert__content">
-        <!-- 标题 -->
+      <div class="ex-alert__surface">
+        <!-- 图标 -->
         <div
-          v-if="title || $slots.title"
-          class="ex-alert__title"
+          v-if="showIcon"
+          class="ex-alert__icon"
         >
-          <slot name="title">
-            {{ title }}
+          <slot name="icon">
+            <ExIcon
+              v-bind="iconSource"
+              :size="20"
+              aria-hidden="true"
+            />
           </slot>
         </div>
 
-        <!-- 描述/默认内容 -->
-        <div
-          v-if="description || $slots.default"
-          class="ex-alert__description"
-        >
-          <slot>
-            {{ description }}
-          </slot>
-        </div>
-      </div>
-
-      <!-- 操作区域 -->
-      <div
-        v-if="$slots.action"
-        class="ex-alert__action"
-      >
-        <slot name="action" />
-      </div>
-
-      <!-- 关闭按钮 -->
-      <button
-        v-if="closable"
-        type="button"
-        class="ex-alert__close"
-        :aria-label="t('alert.close')"
-        @click="handleClose"
-      >
-        <slot name="close">
-          <span
-            v-if="closeText"
-            class="ex-alert__close-text"
+        <!-- 内容区域 -->
+        <div class="ex-alert__content">
+          <!-- 标题 -->
+          <div
+            v-if="title || $slots.title"
+            class="ex-alert__title"
           >
-            {{ closeText }}
-          </span>
-          <ExIcon
-            v-else
-            v-bind="closeIconSource"
-            :size="16"
-            aria-hidden="true"
-          />
-        </slot>
-      </button>
+            <slot name="title">
+              {{ title }}
+            </slot>
+          </div>
+
+          <!-- 描述/默认内容 -->
+          <div
+            v-if="description || $slots.default"
+            class="ex-alert__description"
+          >
+            <slot>
+              {{ description }}
+            </slot>
+          </div>
+        </div>
+
+        <!-- 操作区域 -->
+        <div
+          v-if="$slots.action"
+          class="ex-alert__action"
+        >
+          <slot name="action" />
+        </div>
+
+        <!-- 关闭按钮 -->
+        <button
+          v-if="closable"
+          type="button"
+          class="ex-alert__close"
+          :aria-label="t('alert.close')"
+          @click="handleClose"
+        >
+          <slot name="close">
+            <span
+              v-if="closeText"
+              class="ex-alert__close-text"
+            >
+              {{ closeText }}
+            </span>
+            <ExIcon
+              v-else
+              v-bind="closeIconSource"
+              :size="16"
+              aria-hidden="true"
+            />
+          </slot>
+        </button>
+      </div>
     </div>
   </transition>
 </template>

@@ -22,22 +22,24 @@
           <!-- 霓虹发光效果 -->
           <div class="ex-progress__glow" />
 
-          <!-- 进度条内文字 -->
-          <div
-            v-if="showText && textInside"
-            class="ex-progress__text-inside"
-          >
-            <slot name="text">
-              {{ displayText }}
-            </slot>
-          </div>
-
           <!-- 条纹动画 -->
           <div
             v-if="striped"
             class="ex-progress__stripes"
             :class="{ 'ex-progress__stripes--animated': stripedFlow }"
           />
+        </div>
+
+        <!-- 进度条内文字：移出 overflow: hidden 填充条，低百分比时不裁切且按背景切换可读墨色 -->
+        <div
+          v-if="showText && textInside"
+          class="ex-progress__text-inside"
+          :class="{ 'ex-progress__text-inside--low': percentage < 20 }"
+          :style="textInsideStyle"
+        >
+          <slot name="text">
+            {{ displayText }}
+          </slot>
         </div>
       </div>
 
@@ -435,6 +437,13 @@ const barStyle = computed(() => {
   }
 
   return styles;
+});
+
+const textInsideStyle = computed(() => {
+  if (percentage.value < 20) {
+    return { insetInlineStart: `${percentage.value}%` };
+  }
+  return { insetInlineStart: '0%', width: `${percentage.value}%` };
 });
 
 const displayText = computed(() => {

@@ -22,25 +22,23 @@
   }
 }
 
-// 页面级排版样式仅在宿主主动添加 `.ex-app` 时生效，避免污染宿主全局裸元素。
+// 页面级排版样式仅在宿主主动添加 `.ex-app` 时以零特异度生效，
+// 并排除携带 ex-* 类名的组件节点，避免污染 ExPageHeader / ExDialog 等标题与文本。
+$ex-bare: ":not([class^='ex-'], [class*=' ex-'])";
+
 @mixin base-styles {
   // ============================================================================
   // 标题元素
   // ============================================================================
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
+  :where(h1#{$ex-bare}, h2#{$ex-bare}, h3#{$ex-bare}, h4#{$ex-bare}, h5#{$ex-bare}, h6#{$ex-bare}) {
     margin: 0;
     font-weight: var(--ex-font-bold);
     line-height: var(--ex-leading-tight);
     color: var(--ex-color-text-primary);
   }
 
-  h1 {
+  :where(h1#{$ex-bare}) {
     @include gaming-title('2xl');
     margin-bottom: var(--ex-spacing-6);
 
@@ -49,7 +47,7 @@
     }
   }
 
-  h2 {
+  :where(h2#{$ex-bare}) {
     @include gaming-title('xl');
     margin-bottom: var(--ex-spacing-5);
 
@@ -58,7 +56,7 @@
     }
   }
 
-  h3 {
+  :where(h3#{$ex-bare}) {
     @include gaming-title('lg');
     margin-bottom: var(--ex-spacing-4);
 
@@ -67,7 +65,7 @@
     }
   }
 
-  h4 {
+  :where(h4#{$ex-bare}) {
     @include gaming-title('md');
     margin-bottom: var(--ex-spacing-3);
 
@@ -76,7 +74,7 @@
     }
   }
 
-  h5 {
+  :where(h5#{$ex-bare}) {
     @include gaming-title('sm');
     margin-bottom: var(--ex-spacing-2);
 
@@ -85,7 +83,7 @@
     }
   }
 
-  h6 {
+  :where(h6#{$ex-bare}) {
     font-family: var(--ex-font-secondary);
     font-size: var(--ex-text-lg);
     font-weight: var(--ex-font-semibold);
@@ -99,24 +97,24 @@
   // 文本元素
   // ============================================================================
 
-  p {
+  :where(p#{$ex-bare}) {
     margin: 0 0 var(--ex-spacing-4) 0;
     color: var(--ex-color-text-secondary);
     line-height: var(--ex-leading-relaxed);
-
-    &:last-child {
-      margin-bottom: 0;
-    }
   }
 
-  a {
+  :where(p#{$ex-bare}:last-child) {
+    margin-bottom: 0;
+  }
+
+  :where(a#{$ex-bare}) {
     color: var(--ex-color-neon-blue-500);
     text-decoration: none;
     @include transition(color);
 
     &:hover {
-      color: var(--ex-color-neon-blue-400);
       @include neon-text('blue');
+      color: var(--ex-color-primary-hover);
     }
 
     &:focus-visible {
@@ -124,23 +122,21 @@
     }
   }
 
-  strong,
-  b {
+  :where(strong#{$ex-bare}, b#{$ex-bare}) {
     font-weight: var(--ex-font-bold);
     color: var(--ex-color-text-primary);
   }
 
-  em,
-  i {
+  :where(em#{$ex-bare}, i#{$ex-bare}) {
     font-style: italic;
   }
 
-  small {
+  :where(small#{$ex-bare}) {
     font-size: var(--ex-text-sm);
     color: var(--ex-color-text-tertiary);
   }
 
-  mark {
+  :where(mark#{$ex-bare}) {
     background: linear-gradient(
       135deg,
       var(--ex-color-neon-blue-500),
@@ -151,17 +147,17 @@
     border-radius: var(--ex-radius-sm);
   }
 
-  code {
+  :where(code#{$ex-bare}) {
     font-family: var(--ex-font-mono);
     font-size: 0.9em;
     background: var(--ex-color-bg-tertiary);
-    color: var(--ex-color-neon-blue-400);
+    color: var(--ex-color-primary);
     padding: 0.2em 0.4em;
     border-radius: var(--ex-radius-sm);
     border: 1px solid var(--ex-color-border-primary);
   }
 
-  pre {
+  :where(pre#{$ex-bare}) {
     font-family: var(--ex-font-mono);
     background: var(--ex-color-bg-secondary);
     color: var(--ex-color-text-primary);
@@ -171,37 +167,37 @@
     overflow-x: auto;
     margin: var(--ex-spacing-4) 0;
     @include custom-scrollbar;
-
-    code {
-      background: none;
-      border: none;
-      padding: 0;
-      color: inherit;
-    }
   }
 
-  blockquote {
+  :where(pre#{$ex-bare} code#{$ex-bare}) {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+  }
+
+  :where(blockquote#{$ex-bare}) {
     margin: var(--ex-spacing-6) 0;
     padding: var(--ex-spacing-4) var(--ex-spacing-6);
     border-left: 4px solid var(--ex-color-neon-blue-500);
     background: var(--ex-color-bg-secondary);
     border-radius: 0 var(--ex-radius-md) var(--ex-radius-md) 0;
+  }
 
-    p {
-      margin: 0;
-      font-style: italic;
-      color: var(--ex-color-text-secondary);
-    }
+  :where(blockquote#{$ex-bare} p#{$ex-bare}) {
+    margin: 0;
+    font-style: italic;
+    color: var(--ex-color-text-secondary);
+  }
 
-    cite {
-      display: block;
-      margin-top: var(--ex-spacing-2);
-      font-size: var(--ex-text-sm);
-      color: var(--ex-color-text-tertiary);
+  :where(blockquote#{$ex-bare} cite#{$ex-bare}) {
+    display: block;
+    margin-top: var(--ex-spacing-2);
+    font-size: var(--ex-text-sm);
+    color: var(--ex-color-text-tertiary);
+  }
 
-      &::before {
-        content: '— ';
-      }
-    }
+  :where(blockquote#{$ex-bare} cite#{$ex-bare})::before {
+    content: '— ';
   }
 }

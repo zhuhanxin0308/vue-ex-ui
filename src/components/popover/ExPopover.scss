@@ -83,14 +83,14 @@
     }
   }
 
-  // 位置样式 - 箭头位置
+  // 位置样式 - 箭头位置（顺时针旋转 45deg 后仅保留朝外尖端的两条边，隐藏伸入气泡内侧的两条边）
   &--top,
   &--top-start,
   &--top-end {
     .ex-popover__arrow {
       bottom: -6px;
-      border-bottom: none;
-      border-right: none;
+      border-top: none;
+      border-left: none;
     }
   }
 
@@ -112,8 +112,8 @@
   &--bottom-end {
     .ex-popover__arrow {
       top: -6px;
-      border-top: none;
-      border-left: none;
+      border-bottom: none;
+      border-right: none;
     }
   }
 
@@ -135,8 +135,8 @@
   &--left-end {
     .ex-popover__arrow {
       right: -6px;
-      border-right: none;
       border-bottom: none;
+      border-left: none;
     }
   }
 
@@ -158,8 +158,8 @@
   &--right-end {
     .ex-popover__arrow {
       left: -6px;
-      border-left: none;
       border-top: none;
+      border-right: none;
     }
   }
 

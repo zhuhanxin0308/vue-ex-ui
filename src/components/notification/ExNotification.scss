@@ -15,7 +15,7 @@
   padding: var(--ex-spacing-4);
   border-radius: var(--ex-radius-lg);
   border: 1px solid transparent;
-  background: var(--ex-color-bg-secondary);
+  background-color: var(--ex-color-bg-surface);
   box-shadow: var(--ex-shadow-xl);
   pointer-events: all;
   cursor: default;
@@ -152,9 +152,10 @@
   // ============================================================================
 
   &--info {
-    background: linear-gradient(
+    background-color: var(--ex-color-bg-surface);
+    background-image: linear-gradient(
       135deg,
-      var(--ex-color-bg-secondary) 0%,
+      transparent 0%,
       rgba(var(--ex-color-neon-blue-500-rgb), 0.05) 100%
     );
     border-color: var(--ex-color-neon-blue-alpha-30);
@@ -166,9 +167,10 @@
   }
 
   &--success {
-    background: linear-gradient(
+    background-color: var(--ex-color-bg-surface);
+    background-image: linear-gradient(
       135deg,
-      var(--ex-color-bg-secondary) 0%,
+      transparent 0%,
       rgba(var(--ex-color-success-rgb), 0.05) 100%
     );
     border-color: var(--ex-color-success-alpha-30);
@@ -182,9 +184,10 @@
   }
 
   &--warning {
-    background: linear-gradient(
+    background-color: var(--ex-color-bg-surface);
+    background-image: linear-gradient(
       135deg,
-      var(--ex-color-bg-secondary) 0%,
+      transparent 0%,
       rgba(var(--ex-color-warning-rgb), 0.05) 100%
     );
     border-color: var(--ex-color-warning-alpha-30);
@@ -198,9 +201,10 @@
   }
 
   &--error {
-    background: linear-gradient(
+    background-color: var(--ex-color-bg-surface);
+    background-image: linear-gradient(
       135deg,
-      var(--ex-color-bg-secondary) 0%,
+      transparent 0%,
       rgba(var(--ex-color-error-rgb), 0.05) 100%
     );
     border-color: var(--ex-color-error-alpha-30);

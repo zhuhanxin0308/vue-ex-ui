@@ -89,13 +89,6 @@
     animation: ex-cyber-scanline var(--ex-cyber-scanline-duration) linear infinite;
   }
 
-  // 页面级裸元素样式（排版、列表、表格、表单、媒体）——仅在 .ex-app 内生效
-  @include typography.base-styles;
-  @include lists.base-styles;
-  @include tables.base-styles;
-  @include forms.base-styles;
-  @include media.base-styles;
-
   // 滚动条样式（仅作用于氛围容器及其内部，不污染宿主全局）
   ::-webkit-scrollbar {
     width: 8px;
@@ -122,40 +115,6 @@
     background: var(--ex-color-bg-tertiary);
   }
 
-  // 交互元素 details / summary
-  details {
-    background: var(--ex-color-bg-surface);
-    border: 1px solid var(--ex-color-border-primary);
-    border-radius: var(--ex-radius-md);
-    margin: var(--ex-spacing-4) 0;
-    overflow: hidden;
-  }
-
-  summary {
-    padding: var(--ex-spacing-3) var(--ex-spacing-4);
-    background: var(--ex-color-bg-secondary);
-    cursor: pointer;
-    font-weight: var(--ex-font-medium);
-    color: var(--ex-color-text-primary);
-    @include transition(background-color);
-
-    &:hover {
-      background: var(--ex-color-bg-tertiary);
-    }
-
-    &:focus-visible {
-      @include focus-ring;
-    }
-  }
-
-  details[open] summary {
-    border-bottom: 1px solid var(--ex-color-border-primary);
-  }
-
-  details > *:not(summary) {
-    padding: var(--ex-spacing-4);
-  }
-
   // 选区配色（仅作用于氛围容器内部，不污染宿主全局）
   ::selection {
     background: var(--ex-color-neon-blue-500);
@@ -179,6 +138,57 @@
     &::after {
       opacity: 0;
     }
+  }
+}
+
+// 页面级裸元素样式（排版、列表、表格、表单、媒体、details/summary）——
+// 仅在 .ex-app 内以零特异度生效并排除携带 ex-* 类名的组件节点，避免与 BEM 组件竞争特异度。
+:where(.ex-app) {
+  @include typography.base-styles;
+  @include lists.base-styles;
+  @include tables.base-styles;
+  @include forms.base-styles;
+  @include media.base-styles;
+
+  :where(details:not([class^='ex-'], [class*=' ex-'])) {
+    background: var(--ex-color-bg-surface);
+    border: 1px solid var(--ex-color-border-primary);
+    border-radius: var(--ex-radius-md);
+    margin: var(--ex-spacing-4) 0;
+    overflow: hidden;
+  }
+
+  :where(
+    details:not([class^='ex-'], [class*=' ex-']) > summary:not([class^='ex-'], [class*=' ex-'])
+  ) {
+    padding: var(--ex-spacing-3) var(--ex-spacing-4);
+    background: var(--ex-color-bg-secondary);
+    cursor: pointer;
+    font-weight: var(--ex-font-medium);
+    color: var(--ex-color-text-primary);
+    @include transition(background-color);
+
+    &:hover {
+      background: var(--ex-color-bg-tertiary);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  :where(
+    details:not([class^='ex-'], [class*=' ex-'])[open]
+      > summary:not([class^='ex-'], [class*=' ex-'])
+  ) {
+    border-bottom: 1px solid var(--ex-color-border-primary);
+  }
+
+  :where(
+    details:not([class^='ex-'], [class*=' ex-'])
+      > *:not(summary):not([class^='ex-'], [class*=' ex-'])
+  ) {
+    padding: var(--ex-spacing-4);
   }
 }
 

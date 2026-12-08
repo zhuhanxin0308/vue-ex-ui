@@ -10,14 +10,25 @@
   --ex-panel-border-color: var(--ex-color-border-primary);
 
   position: relative;
-  background: var(--ex-color-bg-secondary);
+  display: flex;
+  flex-direction: column;
   border-radius: var(--ex-radius-none);
-  overflow: hidden;
-  @include chamfer(var(--ex-chamfer-md));
-  @include transition((transform, border-color, filter, background-color));
+  overflow: visible;
+  @include transition((transform, filter));
+
+  // 独立的切角表面层：使根面板的 filter: drop-shadow 与可交互面板的 :focus-visible 轮廓不被 clip-path 裁切。
+  &__surface {
+    position: relative;
+    flex: 1 1 auto;
+    background: var(--ex-color-bg-secondary);
+    border-radius: var(--ex-radius-none);
+    overflow: hidden;
+    @include chamfer(var(--ex-chamfer-md));
+    @include transition((border-color, background-color));
+  }
 
   // 顶部 HUD 光带（加载态由旋转环独占 ::before）
-  &:not(.ex-panel--loading)::before {
+  &:not(.ex-panel--loading) > .ex-panel__surface::before {
     position: absolute;
     top: 0;
     right: var(--ex-spacing-4);
@@ -37,11 +48,11 @@
   }
 
   // 边框与 45° 斜切面描边补全（加载态由半透明遮罩独占 ::after）
-  &:not(.ex-panel--borderless) {
+  &:not(.ex-panel--borderless) > .ex-panel__surface {
     border: 1px solid var(--ex-panel-border-color);
   }
 
-  &:not(.ex-panel--borderless):not(.ex-panel--loading)::after {
+  &:not(.ex-panel--borderless):not(.ex-panel--loading) > .ex-panel__surface::after {
     @include chamfer-bevel(var(--ex-chamfer-md), var(--ex-panel-border-color), 1px);
   }
 
@@ -109,39 +120,40 @@
   &--loading {
     pointer-events: none;
 
-    // 半透明遮罩
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(var(--ex-color-bg-primary-rgb), 0.6);
-      backdrop-filter: blur(1px);
-      z-index: 10;
-      border-radius: inherit;
-    }
+    > .ex-panel__surface {
+      // 半透明遮罩
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(var(--ex-color-bg-primary-rgb), 0.6);
+        backdrop-filter: blur(1px);
+        z-index: 10;
+        border-radius: inherit;
+      }
 
-    // 居中旋转环
-    &::before {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 36px;
-      height: 36px;
-      margin: -18px 0 0 -18px;
-      border: 3px solid var(--ex-color-border-primary);
-      border-top-color: var(--ex-color-neon-blue-500);
-      border-radius: 50%;
-      z-index: 11;
-      box-shadow: 0 0 12px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
-      animation: ex-panel-spin 0.8s linear infinite;
+      // 居中旋转环
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 36px;
+        height: 36px;
+        margin: -18px 0 0 -18px;
+        border: 3px solid var(--ex-color-border-primary);
+        border-top-color: var(--ex-color-neon-blue-500);
+        border-radius: 50%;
+        z-index: 11;
+        box-shadow: 0 0 12px var(--ex-glow-color, var(--ex-color-primary-alpha-50));
+        animation: ex-panel-spin 0.8s linear infinite;
+      }
     }
   }
 
   // 类型变体
   &--primary {
     --ex-panel-border-color: var(--ex-color-neon-blue-500);
-    border-color: var(--ex-color-neon-blue-500);
 
     .ex-panel__header {
       background: linear-gradient(
@@ -159,7 +171,6 @@
 
   &--success {
     --ex-panel-border-color: var(--ex-color-success);
-    border-color: var(--ex-color-success);
 
     .ex-panel__header {
       background: linear-gradient(
@@ -177,7 +188,6 @@
 
   &--warning {
     --ex-panel-border-color: var(--ex-color-warning);
-    border-color: var(--ex-color-warning);
 
     .ex-panel__header {
       background: linear-gradient(
@@ -195,7 +205,6 @@
 
   &--danger {
     --ex-panel-border-color: var(--ex-color-danger);
-    border-color: var(--ex-color-danger);
 
     .ex-panel__header {
       background: linear-gradient(
@@ -213,7 +222,6 @@
 
   &--info {
     --ex-panel-border-color: var(--ex-color-info);
-    border-color: var(--ex-color-info);
 
     .ex-panel__header {
       background: linear-gradient(
@@ -436,6 +444,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ex-panel,
+  .ex-panel__surface,
   .ex-panel__header {
     transition: none;
   }
@@ -444,14 +453,14 @@
     transform: none;
   }
 
-  .ex-panel--loading::before {
+  .ex-panel--loading > .ex-panel__surface::before {
     animation: none;
   }
 }
 
 // 高对比度模式
 @media (prefers-contrast: more) {
-  .ex-panel:not(.ex-panel--borderless) {
+  .ex-panel:not(.ex-panel--borderless) > .ex-panel__surface {
     border-width: 2px;
   }
 

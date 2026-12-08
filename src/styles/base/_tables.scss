@@ -3,13 +3,16 @@
 
 @use '../mixins' as *;
 
-// 页面级表格样式仅在宿主主动添加 `.ex-app` 时生效，避免污染宿主全局裸元素。
+// 页面级表格样式仅在宿主主动添加 `.ex-app` 时以零特异度生效，
+// 并排除携带 ex-* 类名的组件表格，避免劫持 ExTable / ExDescriptions 等组件行样式。
+$ex-bare: ":not([class^='ex-'], [class*=' ex-'])";
+
 @mixin base-styles {
   // ============================================================================
   // 表格元素
   // ============================================================================
 
-  table {
+  :where(table#{$ex-bare}) {
     width: 100%;
     border-collapse: collapse;
     margin: var(--ex-spacing-6) 0;
@@ -19,36 +22,36 @@
     border: 1px solid var(--ex-color-border-primary);
   }
 
-  thead {
+  :where(table#{$ex-bare} thead) {
     background: var(--ex-gradient-primary);
   }
 
-  th {
+  :where(table#{$ex-bare} th#{$ex-bare}) {
     padding: var(--ex-table-cell-padding-y) var(--ex-table-cell-padding-x);
     text-align: left;
     font-weight: var(--ex-font-semibold);
-    color: var(--ex-color-text-primary);
+    color: var(--ex-button-ink-on-bright);
     font-size: var(--ex-text-sm);
     text-transform: uppercase;
     letter-spacing: var(--ex-tracking-wide);
     border-bottom: 1px solid var(--ex-color-border-primary);
   }
 
-  td {
+  :where(table#{$ex-bare} td#{$ex-bare}) {
     padding: var(--ex-table-cell-padding-y) var(--ex-table-cell-padding-x);
     color: var(--ex-color-text-secondary);
     border-bottom: 1px solid var(--ex-color-border-primary);
   }
 
-  tbody tr {
+  :where(table#{$ex-bare} tbody tr#{$ex-bare}) {
     @include transition(background-color);
+  }
 
-    &:hover {
-      background: var(--ex-color-neon-blue-alpha-05);
-    }
+  :where(table#{$ex-bare} tbody tr#{$ex-bare}:hover) {
+    background: var(--ex-color-neon-blue-alpha-05);
+  }
 
-    &:last-child td {
-      border-bottom: none;
-    }
+  :where(table#{$ex-bare} tbody tr#{$ex-bare}:last-child td#{$ex-bare}) {
+    border-bottom: none;
   }
 }
