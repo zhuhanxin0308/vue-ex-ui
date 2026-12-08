@@ -85,6 +85,7 @@ defineExpose<ExContentExposed>({ getElement });
   }
 
   &--scanline::after {
+    inset: -48px 0 0;
     background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, 0.9) 2px 4px);
     opacity: var(--ex-cyber-scanline-opacity);
     animation: ex-content-scanline var(--ex-cyber-scanline-duration) linear infinite;
@@ -103,15 +104,22 @@ defineExpose<ExContentExposed>({ getElement });
       animation: none;
     }
   }
+
+  @media (prefers-contrast: more), (forced-colors: active) {
+    &--grid::before,
+    &--scanline::after {
+      display: none;
+    }
+  }
 }
 
 @keyframes ex-content-scanline {
   from {
-    background-position: 0 0;
+    transform: translateY(0);
   }
 
   to {
-    background-position: 0 100%;
+    transform: translateY(48px);
   }
 }
 </style>

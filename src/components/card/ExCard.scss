@@ -1,6 +1,7 @@
 @use '../../styles/mixins' as *;
 @use '../../styles/tokens' as *;
 @use '../../styles/functions' as *;
+@use '../../styles/performance' as *;
 
 // ============================================================================
 // Card 卡片组件样式 - 游戏主题
@@ -84,7 +85,7 @@
     > .ex-card__surface {
       border-color: var(--ex-color-primary-alpha-30);
       background: rgba(var(--ex-color-bg-tertiary-rgb), 0.32);
-      backdrop-filter: blur(8px);
+      @include optimized-backdrop-blur(8px);
     }
   }
 
@@ -353,7 +354,7 @@
   right: 0;
   bottom: 0;
   background: rgba(var(--ex-color-bg-primary-rgb), 0.82);
-  backdrop-filter: blur(8px);
+  @include optimized-backdrop-blur(8px, null);
   display: flex;
   align-items: center;
   justify-content: center;

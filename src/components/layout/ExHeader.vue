@@ -79,6 +79,7 @@ defineExpose<ExHeaderExposed>({ getElement });
 
 <style scoped lang="scss">
 @use '../../styles/mixins' as *;
+@use '../../styles/performance' as *;
 
 .ex-header {
   box-sizing: border-box;
@@ -135,7 +136,7 @@ defineExpose<ExHeaderExposed>({ getElement });
 
   &--blur {
     background: var(--ex-color-bg-secondary-alpha-80);
-    backdrop-filter: blur(12px);
+    @include optimized-backdrop-blur(12px);
   }
 
   &--no-animation {

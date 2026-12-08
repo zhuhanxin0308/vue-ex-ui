@@ -155,46 +155,6 @@
 }
 
 // ============================================================================
-// 文本颜色工具类 (Text Color Utilities)
-// ============================================================================
-
-.text-primary {
-  color: var(--ex-color-text-primary) !important;
-}
-.text-secondary {
-  color: var(--ex-color-text-secondary) !important;
-}
-.text-tertiary {
-  color: var(--ex-color-text-tertiary) !important;
-}
-.text-disabled {
-  color: var(--ex-color-text-disabled) !important;
-}
-.text-inverse {
-  color: var(--ex-color-text-inverse) !important;
-}
-
-.text-success {
-  color: var(--ex-color-success) !important;
-}
-.text-warning {
-  color: var(--ex-color-warning) !important;
-}
-.text-error {
-  color: var(--ex-color-error) !important;
-}
-.text-info {
-  color: var(--ex-color-info) !important;
-}
-
-.text-neon-blue {
-  color: var(--ex-color-neon-blue-500) !important;
-}
-.text-neon-pink {
-  color: var(--ex-color-neon-pink-500) !important;
-}
-
-// ============================================================================
 // 文本截断工具类 (Text Truncation Utilities)
 // ============================================================================
 
@@ -355,20 +315,6 @@
   }
   .text-responsive-2xl {
     font-size: map.get($typography, text-4xl) !important;
-  }
-}
-
-// ============================================================================
-// 动画关键帧 (Animation Keyframes)
-// ============================================================================
-
-@keyframes ex-gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
   }
 }
 

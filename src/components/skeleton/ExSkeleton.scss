@@ -167,10 +167,7 @@
     .ex-skeleton__element {
       &::after {
         position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
+        inset: 0;
         content: '';
         background: linear-gradient(
           90deg,
@@ -179,6 +176,7 @@
           var(--ex-color-neon-pink-alpha-30),
           transparent
         );
+        transform: translateX(-100%);
         animation: skeleton-wave 2s ease-in-out infinite;
       }
     }
@@ -323,35 +321,33 @@
     .ex-skeleton__title,
     .ex-skeleton__row,
     .ex-skeleton__element {
-      border-radius: var(--ex-radius-md);
+      border-radius: var(--ex-radius-rounded, 8px);
     }
   }
 }
 
 // ============================================================================
-// 动画关键帧 - 游戏主题
+// 动画关键帧 - 游戏主题（仅使用合成属性避免逐帧重排/阴影重绘）
 // ============================================================================
 
 @keyframes skeleton-pulse {
   0%,
   100% {
     opacity: 1;
-    box-shadow: 0 0 10px var(--ex-glow-color, var(--ex-color-neon-blue-alpha-20));
   }
 
   50% {
-    opacity: 0.6;
-    box-shadow: 0 0 20px var(--ex-glow-color, var(--ex-color-neon-pink-alpha-30));
+    opacity: 0.55;
   }
 }
 
 @keyframes skeleton-wave {
   0% {
-    left: -100%;
+    transform: translateX(-100%);
   }
 
   100% {
-    left: 100%;
+    transform: translateX(100%);
   }
 }
 

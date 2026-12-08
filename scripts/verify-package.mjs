@@ -23,6 +23,7 @@ const requiredFiles = [
   'resolver/index.d.cts',
   'noto-sans-sc-chinese-simplified-400-normal.woff2',
   'noto-sans-sc-chinese-simplified-500-normal.woff2',
+  'noto-sans-sc-chinese-simplified-600-normal.woff2',
   'noto-sans-sc-chinese-simplified-700-normal.woff2',
   'es/index.d.ts',
   'es/index.js',
@@ -30,6 +31,7 @@ const requiredFiles = [
   'es/assets/style-font.css',
   'es/assets/noto-sans-sc-chinese-simplified-400-normal.woff2',
   'es/assets/noto-sans-sc-chinese-simplified-500-normal.woff2',
+  'es/assets/noto-sans-sc-chinese-simplified-600-normal.woff2',
   'es/assets/noto-sans-sc-chinese-simplified-700-normal.woff2',
 ];
 
@@ -107,6 +109,7 @@ try {
   const requiredFontFiles = [
     'noto-sans-sc-chinese-simplified-400-normal.woff2',
     'noto-sans-sc-chinese-simplified-500-normal.woff2',
+    'noto-sans-sc-chinese-simplified-600-normal.woff2',
     'noto-sans-sc-chinese-simplified-700-normal.woff2',
   ];
   for (const fontFile of requiredFontFiles) {

@@ -75,3 +75,5 @@ const alignItems = computed(() => {
     <slot></slot>
   </div>
 </template>
+
+<style scoped lang="scss" src="./ExSpace.scss"></style>

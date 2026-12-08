@@ -1,33 +1,37 @@
 // ExUI CSS Variables - Runtime Theme Tokens
 // 运行时主题变量，支持动态主题切换
 
+@use 'sass:list';
 @use 'sass:map';
 @use 'tokens' as *;
 
-// ============================================================================
-// CSS 变量生成函数
-// ============================================================================
-
-@function generate-css-vars($map, $prefix: '') {
-  $result: ();
-  @each $key, $value in $map {
-    @if type-of($value) == 'map' {
-      $result: map-merge($result, generate-css-vars($value, $prefix + $key + '-'));
-    } @else {
-      $result: map-merge($result, (#{$prefix}#{$key}: #{$value}));
-    }
-  }
-  @return $result;
-}
+// 仅供可选颜色工具类 (utilities/_colors.scss) 静态查表的暗色极值色阶，不向 :root 冗余发射。
+$_utility-only-color-keys: (
+  neon-blue-50,
+  neon-blue-100,
+  neon-blue-200,
+  neon-blue-700,
+  neon-blue-800,
+  neon-blue-900,
+  neon-pink-50,
+  neon-pink-100,
+  neon-pink-200,
+  neon-pink-300,
+  neon-pink-700,
+  neon-pink-800,
+  neon-pink-900
+);
 
 // ============================================================================
 // 根变量定义 (Root Variables)
 // ============================================================================
 
 :root {
-  // 颜色变量
+  // 颜色变量（跳过未随主题切换的极值静态色阶，减小 :root 继承体积）
   @each $name, $value in $colors {
-    --ex-color-#{$name}: #{$value};
+    @if list.index($_utility-only-color-keys, $name) == null {
+      --ex-color-#{$name}: #{$value};
+    }
   }
 
   // 字体变量

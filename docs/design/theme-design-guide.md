@@ -34,8 +34,8 @@ ExUI 的视觉系统只包含两个全局主题。两者共享组件结构、间
 --ex-color-bg-primary: #ffffff;
 --ex-color-bg-secondary: #f5f7fa;
 --ex-color-text-primary: #1a2332;
---ex-color-text-secondary: #5a6b7d;
---ex-color-text-tertiary: #64748b;
+--ex-color-text-secondary: #3f4f63;
+--ex-color-text-tertiary: #5f6f84;
 ```
 
 设计要求：

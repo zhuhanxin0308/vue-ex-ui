@@ -1,6 +1,5 @@
 import ExSpaceComponent from './ExSpace.vue';
 import { withInstall, type InstallableComponent } from '../../utils/install';
-import './ExSpace.scss';
 
 // 导出组件类型
 export type { ExSpaceProps } from './types';

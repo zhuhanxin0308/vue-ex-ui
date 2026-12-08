@@ -264,5 +264,3 @@ defineExpose<ExAffixExposed>({
   getElement,
 });
 </script>
-
-<style scoped lang="scss" src="./ExAffix.scss"></style>

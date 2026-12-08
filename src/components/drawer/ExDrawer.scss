@@ -1,6 +1,7 @@
 @use '../../styles/tokens' as *;
 @use '../../styles/mixins' as *;
 @use '../../styles/effect-boundary' as *;
+@use '../../styles/performance' as *;
 
 .ex-drawer-wrapper {
   position: fixed;
@@ -28,7 +29,7 @@
   right: 0;
   bottom: 0;
   background: var(--ex-color-black-alpha-70);
-  backdrop-filter: blur(4px);
+  @include optimized-backdrop-blur(4px, null);
 }
 
 .ex-drawer {

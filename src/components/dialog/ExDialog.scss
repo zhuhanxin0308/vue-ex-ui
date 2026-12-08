@@ -1,6 +1,7 @@
 @use '../../styles/mixins' as *;
 @use '../../styles/effect-boundary' as *;
 @use '../../styles/tokens' as *;
+@use '../../styles/performance' as *;
 
 // ============================================================================
 // Dialog Wrapper - 对话框包装器
@@ -51,7 +52,7 @@
   right: 0;
   bottom: 0;
   background: var(--ex-color-black-alpha-70);
-  backdrop-filter: blur(8px);
+  @include optimized-backdrop-blur(8px, null);
   z-index: -1;
 }
 
