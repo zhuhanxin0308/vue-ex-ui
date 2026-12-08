@@ -24,8 +24,8 @@ const LIGHT_CHART_PALETTE = [
   '#475569',
 ] as const;
 
-const CHART_FONT_FAMILY = 'Rajdhani, Inter, sans-serif';
-const CHART_TITLE_FONT_FAMILY = 'Audiowide, Orbitron, sans-serif';
+const CHART_FONT_FAMILY = "'JetBrains Mono', 'Noto Sans SC', monospace";
+const CHART_TITLE_FONT_FAMILY = "'Orbitron', 'Audiowide', 'Noto Sans SC', sans-serif";
 
 interface ChartThemePalette {
   series: string[];

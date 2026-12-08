@@ -1,6 +1,7 @@
 @use '../../styles/tokens' as *;
 @use '../../styles/mixins' as *;
 @use '../../styles/effect-boundary' as *;
+@use '../../styles/performance' as *;
 
 $select-option-height: 44px;
 $select-clear-target: 32px;
@@ -312,7 +313,7 @@ $select-touch-target: 44px;
     );
     border: 1px solid var(--ex-color-primary);
     border-radius: var(--ex-radius-lg);
-    backdrop-filter: blur(12px);
+    @include optimized-backdrop-blur(12px);
     @include neon-glow('blue', 'md');
     overflow: hidden;
     max-height: var(--ex-select-dropdown-max-height, 300px);

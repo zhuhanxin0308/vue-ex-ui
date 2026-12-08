@@ -127,10 +127,8 @@
     @include focus-ring;
 
     @include hover-capable {
-      @media (hover: hover) {
-        &:hover {
-          background: var(--ex-color-bg-tertiary);
-        }
+      &:hover {
+        background: var(--ex-color-bg-tertiary);
       }
     }
   }

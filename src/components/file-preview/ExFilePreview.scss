@@ -1,6 +1,7 @@
 @use '../../styles/tokens' as *;
 @use '../../styles/mixins' as *;
 @use '../../styles/effect-boundary' as *;
+@use '../../styles/performance' as *;
 
 .ex-file-preview {
   position: fixed;
@@ -21,7 +22,7 @@
     z-index: 2;
     flex: 0 0 auto;
     background: var(--ex-color-black-alpha-80);
-    backdrop-filter: blur(10px);
+    @include optimized-backdrop-blur(10px, null);
   }
 
   &__toolbar {

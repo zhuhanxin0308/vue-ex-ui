@@ -254,7 +254,6 @@ $breakpoint-wide-min: map.get(tokens.$breakpoints, wide);
   // 静态渐变是默认行为，只有显式开启动画时才扩大背景并移动渐变位置。
   &--gradient-animated {
     background-size: 220% 100%;
-    will-change: background-position;
     animation: ex-typography-gradient-shift 3s ease-in-out infinite;
   }
 

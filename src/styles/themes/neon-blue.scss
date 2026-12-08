@@ -15,7 +15,7 @@
 
   @include theme-color(secondary, #a86bff, $semantic-stops);
   --ex-color-secondary-hover: #b487ff;
-  --ex-color-secondary-active: #a56afa;
+  --ex-color-secondary-active: #9275ff;
   --ex-color-secondary-on-soft: #c29eff;
   @include theme-color(accent, #ff3bd1, 10 20 30);
 
@@ -27,7 +27,7 @@
   --ex-color-warning-active: #e39100;
   @include theme-color(error, #f45b5b, $semantic-stops);
   --ex-color-danger-hover: #ff7672;
-  --ex-color-danger-active: #ef5556;
+  --ex-color-danger-active: #e85d4a;
 
   @include theme-color(bg-primary, #0b0f14, 30 50 80 90 95 98);
   @include theme-color(bg-secondary, #0f1720, 30 50 80);

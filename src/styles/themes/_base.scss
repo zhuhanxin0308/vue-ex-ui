@@ -42,11 +42,8 @@ $semantic-stops: 5 8 10 15 20 30 40 50 60 80;
   --ex-color-white-alpha-10: rgba(255, 255, 255, 0.1);
   --ex-color-white-alpha-15: rgba(255, 255, 255, 0.15);
   --ex-color-white-alpha-20: rgba(255, 255, 255, 0.2);
-  --ex-color-white-alpha-25: rgba(255, 255, 255, 0.25);
   --ex-color-white-alpha-30: rgba(255, 255, 255, 0.3);
   --ex-color-white-alpha-50: rgba(255, 255, 255, 0.5);
-  --ex-color-white-alpha-60: rgba(255, 255, 255, 0.6);
-  --ex-color-white-alpha-70: rgba(255, 255, 255, 0.7);
   --ex-color-white-alpha-80: rgba(255, 255, 255, 0.8);
   --ex-color-white-alpha-90: rgba(255, 255, 255, 0.9);
 
@@ -60,7 +57,6 @@ $semantic-stops: 5 8 10 15 20 30 40 50 60 80;
   --ex-color-black-alpha-60: rgba(0, 0, 0, 0.6);
   --ex-color-black-alpha-70: rgba(0, 0, 0, 0.7);
   --ex-color-black-alpha-80: rgba(0, 0, 0, 0.8);
-  --ex-color-black-alpha-90: rgba(0, 0, 0, 0.9);
 
   // 終端文字效果使用獨立的墨綠背景與青綠文字，避免改變一般語義色。
   --ex-color-terminal-text: #14fdce;
@@ -79,10 +75,6 @@ $semantic-stops: 5 8 10 15 20 30 40 50 60 80;
   // RGB 通道（供 rgba(var(--…-rgb), <alpha>) 使用，任意 alpha 均可且随主题自适应）
   --ex-color-white-rgb: 255, 255, 255;
   --ex-color-gray-rgb: 156, 163, 175;
-
-  // 紫色透明度
-  --ex-color-purple-alpha-80: rgba(44, 0, 62, 0.8);
-  --ex-color-purple-alpha-95: rgba(44, 0, 62, 0.95);
 
   // Code 组件颜色
   --ex-code-dark-bg: #1e1e1e;
@@ -133,17 +125,11 @@ $semantic-stops: 5 8 10 15 20 30 40 50 60 80;
   );
 
   --ex-color-error-light: #f56c6c;
-  --ex-color-error-light-alpha-90: rgba(245, 108, 108, 0.9);
 
   // 渐变中间色
   --ex-color-success-mid: #059669;
   --ex-color-success-dark: #047857;
   --ex-color-success-darker: #065f46;
-  --ex-color-danger-mid: #dc2626;
-  --ex-color-danger-dark: #b91c1c;
-  --ex-color-danger-darker: #991b1b;
-  --ex-color-secondary-600: #7c3aed;
-  --ex-color-secondary-700: #6b21d9;
 }
 
 // ============================================================================

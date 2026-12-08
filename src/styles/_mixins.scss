@@ -28,13 +28,6 @@
   }
 }
 
-// 移动端优先响应式
-@mixin mobile-first($breakpoint) {
-  @include respond-to($breakpoint) {
-    @content;
-  }
-}
-
 // 桌面端优先响应式
 @mixin desktop-first($breakpoint) {
   @if map.has-key($breakpoints, $breakpoint) {
@@ -54,39 +47,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-// Flexbox 垂直居中
-@mixin flex-center-vertical {
-  display: flex;
-  align-items: center;
-}
-
-// Flexbox 水平居中
-@mixin flex-center-horizontal {
-  display: flex;
-  justify-content: center;
-}
-
-// Flexbox 两端对齐
-@mixin flex-between {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-// Grid 居中
-@mixin grid-center {
-  display: grid;
-  place-items: center;
-}
-
-// 绝对定位居中
-@mixin absolute-center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 // 容器样式
@@ -121,28 +81,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-// 多行文本截断
-@mixin text-clamp($lines: 2) {
-  display: -webkit-box;
-  -webkit-line-clamp: $lines;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-// 视觉隐藏（保持可访问性）
-@mixin visually-hidden {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
 }
 
 // 字体平滑
@@ -276,20 +214,6 @@
   }
 }
 
-// 霓虹边框
-@mixin neon-border($color: 'blue', $width: 1px) {
-  border: $width solid transparent;
-  @if $color == 'blue' {
-    background:
-      linear-gradient(var(--ex-color-bg-primary), var(--ex-color-bg-primary)) padding-box,
-      linear-gradient(135deg, var(--ex-color-neon-blue-500), transparent) border-box;
-  } @else {
-    background:
-      linear-gradient(var(--ex-color-bg-primary), var(--ex-color-bg-primary)) padding-box,
-      linear-gradient(135deg, var(--ex-color-neon-pink-500), transparent) border-box;
-  }
-}
-
 // 霓虹文字效果
 @mixin neon-text($color: 'blue') {
   @if $color == 'blue' or $color == 'pink' {
@@ -298,34 +222,6 @@
       0 0 5px _neon-glow-color($color),
       0 0 10px _neon-glow-color($color),
       0 0 15px _neon-glow-color($color);
-  }
-}
-
-// 霓虹按钮效果
-@mixin neon-button($color: 'blue') {
-  position: relative;
-  background: transparent;
-  @include neon-border($color);
-  @include neon-glow($color, 'sm');
-
-  transition-property:
-    background-color, border-color, color, opacity, transform, box-shadow, filter;
-  transition-duration: var(--ex-motion-duration-base);
-  transition-timing-function: var(--ex-motion-ease-out);
-
-  &:hover {
-    @include neon-glow($color, 'md');
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    @include neon-glow($color, 'lg');
-    transform: translateY(0);
-  }
-
-  &:focus-visible {
-    outline: none;
-    @include neon-glow($color, 'lg');
   }
 }
 
@@ -383,46 +279,8 @@
   }
 }
 
-// 悬停提升效果
-@mixin hover-lift($distance: 4px) {
-  @include transition(transform);
-
-  &:hover {
-    transform: translateY(-$distance);
-  }
-}
-
-// 脉冲动画
-@mixin pulse-animation($color: 'blue', $duration: 2s) {
-  animation: ex-neon-pulse $duration infinite;
-  // 注意：关键帧定义在 animations/keyframes.scss
-}
-
-// 闪烁动画
-@mixin blink-animation($duration: 1s) {
-  animation: ex-blink $duration infinite;
-  // 注意：关键帧定义在 animations/keyframes.scss
-}
-
-// 渐变动画
-@mixin gradient-animation($duration: 3s) {
-  background-size: 200% 200%;
-  animation: ex-gradient-shift $duration ease infinite;
-  // 注意：关键帧定义在 animations/keyframes.scss
-}
-
-// 旋转动画
-@mixin spin-animation($duration: 1s, $direction: clockwise) {
-  @if $direction == clockwise {
-    animation: ex-spin-clockwise $duration linear infinite;
-  } @else {
-    animation: ex-spin-counter $duration linear infinite;
-  }
-  // 注意：关键帧定义在 animations/keyframes.scss
-}
-
 // ============================================================================
-// 表单混合器 (Form Mixins)
+// 表单 / 按钮 / 卡片混合器
 // ============================================================================
 
 // 基础输入框样式
@@ -441,9 +299,10 @@
     color: var(--ex-color-text-tertiary);
   }
 
-  &:focus {
-    outline: none;
+  &:focus-visible {
     border-color: var(--ex-color-border-focus);
+    outline: 2px solid var(--ex-color-border-focus);
+    outline-offset: 2px;
     box-shadow: 0 0 0 var(--ex-input-focus-ring-width) var(--ex-color-primary-alpha-40);
   }
 
@@ -463,22 +322,6 @@
   margin-bottom: var(--ex-spacing-1);
 }
 
-// 表单错误状态
-@mixin form-error {
-  border-color: var(--ex-color-error);
-  box-shadow: 0 0 0 var(--ex-input-focus-ring-width) var(--ex-color-error-alpha-20);
-}
-
-// 表单成功状态
-@mixin form-success {
-  border-color: var(--ex-color-success);
-  box-shadow: 0 0 0 var(--ex-input-focus-ring-width) var(--ex-color-success-alpha-20);
-}
-
-// ============================================================================
-// 按钮混合器 (Button Mixins)
-// ============================================================================
-
 // 基础按钮样式
 @mixin button-base {
   display: inline-flex;
@@ -494,85 +337,14 @@
   user-select: none;
   @include transition(all);
   @include font-smoothing;
+  @include focus-ring;
 
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
   }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 2px var(--ex-color-border-focus);
-  }
 }
-
-// 按钮尺寸
-@mixin button-size($size: 'md') {
-  @if $size == 'sm' {
-    height: var(--ex-button-height-sm);
-    padding: 0 var(--ex-button-padding-x-sm);
-    font-size: var(--ex-text-sm);
-  } @else if $size == 'md' {
-    height: var(--ex-button-height-md);
-    padding: 0 var(--ex-button-padding-x-md);
-    font-size: var(--ex-text-base);
-  } @else if $size == 'lg' {
-    height: var(--ex-button-height-lg);
-    padding: 0 var(--ex-button-padding-x-lg);
-    font-size: var(--ex-text-lg);
-  } @else if $size == 'xl' {
-    height: var(--ex-button-height-xl);
-    padding: 0 var(--ex-button-padding-x-xl);
-    font-size: var(--ex-text-xl);
-  }
-}
-
-// 主要按钮样式
-@mixin button-primary {
-  background: var(--ex-gradient-primary);
-  color: var(--ex-button-ink-on-bright);
-  @include neon-glow('blue', 'sm');
-
-  &:hover {
-    @include neon-glow('blue', 'md');
-    transform: translateY(-2px);
-  }
-
-  &:active {
-    transform: translateY(0);
-  }
-}
-
-// 次要按钮样式
-@mixin button-secondary {
-  background: transparent;
-  color: var(--ex-color-neon-blue-500);
-  @include neon-border('blue');
-
-  &:hover {
-    background: var(--ex-color-neon-blue-500);
-    color: var(--ex-button-ink-on-bright);
-    @include neon-glow('blue', 'sm');
-  }
-}
-
-// 幽灵按钮样式
-@mixin button-ghost {
-  background: transparent;
-  color: var(--ex-color-text-secondary);
-  border: 1px solid var(--ex-color-border-control);
-
-  &:hover {
-    color: var(--ex-color-text-primary);
-    border-color: var(--ex-color-border-hover);
-    background: var(--ex-color-white-alpha-05);
-  }
-}
-
-// ============================================================================
-// 卡片混合器 (Card Mixins)
-// ============================================================================
 
 // 基础卡片样式
 @mixin card-base {
@@ -583,47 +355,9 @@
   overflow: hidden;
 }
 
-// 卡片悬停效果
-@mixin card-hover {
-  @include transition((transform, box-shadow));
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--ex-shadow-lg);
-    @include neon-glow('blue', 'sm');
-  }
-}
-
-// 卡片内边距
-@mixin card-padding($size: 'md') {
-  @if $size == 'sm' {
-    padding: var(--ex-card-padding-sm);
-  } @else if $size == 'md' {
-    padding: var(--ex-card-padding-md);
-  } @else if $size == 'lg' {
-    padding: var(--ex-card-padding-lg);
-  }
-}
-
 // ============================================================================
 // 工具混合器 (Utility Mixins)
 // ============================================================================
-
-// 清除浮动
-@mixin clearfix {
-  &::after {
-    content: '';
-    display: table;
-    clear: both;
-  }
-}
-
-// 硬件加速
-@mixin hardware-acceleration {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
 
 // 滚动条样式
 @mixin custom-scrollbar(

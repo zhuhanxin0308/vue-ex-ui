@@ -68,7 +68,7 @@
   position: absolute;
   inset: 0;
   background: rgba(var(--ex-color-bg-primary-rgb), 0.84);
-  backdrop-filter: blur(4px);
+  @include optimized-backdrop-blur(4px, null);
 }
 
 .ex-loading__content {

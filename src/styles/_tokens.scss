@@ -51,14 +51,6 @@ $colors: (
   neon-pink-800: #921774,
   neon-pink-900: #6e1158,
 
-  // 紫色渐变系 (Purple Gradient)
-  purple-dark: #2c003e,
-  // 深紫背景
-  purple-mid: #4a0e4e,
-  // 中紫
-  purple-light: #a86bff,
-
-  // 浅紫（= --ex-color-secondary）
   // 文本颜色（与默认主题对齐）
   text-primary: #e6f0ff,
   // 主文本 - 淡蓝白
@@ -102,7 +94,6 @@ $colors: (
   // 阴影颜色
   shadow-neon-blue: rgba(41, 171, 226, 0.3),
   shadow-neon-pink: rgba(255, 59, 209, 0.3),
-  shadow-dark: rgba(0, 0, 0, 0.5),
   // 赛博朋克辅助色：用于扫描线、色差和 HUD 装饰，不替代语义状态色
   cyber-green: #00ff88,
   cyber-magenta: #ff00ff,

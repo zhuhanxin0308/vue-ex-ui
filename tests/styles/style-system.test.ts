@@ -88,6 +88,7 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     expect(fontCss).toContain('font-family: "Noto Sans SC"');
     expect(fontCss).toContain('noto-sans-sc-chinese-simplified-400-normal.woff2?no-inline');
     expect(fontCss).toContain('noto-sans-sc-chinese-simplified-500-normal.woff2?no-inline');
+    expect(fontCss).toContain('noto-sans-sc-chinese-simplified-600-normal.woff2?no-inline');
     expect(fontCss).toContain('noto-sans-sc-chinese-simplified-700-normal.woff2?no-inline');
     expect(fontCss).not.toContain('.woff)');
   });
@@ -104,6 +105,8 @@ describe('v2 样式系统边界', { timeout: STYLE_COMPILATION_TIMEOUT_MS }, () 
     expect(indexSource).not.toContain("import './style-font';");
     expect(fullStyleEntrySource).toContain("import './style-font';");
     expect(fullStyleEntrySource).toContain("import './styles/index.scss';");
+    expect(fontEntrySource).toContain('@fontsource/orbitron/latin-500.css');
+    expect(fontEntrySource).toContain('@fontsource/orbitron/latin-600.css');
     expect(fontEntrySource).toContain('@fontsource/orbitron/latin-700.css');
     expect(fontEntrySource).toContain('@fontsource/jetbrains-mono/latin-400.css');
     expect(fontEntrySource).toContain('@fontsource/share-tech-mono/latin-400.css');

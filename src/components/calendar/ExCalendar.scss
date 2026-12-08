@@ -674,7 +674,7 @@
     justify-content: center;
     font-size: 10px;
     color: var(--ex-color-text-secondary);
-    border-radius: 2px;
+    border-radius: var(--ex-radius-sm);
 
     &--today {
       background: var(--ex-color-neon-blue-500);

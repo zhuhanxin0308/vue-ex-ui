@@ -312,6 +312,7 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
 <style scoped lang="scss">
 @use '../../styles/mixins' as *;
 @use '../../styles/effect-boundary' as *;
+@use '../../styles/performance' as *;
 
 .ex-sider {
   position: relative;
@@ -445,7 +446,7 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
 
   &--blur {
     background: var(--ex-color-bg-secondary-alpha-80);
-    backdrop-filter: blur(12px);
+    @include optimized-backdrop-blur(12px);
   }
 
   &--broken {
@@ -495,7 +496,7 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
   border: 0;
   cursor: default;
   animation: ex-sider-mask-in var(--ex-motion-duration-base) var(--ex-motion-ease-out);
-  backdrop-filter: blur(4px);
+  @include optimized-backdrop-blur(4px, null);
 
   &.is-no-animation {
     animation: none;

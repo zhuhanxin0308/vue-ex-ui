@@ -623,9 +623,5 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-
-  &:focus-visible {
-    outline: none;
-    @include focus-ring;
-  }
+  @include focus-ring;
 }

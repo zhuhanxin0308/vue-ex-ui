@@ -32,8 +32,9 @@
       }
     }
     &:focus-visible {
-      outline: none;
-      border-color: var(--ex-color-primary);
+      border-color: var(--ex-color-border-focus);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
       box-shadow: 0 0 0 2px var(--ex-color-primary-alpha-20);
     }
   }
@@ -91,8 +92,8 @@
     }
 
     &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px var(--ex-color-primary-alpha-20);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
     }
   }
 
@@ -115,8 +116,8 @@
     }
 
     &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px var(--ex-color-primary-alpha-20);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
     }
   }
 
@@ -132,7 +133,7 @@
   }
   &--large &__trigger {
     min-height: var(--ex-input-height-lg, 48px);
-    font-size: var(--ex-text-base);
+    font-size: var(--ex-text-lg);
   }
 
   @media (pointer: coarse) {
@@ -241,5 +242,24 @@
   @include effect-boundary {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-tree-select__trigger,
+  .ex-tree-select__arrow,
+  .ex-tree-select-dropdown-enter-active,
+  .ex-tree-select-dropdown-leave-active {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-tree-select__trigger,
+  .ex-tree-select__panel,
+  .ex-tree-select__search-input,
+  .ex-tree-select__tag {
+    border-color: CanvasText;
+    box-shadow: none;
   }
 }

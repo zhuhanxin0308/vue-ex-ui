@@ -1,6 +1,7 @@
 @use '../../styles/mixins' as *;
 @use '../../styles/tokens' as *;
 @use '../../styles/functions' as *;
+@use '../../styles/performance' as *;
 
 // ============================================================================
 // Panel 面板组件样式 - 赛博朋克 HUD 表面层级
@@ -129,7 +130,7 @@
         position: absolute;
         inset: 0;
         background: rgba(var(--ex-color-bg-primary-rgb), 0.6);
-        backdrop-filter: blur(1px);
+        @include optimized-backdrop-blur(1px, null);
         z-index: 10;
         border-radius: inherit;
       }

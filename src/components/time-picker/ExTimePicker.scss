@@ -74,8 +74,9 @@
     }
 
     &:focus-visible {
-      outline: none;
-      border-color: var(--ex-color-primary);
+      border-color: var(--ex-color-border-focus);
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
       box-shadow: 0 0 0 2px var(--ex-color-primary-alpha-20);
     }
   }
@@ -111,6 +112,11 @@
         color: var(--ex-color-text-secondary);
       }
     }
+
+    &:focus-visible {
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
+    }
   }
 
   // 尺寸
@@ -120,7 +126,7 @@
   }
   &--large .ex-time-picker__trigger {
     height: var(--ex-input-height-lg, 48px);
-    font-size: var(--ex-text-base);
+    font-size: var(--ex-text-lg);
   }
 
   @media (pointer: coarse) {
@@ -247,9 +253,19 @@
     font-size: var(--ex-text-sm);
 
     @media (hover: hover) {
-      &:hover {
+      &:hover:not(:disabled) {
         color: var(--ex-color-primary);
       }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
   }
 
@@ -263,9 +279,19 @@
     font-size: var(--ex-text-sm);
 
     @media (hover: hover) {
-      &:hover {
+      &:hover:not(:disabled) {
         background: var(--ex-color-primary-hover);
       }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ex-color-border-focus);
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
   }
 }
@@ -274,8 +300,8 @@
 .ex-time-picker-dropdown-enter-active,
 .ex-time-picker-dropdown-leave-active {
   transition:
-    opacity 0.18s ease,
-    transform 0.18s ease;
+    opacity var(--ex-motion-duration-base) var(--ex-motion-ease-out),
+    transform var(--ex-motion-duration-base) var(--ex-motion-ease-out);
 }
 .ex-time-picker-dropdown-enter-from,
 .ex-time-picker-dropdown-leave-to {
@@ -296,5 +322,30 @@
   @include effect-boundary {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex-time-picker__trigger,
+  .ex-time-picker__clear,
+  .ex-time-picker__cell,
+  .ex-time-picker-dropdown-enter-active,
+  .ex-time-picker-dropdown-leave-active {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-time-picker__trigger,
+  .ex-time-picker__panel,
+  .ex-time-picker__confirm {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .ex-time-picker__cell.is-selected {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
   }
 }

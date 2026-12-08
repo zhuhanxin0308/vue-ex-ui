@@ -19,18 +19,28 @@ export interface ThemeConfig {
 export interface ThemeVariables {
   // 主色、背景、文字和边框。
   '--ex-color-primary': string;
+  '--ex-color-primary-rgb': string;
   '--ex-color-primary-hover': string;
   '--ex-color-primary-active': string;
+  '--ex-button-ink-on-bright': string;
   '--ex-color-secondary': string;
+  '--ex-color-secondary-rgb': string;
   '--ex-color-secondary-hover': string;
   '--ex-color-secondary-active': string;
+  '--ex-color-secondary-on-soft': string;
   '--ex-color-accent': string;
+  '--ex-color-accent-rgb': string;
   '--ex-color-accent-alpha-10': string;
   '--ex-color-accent-alpha-20': string;
+  '--ex-color-accent-alpha-30': string;
   '--ex-color-bg-primary': string;
+  '--ex-color-bg-primary-rgb': string;
   '--ex-color-bg-secondary': string;
+  '--ex-color-bg-secondary-rgb': string;
   '--ex-color-bg-tertiary': string;
+  '--ex-color-bg-tertiary-rgb': string;
   '--ex-color-bg-surface': string;
+  '--ex-color-bg-surface-rgb': string;
   '--ex-color-bg-elevated': string;
   '--ex-color-bg-hover': string;
   '--ex-color-bg-active': string;
@@ -41,26 +51,36 @@ export interface ThemeVariables {
   '--ex-color-text-inverse': string;
   '--ex-color-border-primary': string;
   '--ex-color-border-secondary': string;
+  '--ex-color-border-subtle': string;
+  '--ex-color-border-control': string;
   '--ex-color-border-focus': string;
   '--ex-color-border-hover': string;
   '--ex-color-border': string;
 
   // 状态色。
   '--ex-color-success': string;
+  '--ex-color-success-rgb': string;
   '--ex-color-success-hover': string;
   '--ex-color-success-active': string;
   '--ex-color-warning': string;
+  '--ex-color-warning-rgb': string;
   '--ex-color-warning-hover': string;
   '--ex-color-warning-active': string;
   '--ex-color-error': string;
+  '--ex-color-error-rgb': string;
   '--ex-color-danger': string;
   '--ex-color-danger-hover': string;
   '--ex-color-danger-active': string;
   '--ex-color-info': string;
+  '--ex-color-info-rgb': string;
   '--ex-color-info-hover': string;
   '--ex-color-info-active': string;
 
-  // 渐变、阴影和基础颜色。
+  // 渐变、阴影、尺寸契约和基础颜色。
+  '--ex-glow-color': string;
+  '--ex-radius-rounded': string;
+  '--ex-touch-target-min': string;
+  '--ex-opacity-disabled': string;
   '--ex-gradient-primary': string;
   '--ex-gradient-secondary': string;
   '--ex-gradient-bg': string;

@@ -245,7 +245,7 @@
   left: 0;
   height: 2px;
   background: linear-gradient(90deg, var(--ex-color-primary), var(--ex-color-primary-hover));
-  border-radius: 2px;
+  border-radius: var(--ex-radius-sm);
   transition:
     transform var(--ex-motion-duration-base) var(--ex-motion-ease-out),
     width var(--ex-motion-duration-base) var(--ex-motion-ease-out),

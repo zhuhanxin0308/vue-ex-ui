@@ -2,6 +2,7 @@
 // 条码组件样式
 
 @use '../../styles/mixins' as *;
+@use '../../styles/performance' as *;
 
 .ex-barcode {
   position: relative;
@@ -96,7 +97,7 @@
     justify-content: center;
     gap: var(--ex-spacing-2);
     background: var(--ex-color-bg-secondary-alpha-80);
-    backdrop-filter: blur(4px);
+    @include optimized-backdrop-blur(4px);
     z-index: 1;
   }
 

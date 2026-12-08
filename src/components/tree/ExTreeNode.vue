@@ -672,4 +672,23 @@ const handleDragEnd = (event: DragEvent) => {
     animation: none;
   }
 }
+
+@media (forced-colors: active) {
+  .ex-tree-node--selected > .ex-tree-node__content {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .ex-tree-node--drag-over {
+    &.ex-tree-node--drop-before > .ex-tree-node__content::before,
+    &.ex-tree-node--drop-after > .ex-tree-node__content::after {
+      background: Highlight;
+    }
+
+    &.ex-tree-node--drop-inner > .ex-tree-node__content {
+      border-color: Highlight;
+    }
+  }
+}
 </style>
