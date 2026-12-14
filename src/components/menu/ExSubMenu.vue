@@ -19,7 +19,7 @@
           v-bind="{ ...actionAttrs, ...triggerProps }"
           type="button"
           class="ex-submenu__title"
-          :class="{ 'is-open': isOpen }"
+          :class="{ 'is-open': isOpen, 'is-active-child': hasActiveDescendant }"
           :disabled="props.disabled"
           role="menuitem"
           aria-haspopup="menu"
@@ -50,7 +50,7 @@
             </span>
             <span
               class="ex-submenu__arrow"
-              :class="{ 'is-open': isOpen }"
+              :class="{ 'is-open': isOpen, 'is-active-child': hasActiveDescendant }"
               aria-hidden="true"
             >
               <svg
@@ -99,7 +99,7 @@
         v-bind="actionAttrs"
         type="button"
         class="ex-submenu__title"
-        :class="{ 'is-open': isOpen }"
+        :class="{ 'is-open': isOpen, 'is-active-child': hasActiveDescendant }"
         :disabled="props.disabled"
         role="menuitem"
         aria-haspopup="menu"
@@ -151,17 +151,19 @@
         :aria-hidden="inlineOpen ? undefined : 'true'"
         :inert="inlineOpen ? undefined : true"
       >
-        <ul
-          :id="submenuId"
-          ref="submenuListRef"
-          class="ex-submenu__list"
-          role="menu"
-          aria-orientation="vertical"
-          data-ex-menu-list
-          @keydown="handleListKeydown"
-        >
-          <slot></slot>
-        </ul>
+        <div class="ex-submenu__collapse-inner">
+          <ul
+            :id="submenuId"
+            ref="submenuListRef"
+            class="ex-submenu__list"
+            role="menu"
+            aria-orientation="vertical"
+            data-ex-menu-list
+            @keydown="handleListKeydown"
+          >
+            <slot></slot>
+          </ul>
+        </div>
       </div>
     </template>
   </li>
@@ -184,7 +186,12 @@ import {
 import ExDropdown from '../dropdown/ExDropdown.vue';
 import { hasRenderableContent } from '../../utils/vnode';
 import { useRenderComputed } from '../../composables/useRenderComputed';
-import { MENU_BRANCH_VISIBLE_KEY, MENU_INJECTION_KEY, MENU_POPUP_CONTEXT_KEY } from './context';
+import {
+  MENU_ACTIVE_ANCESTOR_KEY,
+  MENU_BRANCH_VISIBLE_KEY,
+  MENU_INJECTION_KEY,
+  MENU_POPUP_CONTEXT_KEY,
+} from './context';
 import { registerOverlayEscapeBoundary } from '../../composables/overlay-manager';
 import { isComposingKeyboardEvent } from '../../utils/keyboard';
 import {
@@ -211,6 +218,27 @@ const attrs = useAttrs();
 const menuContext = inject(MENU_INJECTION_KEY, null);
 const parentBranch = inject(MENU_BRANCH_VISIBLE_KEY, null);
 const popupContext = inject(MENU_POPUP_CONTEXT_KEY, null);
+const parentReportActive = inject(MENU_ACTIVE_ANCESTOR_KEY, null);
+const activeDescendants = new Set<symbol>();
+const activeDescendantCount = ref(0);
+const hasActiveDescendant = computed(
+  () =>
+    activeDescendantCount.value > 0 ||
+    Boolean(menuContext?.activeAncestorKeys?.value.has(props.itemKey))
+);
+const reportActiveDescendant = (token: symbol, active: boolean): void => {
+  if (active) activeDescendants.add(token);
+  else activeDescendants.delete(token);
+  activeDescendantCount.value = activeDescendants.size;
+  parentReportActive?.(token, active);
+};
+provide(MENU_ACTIVE_ANCESTOR_KEY, reportActiveDescendant);
+onBeforeUnmount(() => {
+  for (const token of activeDescendants) {
+    parentReportActive?.(token, false);
+  }
+  activeDescendants.clear();
+});
 const ancestorVisible = computed(() => parentBranch?.value ?? true);
 const subMenuRef = ref<HTMLLIElement | null>(null);
 const titleButtonRef = ref<HTMLButtonElement | null>(null);
@@ -266,6 +294,7 @@ const subMenuClasses = computed(() => [
   'ex-submenu',
   {
     'ex-submenu--open': isOpen.value,
+    'ex-submenu--active-child': hasActiveDescendant.value,
     'ex-submenu--disabled': props.disabled,
     'ex-submenu--collapsed': isCollapsedTop.value,
     'ex-submenu--popup': isPopupTrigger.value,

@@ -77,7 +77,12 @@ import {
 import ExTooltip from '../tooltip/ExTooltip.vue';
 import { buildSecureRel, normalizeLinkHref } from '../link/link-utils';
 import { hasRenderableContent } from '../../utils/vnode';
-import { MENU_BRANCH_VISIBLE_KEY, MENU_INJECTION_KEY, MENU_POPUP_CONTEXT_KEY } from './context';
+import {
+  MENU_ACTIVE_ANCESTOR_KEY,
+  MENU_BRANCH_VISIBLE_KEY,
+  MENU_INJECTION_KEY,
+  MENU_POPUP_CONTEXT_KEY,
+} from './context';
 import { isComposingKeyboardEvent } from '../../utils/keyboard';
 import {
   extractMenuLabelText,
@@ -104,6 +109,8 @@ const emit = defineEmits<ExMenuItemEmits>();
 const attrs = useAttrs();
 const menuContext = inject(MENU_INJECTION_KEY, null);
 const popupContext = inject(MENU_POPUP_CONTEXT_KEY, null);
+const reportActiveDescendant = inject(MENU_ACTIVE_ANCESTOR_KEY, null);
+const activeToken = Symbol('ex-menu-item');
 const ancestorVisible = inject(
   MENU_BRANCH_VISIBLE_KEY,
   computed(() => true)
@@ -184,7 +191,17 @@ let unregisterFocusable: (() => void) | undefined;
 onBeforeMount(() => {
   unregisterFocusable = menuContext?.registerFocusable(props.itemKey, focusDisabled);
 });
-onBeforeUnmount(() => unregisterFocusable?.());
+onBeforeUnmount(() => {
+  unregisterFocusable?.();
+  reportActiveDescendant?.(activeToken, false);
+});
+watch(
+  isActive,
+  active => {
+    reportActiveDescendant?.(activeToken, active);
+  },
+  { immediate: true }
+);
 watch(
   () => props.itemKey,
   () => {
