@@ -1,5 +1,7 @@
 import { createApp, h, nextTick, ref } from 'vue';
 import ExColorPicker from '../../src/components/color-picker/ExColorPicker.vue';
+import ExForm from '../../src/components/form/ExForm.vue';
+import ExFormItem from '../../src/components/form/ExFormItem.vue';
 import ExInput from '../../src/components/input/ExInput.vue';
 import ExRate from '../../src/components/rate/ExRate.vue';
 import ExSlider from '../../src/components/slider/ExSlider.vue';
@@ -15,6 +17,11 @@ const rateValue = ref(0.5);
 const colorValue = ref('#ff0000');
 const inputAddonValue = ref('site');
 const inputTextareaValue = ref('Line 1\nLine 2');
+const inputFormattedValue = ref('1234567');
+const inputLimitedFmtValue = ref('');
+const formAriaModel = ref({ field: 'ok' });
+const formatThousands = (value: string) => value.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const parseThousands = (value: string) => value.replaceAll(',', '');
 const confirmations = ref(0);
 const SWATCH_COUNT = 64;
 const predefine = Array.from(
@@ -95,6 +102,40 @@ createApp({
                 readonly: true,
                 variant: 'filled',
               }),
+              h(ExInput, {
+                id: 'input-formatter',
+                modelValue: inputFormattedValue.value,
+                'onUpdate:modelValue': value => {
+                  inputFormattedValue.value = String(value);
+                },
+                formatter: formatThousands,
+                parser: parseThousands,
+              }),
+              h(ExInput, {
+                id: 'input-fmt-limit',
+                modelValue: inputLimitedFmtValue.value,
+                'onUpdate:modelValue': value => {
+                  inputLimitedFmtValue.value = String(value);
+                },
+                maxlength: 5,
+                showWordLimit: true,
+                formatter: formatThousands,
+                parser: parseThousands,
+              }),
+              h(ExInput, {
+                id: 'input-error-only',
+                modelValue: 'invalid',
+                errorMessage: '仅错误文案触发错误态',
+              }),
+              h(ExForm, { model: formAriaModel.value }, () =>
+                h(ExFormItem, { label: '表单外层标签', prop: 'field' }, () =>
+                  h(ExInput, {
+                    id: 'input-explicit-aria',
+                    modelValue: formAriaModel.value.field,
+                    'aria-label': '显式输入无障碍名称',
+                  })
+                )
+              ),
             ])
           : scene === 'rate'
             ? h('section', { id: 'rate-host', dir: params.get('dir') ?? 'ltr' }, [

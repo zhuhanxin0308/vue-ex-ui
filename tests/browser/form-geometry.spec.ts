@@ -266,3 +266,37 @@ test('输入框文本域底部 suffix 不挤压正文、组合框聚焦无跳动
   await expect(textareaRoot.locator('.ex-input__inner')).toHaveCSS('clip-path', 'none');
   await expect(addonRoot.locator('.ex-input__wrapper')).toHaveCSS('clip-path', 'none');
 });
+
+test('输入框格式化中途键入不倒退光标、maxlength 按原始值计数、FormItem 保留显式 aria-label 与 errorMessage 独立生效', async ({
+  page,
+}) => {
+  await open(page, 'scene=input');
+
+  const fmtControl = page.locator('#input-formatter');
+  await fmtControl.click();
+  await fmtControl.evaluate(el => (el as HTMLInputElement).setSelectionRange(3, 3));
+  await page.keyboard.type('98');
+  await expect(fmtControl).toHaveValue('129,834,567');
+  expect(await fmtControl.evaluate(el => (el as HTMLInputElement).selectionStart)).toBe(5);
+
+  const fmtLimitControl = page.locator('#input-fmt-limit');
+  const fmtLimitRoot = fmtLimitControl
+    .locator('xpath=ancestor::div[contains(@class,"ex-input")]')
+    .first();
+  await fmtLimitControl.click();
+  await page.keyboard.type('123456');
+  await expect(fmtLimitControl).toHaveValue('12,345');
+  await expect(fmtLimitRoot.locator('.ex-input__word-limit')).toHaveText('5/5');
+
+  const errorOnlyControl = page.locator('#input-error-only');
+  const errorOnlyRoot = errorOnlyControl
+    .locator('xpath=ancestor::div[contains(@class,"ex-input")]')
+    .first();
+  await expect(errorOnlyRoot).toHaveClass(/ex-input--error/);
+  await expect(errorOnlyControl).toHaveAttribute('aria-invalid', 'true');
+  await expect(errorOnlyRoot.locator('.ex-input__error')).toContainText('仅错误文案触发错误态');
+
+  const ariaControl = page.locator('#input-explicit-aria');
+  await expect(ariaControl).toHaveAttribute('aria-label', '显式输入无障碍名称');
+  expect(await ariaControl.getAttribute('aria-labelledby')).toBeNull();
+});

@@ -3,9 +3,22 @@
 <script setup>
 import { ref } from 'vue'
 
-const basic = ref('')
+const basicDefault = ref('')
+const basicSmall = ref('')
+const basicLarge = ref('')
+const variantNeon = ref('')
+const variantGhost = ref('')
+const variantFilled = ref('')
+const statusSuccess = ref('')
+const statusWarning = ref('')
+const statusError = ref('')
+const promptCustom = ref('')
+const promptHidden = ref('')
 const clearable = ref('可清空内容')
+const disabledValue = ref('禁用内容')
+const readonlyValue = ref('只读内容')
 const password = ref('')
+const addonValue = ref('')
 const limited = ref('')
 const textarea = ref('')
 const formatted = ref('1234567')
@@ -24,18 +37,18 @@ const emailRules = [
 ::: raw
 
 <div class="vp-raw demo-container">
-  <ex-input v-model="basic" placeholder="请输入内容" />
-  <ex-input v-model="basic" size="small" placeholder="小尺寸" />
-  <ex-input v-model="basic" size="large" placeholder="大尺寸" />
+  <ex-input v-model="basicDefault" placeholder="请输入内容" />
+  <ex-input v-model="basicSmall" size="small" placeholder="小尺寸" />
+  <ex-input v-model="basicLarge" size="large" placeholder="大尺寸" />
 </div>
 :::
 
 ::: details 查看示例代码
 
 ```vue
-<ex-input v-model="basic" placeholder="请输入内容" />
-<ex-input v-model="basic" size="small" placeholder="小尺寸" />
-<ex-input v-model="basic" size="large" placeholder="大尺寸" />
+<ex-input v-model="basicDefault" placeholder="请输入内容" />
+<ex-input v-model="basicSmall" size="small" placeholder="小尺寸" />
+<ex-input v-model="basicLarge" size="large" placeholder="大尺寸" />
 ```
 
 :::
@@ -45,13 +58,13 @@ const emailRules = [
 ::: raw
 
 <div class="vp-raw demo-container">
-  <ex-input v-model="basic" variant="neon" placeholder="Neon" />
-  <ex-input v-model="basic" variant="ghost" placeholder="Ghost" />
-  <ex-input v-model="basic" variant="filled" placeholder="Filled" />
-  <ex-input v-model="basic" status="success" placeholder="成功状态" />
-  <ex-input v-model="basic" status="warning" placeholder="警告状态" />
+  <ex-input v-model="variantNeon" variant="neon" placeholder="Neon" />
+  <ex-input v-model="variantGhost" variant="ghost" placeholder="Ghost" />
+  <ex-input v-model="variantFilled" variant="filled" placeholder="Filled" />
+  <ex-input v-model="statusSuccess" status="success" placeholder="成功状态" />
+  <ex-input v-model="statusWarning" status="warning" placeholder="警告状态" />
   <ex-input
-    v-model="basic"
+    v-model="statusError"
     status="error"
     error-message="输入内容无效"
     placeholder="错误状态"
@@ -62,12 +75,17 @@ const emailRules = [
 ::: details 查看示例代码
 
 ```vue
-<ex-input v-model="basic" variant="neon" placeholder="Neon" />
-<ex-input v-model="basic" variant="ghost" placeholder="Ghost" />
-<ex-input v-model="basic" variant="filled" placeholder="Filled" />
-<ex-input v-model="basic" status="success" placeholder="成功状态" />
-<ex-input v-model="basic" status="warning" placeholder="警告状态" />
-<ex-input v-model="basic" status="error" error-message="输入内容无效" placeholder="错误状态" />
+<ex-input v-model="variantNeon" variant="neon" placeholder="Neon" />
+<ex-input v-model="variantGhost" variant="ghost" placeholder="Ghost" />
+<ex-input v-model="variantFilled" variant="filled" placeholder="Filled" />
+<ex-input v-model="statusSuccess" status="success" placeholder="成功状态" />
+<ex-input v-model="statusWarning" status="warning" placeholder="警告状态" />
+<ex-input
+  v-model="statusError"
+  status="error"
+  error-message="输入内容无效"
+  placeholder="错误状态"
+/>
 ```
 
 :::
@@ -79,16 +97,16 @@ const emailRules = [
 ::: raw
 
 <div class="vp-raw demo-container">
-  <ex-input v-model="basic" prompt="$" placeholder="自定义提示符" />
-  <ex-input v-model="basic" :show-prompt="false" placeholder="隐藏提示符" />
+  <ex-input v-model="promptCustom" prompt="$" placeholder="自定义提示符" />
+  <ex-input v-model="promptHidden" :show-prompt="false" placeholder="隐藏提示符" />
 </div>
 :::
 
 ::: details 查看示例代码
 
 ```vue
-<ex-input v-model="basic" prompt="$" placeholder="自定义提示符" />
-<ex-input v-model="basic" :show-prompt="false" placeholder="隐藏提示符" />
+<ex-input v-model="promptCustom" prompt="$" placeholder="自定义提示符" />
+<ex-input v-model="promptHidden" :show-prompt="false" placeholder="隐藏提示符" />
 ```
 
 :::
@@ -100,8 +118,8 @@ const emailRules = [
 <div class="vp-raw demo-container">
   <ex-input v-model="clearable" clearable placeholder="可清空" />
   <ex-input v-model="password" type="password" show-password placeholder="请输入密码" />
-  <ex-input v-model="clearable" disabled clearable placeholder="禁用" />
-  <ex-input v-model="clearable" readonly clearable placeholder="只读" />
+  <ex-input v-model="disabledValue" disabled clearable placeholder="禁用" />
+  <ex-input v-model="readonlyValue" readonly clearable placeholder="只读" />
 </div>
 :::
 
@@ -110,8 +128,8 @@ const emailRules = [
 ```vue
 <ex-input v-model="clearable" clearable placeholder="可清空" />
 <ex-input v-model="password" type="password" show-password placeholder="请输入密码" />
-<ex-input v-model="clearable" disabled clearable placeholder="禁用" />
-<ex-input v-model="clearable" readonly clearable placeholder="只读" />
+<ex-input v-model="disabledValue" disabled clearable placeholder="禁用" />
+<ex-input v-model="readonlyValue" readonly clearable placeholder="只读" />
 ```
 
 :::
@@ -121,7 +139,7 @@ const emailRules = [
 ::: raw
 
 <div class="vp-raw demo-container">
-  <ex-input v-model="basic" prepend="https://" append=".com" placeholder="域名" />
+  <ex-input v-model="addonValue" prepend="https://" append=".com" placeholder="域名" />
   <ex-input v-model="limited" :maxlength="20" show-word-limit placeholder="最多 20 个字符">
     <template #prefix>
       <ex-icon icon="search-line" aria-hidden="true" />
@@ -133,7 +151,7 @@ const emailRules = [
 ::: details 查看示例代码
 
 ```vue
-<ex-input v-model="basic" prepend="https://" append=".com" placeholder="域名" />
+<ex-input v-model="addonValue" prepend="https://" append=".com" placeholder="域名" />
 <ex-input v-model="limited" :maxlength="20" show-word-limit placeholder="最多 20 个字符">
   <template #prefix>
     <ex-icon icon="search-line" aria-hidden="true" />
