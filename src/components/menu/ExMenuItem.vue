@@ -219,6 +219,7 @@ const handleClick = (event: MouseEvent): void => {
 
   emit('click', props.itemKey, event);
   menuContext?.handleItemClick(props.itemKey, event);
+  popupContext?.closePopup();
 };
 
 const handleFocus = (): void => {
@@ -242,7 +243,12 @@ const handleKeydown = (event: KeyboardEvent): void => {
   if (effectiveDisabled.value || event.defaultPrevented || isComposingKeyboardEvent(event)) return;
   if (isLink.value && event.key === ' ') {
     event.preventDefault();
+    event.stopPropagation();
     actionRef.value?.click();
+    return;
+  }
+  if (popupContext?.insidePopup.value && (event.key === 'Enter' || event.key === ' ')) {
+    event.stopPropagation();
     return;
   }
 

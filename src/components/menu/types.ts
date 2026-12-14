@@ -5,10 +5,15 @@ import type { LinkTarget } from '../link/types';
 /** 菜单真实支持的布局模式。 */
 export type MenuMode = 'horizontal' | 'vertical' | 'inline';
 
+/** 数据驱动菜单节点类型。 */
+export type MenuItemType = 'item' | 'group' | 'divider';
+
 /** 数据驱动菜单节点；children 可递归到任意深度。 */
 export interface MenuItem {
   key: string;
-  label: string;
+  /** 节点语义类型；省略时按普通菜单项/子菜单处理。 */
+  type?: MenuItemType;
+  label?: string;
   icon?: string;
   disabled?: boolean;
   children?: MenuItem[];
@@ -16,7 +21,7 @@ export interface MenuItem {
   href?: string;
   target?: LinkTarget;
   rel?: string;
-  /** 横向弹出菜单位置。 */
+  /** 弹出菜单位置。 */
   popupPlacement?: DropdownPlacement;
 }
 

@@ -443,4 +443,73 @@ describe('ExMenu', () => {
     const nestedChild = popup.querySelector('.ex-submenu')!;
     expect(nestedChild.classList.contains('ex-submenu--collapsed')).toBe(false);
   });
+
+  it('roving tabindex 随方向键停靠点真实移动并在切换激活项时回归', async () => {
+    const wrapper = mountMenu({
+      attachTo: document.body,
+      props: {
+        activeKey: 'one',
+        items: [
+          { key: 'one', label: '一' },
+          { key: 'two', label: '二' },
+          { key: 'three', label: '三' },
+        ],
+      },
+    });
+    const actions = wrapper.findAll('.ex-menu-item__action');
+    expect(actions[0].attributes('tabindex')).toBe('0');
+
+    (actions[0].element as HTMLElement).focus();
+    await actions[0].trigger('keydown', { key: 'ArrowDown' });
+    await nextTick();
+    expect(document.activeElement).toBe(actions[1].element);
+    expect(actions[0].attributes('tabindex')).toBe('-1');
+    expect(actions[1].attributes('tabindex')).toBe('0');
+
+    await wrapper.setProps({ activeKey: 'three' });
+    await nextTick();
+    expect(actions[1].attributes('tabindex')).toBe('-1');
+    expect(actions[2].attributes('tabindex')).toBe('0');
+  });
+
+  it('搜索命中子项自动临时展开祖先链，空搜索渲染状态提示，清空后恢复 openKeys', async () => {
+    const wrapper = mountMenu({
+      props: {
+        mode: 'inline',
+        searchable: true,
+        openKeys: [],
+        items: [
+          {
+            key: 'workspace',
+            label: '工作台',
+            children: [{ key: 'projects', label: '项目管理' }],
+          },
+          { key: 'divider-1', type: 'divider' },
+          {
+            key: 'grp',
+            type: 'group',
+            label: '系统设置',
+            children: [{ key: 'audit', label: '审计日志' }],
+          },
+        ],
+      },
+    });
+
+    expect(wrapper.find('.ex-submenu').classes()).not.toContain('ex-submenu--open');
+    await wrapper.get('input').setValue('项目');
+    await nextTick();
+    expect(wrapper.find('.ex-submenu').classes()).toContain('ex-submenu--open');
+    expect(wrapper.find('.ex-menu__divider').exists()).toBe(false);
+    expect(wrapper.emitted('update:openKeys')).toBeUndefined();
+
+    await wrapper.get('input').setValue('不存在的结果');
+    await nextTick();
+    expect(wrapper.get('.ex-menu__empty').attributes('role')).toBe('status');
+
+    await wrapper.get('input').setValue('');
+    await nextTick();
+    expect(wrapper.find('.ex-submenu').classes()).not.toContain('ex-submenu--open');
+    expect(wrapper.find('.ex-menu__divider').exists()).toBe(true);
+    expect(wrapper.find('.ex-menu__group-title').text()).toBe('系统设置');
+  });
 });

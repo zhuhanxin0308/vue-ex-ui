@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import {
   buildMenuItemMap,
+  collectSearchExpandedKeys,
   extractMenuLabelText,
   filterMenuItems,
   getDirectMenuActions,
@@ -119,6 +120,37 @@ describe('Menu 工具函数', () => {
     expect(extractMenuLabelText(['  ', h('span', '控制台'), '  '])).toBe('  控制台  ');
     expect(getMenuMonogram('  Dashboard ')).toBe('D');
     expect(getMenuMonogram('   ')).toBe('');
+  });
+
+  it('校验 group/divider 合法性并收集搜索自动展开祖先键', () => {
+    const valid = validateMenuItems([
+      {
+        key: 'grp',
+        type: 'group',
+        label: '主导航',
+        children: [
+          {
+            key: 'workspace',
+            label: '工作台',
+            children: [{ key: 'editor', label: '编辑器' }],
+          },
+        ],
+      },
+      { key: 'div', type: 'divider' },
+    ]);
+    expect(valid).toHaveLength(2);
+    expect(() =>
+      validateMenuItems([{ key: 'bad-div', type: 'divider', children: [{ key: 'c', label: 'C' }] }])
+    ).toThrow(TypeError);
+    expect(() =>
+      validateMenuItems([{ key: 'bad-grp', type: 'group', label: 'G', href: '/a' }])
+    ).toThrow(TypeError);
+    expect(() =>
+      validateMenuItems([{ key: 'bad-type', type: 'unknown' as never, label: 'U' }])
+    ).toThrow(TypeError);
+
+    expect(filterMenuItems(valid, '编辑').map(node => node.key)).toEqual(['grp']);
+    expect(collectSearchExpandedKeys(valid, '编辑')).toEqual(['workspace']);
   });
 
   it('焦点移动支持循环、首尾并返回目标元素', () => {

@@ -434,4 +434,113 @@ describe('ExSubMenu', () => {
     expect(subMenuScss).toContain('var(--ex-color-primary-hover)');
     expect(itemScss).toContain('border-start-end-radius: var(--ex-radius-full);');
   });
+
+  it('三级嵌套中展开的二级标题按 ArrowLeft 仅收起自身，再次 ArrowLeft 才退出上级', async () => {
+    const wrapper = track(
+      mount(ExMenu, {
+        attachTo: document.body,
+        props: {
+          mode: 'inline',
+          defaultOpenKeys: ['root', 'child'],
+          items: [
+            {
+              key: 'root',
+              label: '一级',
+              children: [
+                {
+                  key: 'child',
+                  label: '二级',
+                  children: [{ key: 'leaf', label: '三级项' }],
+                },
+              ],
+            },
+          ],
+        },
+      })
+    );
+    const titles = wrapper.findAll('.ex-submenu__title');
+    (titles[1].element as HTMLElement).focus();
+
+    await titles[1].trigger('keydown', { key: 'ArrowLeft' });
+    await nextTick();
+    expect(titles[0].attributes('aria-expanded')).toBe('true');
+    expect(titles[1].attributes('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(titles[1].element);
+
+    await titles[1].trigger('keydown', { key: 'ArrowLeft' });
+    await nextTick();
+    expect(titles[0].attributes('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(titles[0].element);
+  });
+
+  it('水平或折叠弹出菜单内点击或回车/空格激活叶节点会正常触发选择并收起弹层', async () => {
+    const wrapper = track(
+      mount(ExMenu, {
+        attachTo: document.body,
+        props: {
+          mode: 'horizontal',
+          items: [
+            {
+              key: 'group',
+              label: '分组',
+              children: [
+                { key: 'btn', label: '按钮项' },
+                { key: 'lnk', label: '链接项', href: '#target' },
+              ],
+            },
+          ],
+        },
+      })
+    );
+
+    const title = wrapper.get('.ex-submenu__title');
+    (title.element as HTMLElement).focus();
+    await title.trigger('keydown', { key: 'ArrowDown' });
+    await nextTick();
+
+    const popupItems = Array.from(
+      document.querySelectorAll<HTMLElement>('.ex-submenu__list--popup .ex-menu-item__action')
+    );
+    expect(document.activeElement).toBe(popupItems[0]);
+
+    await popupItems[0].dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    popupItems[0].click();
+    await nextTick();
+    expect(wrapper.emitted('select')?.[0][0]).toEqual(expect.objectContaining({ key: 'btn' }));
+    expect(title.attributes('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(title.element);
+  });
+
+  it('弹出子菜单在鼠标悬停展开后紧接点击触发器保持打开，再次点击才收起', async () => {
+    const wrapper = track(
+      mount(ExMenu, {
+        attachTo: document.body,
+        props: {
+          collapsed: true,
+          items: [
+            {
+              key: 'workspace',
+              label: '工作台',
+              icon: 'folder-line',
+              children: [{ key: 'projects', label: '项目管理' }],
+            },
+          ],
+        },
+      })
+    );
+
+    const triggerSpan = wrapper.get('.ex-dropdown__trigger');
+    const title = wrapper.get('.ex-submenu__title');
+    await triggerSpan.trigger('mouseenter');
+    await nextTick();
+    expect(title.attributes('aria-expanded')).toBe('true');
+
+    await title.trigger('click');
+    await nextTick();
+    expect(title.attributes('aria-expanded')).toBe('true');
+
+    await title.trigger('click');
+    await nextTick();
+    expect(title.attributes('aria-expanded')).toBe('false');
+  });
 });

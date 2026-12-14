@@ -391,17 +391,18 @@ const items = [
 
 ### Props
 
-| 参数               | 说明                          | 类型                               | 默认值     |
-| ------------------ | ----------------------------- | ---------------------------------- | ---------- |
-| `mode`             | 布局模式                      | `horizontal \| vertical \| inline` | `vertical` |
-| `activeKey`        | 受控激活键，支持 `v-model`    | `string`                           | —          |
-| `defaultActiveKey` | 非受控初始激活键              | `string`                           | —          |
-| `openKeys`         | 受控展开键，支持 `v-model`    | `string[]`                         | —          |
-| `defaultOpenKeys`  | 非受控初始展开键              | `string[]`                         | `[]`       |
-| `collapsed`        | 是否折叠内联菜单              | `boolean`                          | `false`    |
-| `selectable`       | 是否更新激活项并触发 `select` | `boolean`                          | `true`     |
-| `items`            | 递归菜单数据                  | `MenuItem[]`                       | `[]`       |
-| `searchable`       | 是否显示搜索输入              | `boolean`                          | `false`    |
+| 参数               | 说明                                                   | 类型                               | 默认值     |
+| ------------------ | ------------------------------------------------------ | ---------------------------------- | ---------- |
+| `mode`             | 布局模式                                               | `horizontal \| vertical \| inline` | `vertical` |
+| `activeKey`        | 受控激活键，支持 `v-model`                             | `string`                           | —          |
+| `defaultActiveKey` | 非受控初始激活键                                       | `string`                           | —          |
+| `openKeys`         | 受控展开键，支持 `v-model`                             | `string[]`                         | —          |
+| `defaultOpenKeys`  | 非受控初始展开键                                       | `string[]`                         | `[]`       |
+| `collapsed`        | 是否折叠菜单（非 horizontal 生效，ExSider 内默认同步） | `boolean`                          | `false`    |
+| `bordered`         | 是否显示外边框与阴影（ExSider 内默认 `false`）         | `boolean`                          | `true`     |
+| `selectable`       | 是否更新激活项并触发 `select`                          | `boolean`                          | `true`     |
+| `items`            | 递归菜单数据                                           | `MenuItem[]`                       | `[]`       |
+| `searchable`       | 是否显示搜索输入                                       | `boolean`                          | `false`    |
 
 ### Events
 
@@ -426,17 +427,18 @@ const items = [
 
 ## MenuItem 数据
 
-| 字段             | 说明                    | 类型                |
-| ---------------- | ----------------------- | ------------------- |
-| `key`            | 全树唯一非空键          | `string`            |
-| `label`          | 可访问标签              | `string`            |
-| `icon`           | ExIcon 内置名或图片地址 | `string`            |
-| `disabled`       | 是否禁用                | `boolean`           |
-| `children`       | 子节点                  | `MenuItem[]`        |
-| `href`           | 叶节点原生导航地址      | `string`            |
-| `target`         | 原生浏览上下文          | `string`            |
-| `rel`            | 原生链接关系            | `string`            |
-| `popupPlacement` | 水平子菜单浮层位置      | `DropdownPlacement` |
+| 字段             | 说明                    | 类型                             |
+| ---------------- | ----------------------- | -------------------------------- |
+| `key`            | 全树唯一非空键          | `string`                         |
+| `type`           | 节点类型（默认普通项）  | `'item' \| 'group' \| 'divider'` |
+| `label`          | 可访问标签              | `string`                         |
+| `icon`           | ExIcon 内置名或图片地址 | `string`                         |
+| `disabled`       | 是否禁用                | `boolean`                        |
+| `children`       | 子节点                  | `MenuItem[]`                     |
+| `href`           | 叶节点原生导航地址      | `string`                         |
+| `target`         | 原生浏览上下文          | `string`                         |
+| `rel`            | 原生链接关系            | `string`                         |
+| `popupPlacement` | 子菜单浮层位置          | `DropdownPlacement`              |
 
 含有非空 `children` 的节点不能同时声明链接字段；重复键、循环引用和空标签会抛出 `TypeError`。
 
@@ -454,12 +456,12 @@ const items = [
 
 ## ExSubMenu API
 
-| 参数             | 类型                | 默认值         |
-| ---------------- | ------------------- | -------------- |
-| `itemKey`        | `string`            | 必填           |
-| `title`          | `string`            | 必填           |
-| `disabled`       | `boolean`           | `false`        |
-| `popupPlacement` | `DropdownPlacement` | `bottom-start` |
+| 参数             | 类型                | 默认值                                             |
+| ---------------- | ------------------- | -------------------------------------------------- |
+| `itemKey`        | `string`            | 必填                                               |
+| `title`          | `string`            | 必填                                               |
+| `disabled`       | `boolean`           | `false`                                            |
+| `popupPlacement` | `DropdownPlacement` | 自适应（水平 `bottom-start` / 折叠 `right-start`） |
 
 事件：`title-click(key, event)`、`open-change(open)`。插槽：`default`、`icon`、`title`。
 
