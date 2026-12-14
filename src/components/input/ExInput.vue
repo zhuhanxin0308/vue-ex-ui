@@ -339,7 +339,12 @@ const hasErrorSlot = useRenderComputed(() => hasRenderableContent(slots.error?.(
 
 const hasLabel = computed(() => Boolean(props.label) || hasLabelSlot.value);
 const shouldShowPrompt = computed(
-  () => props.variant === 'neon' && props.showPrompt && props.prompt.length > 0 && !hasPrefix.value
+  () =>
+    !isTextarea.value &&
+    props.variant === 'neon' &&
+    props.showPrompt &&
+    props.prompt.length > 0 &&
+    !hasPrefix.value
 );
 const hasPrepend = computed(() => Boolean(props.prepend) || hasPrependSlot.value);
 const hasAppend = computed(() => Boolean(props.append) || hasAppendSlot.value);

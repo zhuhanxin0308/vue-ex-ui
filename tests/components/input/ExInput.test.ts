@@ -928,4 +928,25 @@ describe('ExInput', () => {
     expect(wrapper.find('.ex-input__error').exists()).toBe(false);
     expect(wrapper.get('.ex-input').classes()).not.toContain('ex-input--error');
   });
+
+  it('文本域不显示单行终端提示符，且样式保留稳定边框与高对比闭合框回归契约', () => {
+    const textareaWrapper = mountInput({
+      props: {
+        type: 'textarea',
+        clearable: true,
+        maxlength: 50,
+        showWordLimit: true,
+      },
+    });
+    expect(textareaWrapper.find('.ex-input__prompt').exists()).toBe(false);
+
+    const stylesheet = readFileSync(
+      resolve(process.cwd(), 'src/components/input/ExInput.scss'),
+      'utf8'
+    );
+    expect(stylesheet).toContain('border: 1px solid var(--ex-input-border-color);');
+    expect(stylesheet).toContain('flex-wrap: wrap;');
+    expect(stylesheet).toContain('.ex-input--readonly,');
+    expect(stylesheet).toMatch(/@media \(forced-colors: active\)\s*\{[\s\S]*?clip-path:\s*none;/);
+  });
 });

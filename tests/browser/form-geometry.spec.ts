@@ -224,3 +224,45 @@ test.describe('触摸设备的选色确认', () => {
     await expect(page.locator('#confirmations')).toHaveText('1');
   });
 });
+
+test('输入框文本域底部 suffix 不挤压正文、组合框聚焦无跳动、只读悬停不变色且 forced-colors 闭合', async ({
+  page,
+}) => {
+  await open(page, 'scene=input');
+
+  const textareaControl = page.locator('#input-textarea');
+  const textareaRoot = textareaControl
+    .locator('xpath=ancestor::div[contains(@class,"ex-input")]')
+    .first();
+  await expect(textareaRoot.locator('.ex-input__prompt')).toHaveCount(0);
+  const taInnerBox = (await textareaRoot.locator('.ex-input__inner').boundingBox())!;
+  const taBox = (await textareaControl.boundingBox())!;
+  const taSuffixBox = (await textareaRoot.locator('.ex-input__suffix').boundingBox())!;
+  expect(Math.abs(taBox.width - (taInnerBox.width - 2))).toBeLessThanOrEqual(2);
+  expect(taSuffixBox.y).toBeGreaterThanOrEqual(taBox.y + taBox.height - 1);
+
+  const addonControl = page.locator('#input-addon');
+  const addonRoot = addonControl
+    .locator('xpath=ancestor::div[contains(@class,"ex-input")]')
+    .first();
+  const beforeCtrlBox = (await addonControl.boundingBox())!;
+  await addonControl.focus();
+  const focusedCtrlBox = (await addonControl.boundingBox())!;
+  expect(Math.abs(focusedCtrlBox.height - beforeCtrlBox.height)).toBeLessThanOrEqual(0.5);
+  const prependShadow = await addonRoot
+    .locator('.ex-input__prepend')
+    .evaluate(el => getComputedStyle(el).boxShadow);
+  expect(prependShadow).not.toBe('none');
+
+  const readonlyControl = page.locator('#input-readonly');
+  const readonlyInner = readonlyControl
+    .locator('xpath=ancestor::div[contains(@class,"ex-input__inner")]')
+    .first();
+  const borderBeforeHover = await readonlyInner.evaluate(el => getComputedStyle(el).borderColor);
+  await readonlyControl.hover();
+  await expect(readonlyInner).toHaveCSS('border-color', borderBeforeHover);
+
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(textareaRoot.locator('.ex-input__inner')).toHaveCSS('clip-path', 'none');
+  await expect(addonRoot.locator('.ex-input__wrapper')).toHaveCSS('clip-path', 'none');
+});
