@@ -353,7 +353,7 @@ describe('ExInput', () => {
     expect(neonBlock).not.toContain('--ex-color-neon-blue-500');
   });
 
-  it('聚焦态只使用外层边框，不再绘制内部重复轮廓', () => {
+  it('聚焦态高亮并贴合加粗切角主框，不再在外层叠加第二圈直角 outline', () => {
     const stylesheet = readFileSync(
       resolve(process.cwd(), 'src/components/input/ExInput.scss'),
       'utf8'
@@ -361,6 +361,10 @@ describe('ExInput', () => {
 
     expect(stylesheet).toContain('.ex-input--focused');
     expect(stylesheet).toContain('border-color: var(--ex-color-primary);');
+    expect(stylesheet).toContain('box-shadow: inset 0 0 0 1px var(--ex-input-border-color);');
+    expect(stylesheet).toMatch(
+      /\.ex-input--focused[\s\S]*?&:not\(\.ex-input--with-prepend\):not\(\.ex-input--with-append\)\s*\.ex-input__wrapper\s*\{[\s\S]*?outline:\s*none;/
+    );
     expect(stylesheet).not.toContain(
       'filter: drop-shadow(0 0 4px var(--ex-color-primary-alpha-20))'
     );
@@ -944,7 +948,9 @@ describe('ExInput', () => {
       resolve(process.cwd(), 'src/components/input/ExInput.scss'),
       'utf8'
     );
-    expect(stylesheet).toContain('border: 1px solid var(--ex-input-border-color);');
+    expect(stylesheet).toContain(
+      'border: var(--ex-input-physical-border-width, 1px) solid var(--ex-input-border-color);'
+    );
     expect(stylesheet).toContain('flex-wrap: wrap;');
     expect(stylesheet).toContain('.ex-input--readonly,');
     expect(stylesheet).toMatch(/@media \(forced-colors: active\)\s*\{[\s\S]*?clip-path:\s*none;/);
