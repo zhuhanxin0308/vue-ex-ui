@@ -6,7 +6,7 @@
     :aria-label="resolvedAriaLabel"
   >
     <div
-      v-if="props.searchable"
+      v-if="props.searchable && !isCollapsed"
       class="ex-menu__search"
     >
       <ExInput
@@ -44,10 +44,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, provide, ref, useAttrs, watch } from 'vue';
+import { computed, inject, onMounted, provide, ref, useAttrs, watch } from 'vue';
 import type { Ref } from 'vue';
 import { useControllableState } from '../../composables/useControllableState';
 import { useLocale } from '../../locale';
+import { siderContextKey } from '../layout/context';
 import ExIcon from '../icon/ExIcon.vue';
 import ExInput from '../input/ExInput.vue';
 import type { InputModelValue } from '../input/types';
@@ -75,7 +76,8 @@ const props = withDefaults(defineProps<ExMenuProps>(), {
   defaultActiveKey: undefined,
   openKeys: undefined,
   defaultOpenKeys: undefined,
-  collapsed: false,
+  collapsed: undefined,
+  bordered: undefined,
   selectable: true,
   items: () => [],
   searchable: false,
@@ -83,10 +85,17 @@ const props = withDefaults(defineProps<ExMenuProps>(), {
 const emit = defineEmits<ExMenuEmits>();
 const attrs = useAttrs();
 const { t } = useLocale('menu');
+const siderContext = inject(siderContextKey, null);
 const menuRef = ref<HTMLElement | null>(null);
 const searchQuery = ref('');
 const normalizedMode = computed(() => normalizeMenuMode(props.mode));
-const isCollapsed = computed(() => normalizedMode.value === 'inline' && props.collapsed);
+const effectiveCollapsed = computed(
+  () => props.collapsed ?? siderContext?.collapsed.value ?? false
+);
+const effectiveBordered = computed(() => props.bordered ?? !siderContext);
+const isCollapsed = computed(
+  () => normalizedMode.value !== 'horizontal' && effectiveCollapsed.value
+);
 
 const activeState = useControllableState<string>({
   controlledValue: () => (typeof props.activeKey === 'string' ? props.activeKey : undefined),
@@ -117,7 +126,11 @@ const displayItems = computed(() =>
 const menuClasses = computed(() => [
   'ex-menu',
   `ex-menu--${normalizedMode.value}`,
-  { 'ex-menu--collapsed': isCollapsed.value },
+  {
+    'ex-menu--collapsed': isCollapsed.value,
+    'ex-menu--borderless': !effectiveBordered.value,
+    'ex-menu--embedded': Boolean(siderContext),
+  },
 ]);
 
 const OBSOLETE_ATTRS = new Set(['responsive', 'breakpoint', 'arialabel']);

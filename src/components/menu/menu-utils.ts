@@ -1,3 +1,4 @@
+import type { VNode } from 'vue';
 import type { MenuItem, MenuMode } from './types';
 
 const MENU_MODES = new Set<MenuMode>(['horizontal', 'vertical', 'inline']);
@@ -100,7 +101,9 @@ export function filterMenuItems(items: MenuItem[], query: string): MenuItem[] {
 
 const findDirectAction = (child: Element): HTMLElement | null => {
   if (child.classList.contains('ex-menu-item')) {
-    return child.querySelector<HTMLElement>(':scope > .ex-menu-item__action');
+    return child.querySelector<HTMLElement>(
+      ':scope > .ex-menu-item__action, :scope > .ex-tooltip > .ex-menu-item__action'
+    );
   }
   if (!child.classList.contains('ex-submenu')) return null;
 
@@ -108,6 +111,33 @@ const findDirectAction = (child: Element): HTMLElement | null => {
     ':scope > .ex-submenu__title, :scope > .ex-dropdown > .ex-dropdown__trigger > .ex-submenu__title'
   );
 };
+
+/** 递归提取默认插槽中的纯文本，用于折叠态 Tooltip 与无图标缩略徽标。 */
+export function extractMenuLabelText(nodes: unknown): string {
+  if (typeof nodes === 'string' || typeof nodes === 'number') return String(nodes);
+  if (!Array.isArray(nodes)) return '';
+  let text = '';
+  for (const node of nodes) {
+    if (typeof node === 'string' || typeof node === 'number') {
+      text += String(node);
+    } else if (node && typeof node === 'object') {
+      const children = (node as VNode).children;
+      if (typeof children === 'string' || typeof children === 'number') {
+        text += String(children);
+      } else if (Array.isArray(children)) {
+        text += extractMenuLabelText(children);
+      }
+    }
+  }
+  return text;
+}
+
+/** 取菜单标签的首个可见字符，避免折叠无图标项整段文字挤断。 */
+export function getMenuMonogram(label: string): string {
+  const trimmed = label.trim();
+  if (!trimmed) return '';
+  return Array.from(trimmed)[0] ?? '';
+}
 
 /** 获取当前 ul 的直接交互子项，不会误收集后代子菜单。 */
 export function getDirectMenuActions(list: HTMLElement): HTMLElement[] {

@@ -35,8 +35,10 @@ export interface ExMenuProps {
   /** 受控展开键；undefined 时组件自行管理。 */
   openKeys?: string[];
   defaultOpenKeys?: string[];
-  /** 仅 inline 模式生效。 */
+  /** 是否折叠侧边菜单（非 horizontal 模式生效）；置于 ExSider 内未显式传值时自动同步侧栏状态。 */
   collapsed?: boolean;
+  /** 是否显示外边框与卡片阴影；置于 ExSider 内未显式传值时默认 false。 */
+  bordered?: boolean;
   selectable?: boolean;
   items?: MenuItem[];
   searchable?: boolean;

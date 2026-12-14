@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { h } from 'vue';
 import {
   buildMenuItemMap,
+  extractMenuLabelText,
   filterMenuItems,
   getDirectMenuActions,
+  getMenuMonogram,
   moveMenuFocus,
   normalizeMenuKeys,
   normalizeMenuMode,
@@ -96,6 +99,7 @@ describe('Menu 工具函数', () => {
     list.dataset.exMenuList = '';
     list.innerHTML = `
       <li class="ex-menu-item"><button class="ex-menu-item__action" data-menu-key="a">A</button></li>
+      <li class="ex-menu-item"><div class="ex-tooltip"><button class="ex-menu-item__action" data-menu-key="tip">Tip</button></div></li>
       <li class="ex-menu-item"><button class="ex-menu-item__action" data-menu-key="b" disabled>B</button></li>
       <li class="ex-submenu"><button class="ex-submenu__title" data-menu-key="group">Group</button></li>
       <li class="ex-submenu">
@@ -105,9 +109,16 @@ describe('Menu 工具函数', () => {
 
     expect(getDirectMenuActions(list).map(item => item.dataset.menuKey)).toEqual([
       'a',
+      'tip',
       'group',
       'popup',
     ]);
+  });
+
+  it('可提取默认插槽标签并生成折叠首字徽标', () => {
+    expect(extractMenuLabelText(['  ', h('span', '控制台'), '  '])).toBe('  控制台  ');
+    expect(getMenuMonogram('  Dashboard ')).toBe('D');
+    expect(getMenuMonogram('   ')).toBe('');
   });
 
   it('焦点移动支持循环、首尾并返回目标元素', () => {

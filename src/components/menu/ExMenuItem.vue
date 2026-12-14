@@ -5,52 +5,86 @@
     :class="itemClasses"
     role="none"
   >
-    <component
-      :is="actionTag"
-      ref="actionRef"
-      v-bind="actionAttrs"
-      class="ex-menu-item__action"
-      :type="isLink ? undefined : 'button'"
-      :disabled="!isLink && effectiveDisabled ? true : undefined"
-      :href="isLink && !effectiveDisabled ? normalizedHref : undefined"
-      :target="isLink && !effectiveDisabled ? props.target : undefined"
-      :rel="isLink && !effectiveDisabled ? secureRel : undefined"
-      role="menuitem"
-      :aria-disabled="effectiveDisabled ? 'true' : undefined"
-      :aria-current="isActive ? 'page' : undefined"
-      :tabindex="tabIndex"
-      :data-menu-key="props.itemKey"
-      @click="handleClick"
-      @focus="handleFocus"
-      @keydown="handleKeydown"
+    <ExTooltip
+      :disabled="!showCollapsedTooltip"
+      :content="tooltipLabel"
+      placement="right"
+      trigger="hover-focus"
     >
-      <span class="ex-menu-item__content">
-        <span
-          v-if="hasIcon"
-          class="ex-menu-item__icon"
-        >
-          <slot name="icon"></slot>
+      <component
+        :is="actionTag"
+        ref="actionRef"
+        v-bind="actionAttrs"
+        class="ex-menu-item__action"
+        :type="isLink ? undefined : 'button'"
+        :title="resolvedTitle"
+        :disabled="!isLink && effectiveDisabled ? true : undefined"
+        :href="isLink && !effectiveDisabled ? normalizedHref : undefined"
+        :target="isLink && !effectiveDisabled ? props.target : undefined"
+        :rel="isLink && !effectiveDisabled ? secureRel : undefined"
+        role="menuitem"
+        :aria-disabled="effectiveDisabled ? 'true' : undefined"
+        :aria-current="isActive ? 'page' : undefined"
+        :tabindex="tabIndex"
+        :data-menu-key="props.itemKey"
+        @click="handleClick"
+        @focus="handleFocus"
+        @keydown="handleKeydown"
+      >
+        <span class="ex-menu-item__content">
+          <span
+            v-if="hasIcon"
+            class="ex-menu-item__icon"
+          >
+            <slot name="icon"></slot>
+          </span>
+          <span
+            v-else-if="isCollapsedItem && monogramLabel"
+            class="ex-menu-item__monogram"
+            aria-hidden="true"
+          >
+            {{ monogramLabel }}
+          </span>
+          <span
+            ref="labelRef"
+            class="ex-menu-item__label"
+          >
+            <slot></slot>
+          </span>
+          <span
+            v-if="isActive"
+            class="ex-menu-item__indicator"
+            aria-hidden="true"
+          ></span>
         </span>
-        <span class="ex-menu-item__label">
-          <slot></slot>
-        </span>
-        <span
-          v-if="isActive"
-          class="ex-menu-item__indicator"
-          aria-hidden="true"
-        ></span>
-      </span>
-    </component>
+      </component>
+    </ExTooltip>
   </li>
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeMount, onBeforeUnmount, ref, useAttrs, watch } from 'vue';
+import {
+  computed,
+  inject,
+  onBeforeMount,
+  onBeforeUnmount,
+  onMounted,
+  onUpdated,
+  ref,
+  useAttrs,
+  watch,
+} from 'vue';
+import ExTooltip from '../tooltip/ExTooltip.vue';
 import { buildSecureRel, normalizeLinkHref } from '../link/link-utils';
 import { hasRenderableContent } from '../../utils/vnode';
-import { MENU_INJECTION_KEY, MENU_BRANCH_VISIBLE_KEY } from './context';
+import { MENU_BRANCH_VISIBLE_KEY, MENU_INJECTION_KEY, MENU_POPUP_CONTEXT_KEY } from './context';
 import { isComposingKeyboardEvent } from '../../utils/keyboard';
-import { moveMenuFocus, type MenuFocusDirection } from './menu-utils';
+import {
+  extractMenuLabelText,
+  getMenuMonogram,
+  moveMenuFocus,
+  type MenuFocusDirection,
+} from './menu-utils';
 import type { ExMenuItemEmits, ExMenuItemExposed, ExMenuItemProps, ExMenuItemSlots } from './types';
 
 defineOptions({
@@ -69,12 +103,20 @@ const props = withDefaults(defineProps<ExMenuItemProps>(), {
 const emit = defineEmits<ExMenuItemEmits>();
 const attrs = useAttrs();
 const menuContext = inject(MENU_INJECTION_KEY, null);
+const popupContext = inject(MENU_POPUP_CONTEXT_KEY, null);
 const ancestorVisible = inject(
   MENU_BRANCH_VISIBLE_KEY,
   computed(() => true)
 );
 const itemRef = ref<HTMLLIElement | null>(null);
 const actionRef = ref<HTMLAnchorElement | HTMLButtonElement | null>(null);
+const labelRef = ref<HTMLSpanElement | null>(null);
+const domLabelText = ref('');
+const syncDomLabel = () => {
+  domLabelText.value = labelRef.value?.textContent?.trim() ?? '';
+};
+onMounted(syncDomLabel);
+onUpdated(syncDomLabel);
 
 const isLink = computed(() => props.href !== undefined);
 const normalizedHref = computed(() => normalizeLinkHref(props.href));
@@ -86,6 +128,18 @@ const secureRel = computed(() => buildSecureRel(props.rel, props.target));
 const actionTag = computed(() => (isLink.value ? 'a' : 'button'));
 const isActive = computed(() => menuContext?.activeKey.value === props.itemKey);
 const hasIcon = computed(() => hasRenderableContent(slots.icon?.()));
+const isCollapsedItem = computed(
+  () => menuContext?.collapsed.value === true && !popupContext?.insidePopup.value
+);
+const tooltipLabel = computed(
+  () => extractMenuLabelText(slots.default?.()).trim() || domLabelText.value
+);
+const monogramLabel = computed(() => getMenuMonogram(tooltipLabel.value));
+const showCollapsedTooltip = computed(() => isCollapsedItem.value && tooltipLabel.value.length > 0);
+const resolvedTitle = computed(() => {
+  if (typeof attrs.title === 'string') return attrs.title;
+  return showCollapsedTooltip.value && effectiveDisabled.value ? tooltipLabel.value : undefined;
+});
 const tabIndex = computed(() =>
   menuContext
     ? menuContext.getTabIndex(props.itemKey, focusDisabled.value)
@@ -99,9 +153,10 @@ const itemClasses = computed(() => [
   {
     'ex-menu-item--active': isActive.value,
     'ex-menu-item--disabled': effectiveDisabled.value,
-    'ex-menu-item--collapsed': menuContext?.collapsed.value === true,
+    'ex-menu-item--collapsed': isCollapsedItem.value,
     'ex-menu-item--has-icon': hasIcon.value,
-    'ex-menu-item--horizontal': menuContext?.mode.value === 'horizontal',
+    'ex-menu-item--horizontal':
+      menuContext?.mode.value === 'horizontal' && !popupContext?.insidePopup.value,
   },
 ]);
 

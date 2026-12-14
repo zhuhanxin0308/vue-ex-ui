@@ -41,6 +41,7 @@
   &--vertical,
   &--inline {
     width: 260px;
+    max-width: 100%;
   }
 
   &--vertical &__list,
@@ -70,11 +71,24 @@
 
   &--collapsed {
     width: 72px;
+    max-width: 100%;
+  }
+
+  &--embedded,
+  &--embedded.ex-menu--collapsed {
+    width: 100%;
+  }
+
+  &--borderless {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
 @media (hover: hover) {
-  .ex-menu:hover {
+  .ex-menu:not(.ex-menu--borderless):hover {
     border-color: var(--ex-color-border-secondary);
     box-shadow: var(--ex-shadow-base);
   }
@@ -86,7 +100,7 @@
     width: 100%;
   }
 
-  .ex-menu--collapsed {
+  .ex-menu--collapsed:not(.ex-menu--embedded) {
     width: 64px;
   }
 }
