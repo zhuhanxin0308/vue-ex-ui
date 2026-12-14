@@ -106,4 +106,29 @@ describe('输入法与动态交互状态回归', () => {
       expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['新值']);
     }
   );
+
+  it('输入法组合期间调用 clear() 后复位组合态，后续普通输入正常提交模型', async () => {
+    const wrapper = mount(ExInput, {
+      props: { modelValue: '', clearable: true },
+    });
+    wrappers.push(wrapper);
+    const input = wrapper.get('input');
+
+    await input.trigger('compositionstart');
+    input.element.value = 'zhong';
+    await input.trigger('input', { inputType: 'insertCompositionText', data: 'zhong' });
+
+    (wrapper.vm as { clear(): void }).clear();
+    expect(input.element.value).toBe('');
+    expect(wrapper.emitted('clear')).toHaveLength(1);
+
+    input.element.value = 'zhong';
+    await input.trigger('compositionend', { data: 'zhong' });
+    expect(input.element.value).toBe('');
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['']);
+
+    input.element.value = 'a';
+    await input.trigger('input', { inputType: 'insertText', data: 'a' });
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual(['a']);
+  });
 });

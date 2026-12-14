@@ -55,7 +55,7 @@
           :disabled="effectiveDisabled"
           :readonly="effectiveReadonly"
           :minlength="normalizedMinlength"
-          :maxlength="normalizedMaxlength"
+          :maxlength="nativeMaxlength"
           :autofocus="autofocus || undefined"
           :autocomplete="autocomplete"
           :rows="normalizedRows"
@@ -89,7 +89,7 @@
           :disabled="effectiveDisabled"
           :readonly="effectiveReadonly"
           :minlength="normalizedMinlength"
-          :maxlength="normalizedMaxlength"
+          :maxlength="nativeMaxlength"
           :autofocus="autofocus || undefined"
           :autocomplete="autocomplete"
           :required="required || undefined"
@@ -325,6 +325,7 @@ const actualType = computed(() =>
 );
 const normalizedMinlength = computed(() => normalizeNonNegativeInteger(props.minlength));
 const normalizedMaxlength = computed(() => normalizeNonNegativeInteger(props.maxlength));
+const nativeMaxlength = computed(() => (props.formatter ? undefined : normalizedMaxlength.value));
 const normalizedRows = computed(() => normalizePositiveInteger(props.rows, 3));
 const currentLength = computed(() => rawValue.value.length);
 
@@ -509,7 +510,7 @@ const shouldValidate = (trigger: Exclude<InputValidateTrigger, 'manual'>): boole
   return configuredTriggers.includes(trigger);
 };
 
-// 格式化会改变控件的 value；按格式化前的前缀重新计算光标，避免输入时光标跳到末尾。
+// 格式化会改变控件的 value；按格式化前光标前的原始前缀在完整格式化串中重新定位，避免分隔符插入导致光标倒退。
 const restoreSelectionAfterFormat = (
   target: HTMLInputElement | HTMLTextAreaElement,
   previousValue: string,
@@ -520,10 +521,31 @@ const restoreSelectionAfterFormat = (
   if (selectionStart === null || selectionEnd === null || previousValue === formattedValue) return;
 
   const mapPosition = (position: number): number => {
+    if (position <= 0) return 0;
     const previousPrefix = previousValue.slice(0, position);
     const parsedPrefix = props.parser ? props.parser(previousPrefix) : previousPrefix;
-    const formattedPrefix = applyFormatter(parsedPrefix);
-    return Math.min(formattedPrefix.length, formattedValue.length);
+
+    if (!props.parser) {
+      const formattedPrefix = applyFormatter(parsedPrefix);
+      return Math.min(formattedPrefix.length, formattedValue.length);
+    }
+
+    let lastEmptyIndex = 0;
+    for (let index = 0; index <= formattedValue.length; index += 1) {
+      const candidateParsed = props.parser(formattedValue.slice(0, index));
+      if (parsedPrefix === '') {
+        if (candidateParsed === '') {
+          lastEmptyIndex = index;
+          continue;
+        }
+        return lastEmptyIndex;
+      }
+      if (candidateParsed === parsedPrefix || candidateParsed.length >= parsedPrefix.length) {
+        return index;
+      }
+    }
+
+    return formattedValue.length;
   };
 
   target.setSelectionRange(mapPosition(selectionStart), mapPosition(selectionEnd));
@@ -538,7 +560,14 @@ const commitNativeValue = (event: Event): void => {
   const previousValue = target.value;
   const selectionStart = target.selectionStart;
   const selectionEnd = target.selectionEnd;
-  const value = props.parser ? props.parser(target.value) : target.value;
+  const parsedValue = props.parser ? props.parser(target.value) : target.value;
+  // 配置 formatter 时原生 maxlength 会误计格式化符号，改按解析后的原始文本长度截断。
+  const value =
+    props.formatter &&
+    normalizedMaxlength.value !== undefined &&
+    parsedValue.length > normalizedMaxlength.value
+      ? parsedValue.slice(0, normalizedMaxlength.value)
+      : parsedValue;
   const formattedValue = applyFormatter(value);
 
   rawValue.value = value;
@@ -705,6 +734,11 @@ const handleChange = (event: Event): void => {
   }
   const modelValue = normalizeModelOutput(rawValue.value);
   if (props.modelModifiers?.lazy) {
+    // 延迟修饰符在提交瞬间即同步规整草稿，避免后续 change/blur 校验读取未 trim/number 化的旧值并被 watch 误清。
+    const committedValue = normalizeInputValue(modelValue);
+    rawValue.value = committedValue;
+    displayValue.value = applyFormatter(committedValue);
+    if (inputRef.value) inputRef.value.value = displayValue.value;
     emit('update:modelValue', modelValue);
   }
   if (props.modelModifiers?.lazy || props.modelModifiers?.trim || props.modelModifiers?.number)
@@ -746,11 +780,21 @@ const focus: ExInputExposed['focus'] = options => {
 const handleClear = (): void => {
   if (effectiveDisabled.value || effectiveReadonly.value) return;
 
+  const hadComposition = isComposing.value;
+  isComposing.value = false;
+  ignoreCompositionInput = null;
+  discardedComposition = hadComposition ? 'waiting' : 'none';
   rawValue.value = '';
   displayValue.value = applyFormatter('');
+  if (inputRef.value) inputRef.value.value = displayValue.value;
   emit('update:modelValue', normalizeModelOutput(''));
   emit('clear');
-  if (shouldValidate('input') || shouldValidate('change')) validateInput('');
+  if (shouldValidate('input') || shouldValidate('change')) {
+    validateInput('');
+  } else if (validationError.value !== null) {
+    // 非实时校验时，清空操作与编辑一样应移除过期的本地错误提示。
+    validationError.value = null;
+  }
   formItem?.onFieldChange();
   scheduleTextareaHeight();
 

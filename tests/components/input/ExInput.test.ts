@@ -237,7 +237,7 @@ describe('ExInput', () => {
     expect(inputWrapper.emitted('change')?.[0]?.[0]).toBe('2345');
   });
 
-  it('格式化更新显示值后保持编辑位置，不强制把光标移动到末尾', async () => {
+  it('格式化更新显示值后保持编辑位置，中途插入分隔符与连续输入不倒退光标', async () => {
     const inputWrapper = mountInput({
       props: {
         formatter: value => value.replace(/\B(?=(\d{3})+(?!\d))/g, ','),
@@ -251,8 +251,39 @@ describe('ExInput', () => {
     await inputWrapper.get('input').trigger('input');
 
     expect(input.value).toBe('1,234');
-    expect(input.selectionStart).toBe(2);
-    expect(input.selectionEnd).toBe(2);
+    expect(input.selectionStart).toBe(3);
+    expect(input.selectionEnd).toBe(3);
+
+    input.value = '1,2934,567';
+    input.setSelectionRange(4, 4);
+    await inputWrapper.get('input').trigger('input');
+    expect(input.value).toBe('12,934,567');
+    expect(input.selectionStart).toBe(4);
+    expect(input.selectionEnd).toBe(4);
+
+    input.value = '12,9834,567';
+    input.setSelectionRange(5, 5);
+    await inputWrapper.get('input').trigger('input');
+    expect(input.value).toBe('129,834,567');
+    expect(input.selectionStart).toBe(5);
+    expect(input.selectionEnd).toBe(5);
+  });
+
+  it('带前缀修饰的 formatter 在删除时仍保持光标于前缀之后', async () => {
+    const inputWrapper = mountInput({
+      props: {
+        formatter: value => (value ? `$${value}` : ''),
+        parser: value => value.replaceAll('$', ''),
+      },
+    });
+    const input = inputWrapper.get('input').element as HTMLInputElement;
+
+    input.value = '$2';
+    input.setSelectionRange(1, 1);
+    await inputWrapper.get('input').trigger('input');
+    expect(input.value).toBe('$2');
+    expect(input.selectionStart).toBe(1);
+    expect(input.selectionEnd).toBe(1);
   });
 
   it('本地规则默认在失焦时校验，实时校验需要显式配置 validateTrigger', async () => {
@@ -814,5 +845,87 @@ describe('ExInput', () => {
     });
 
     expect(inputWrapper.find('.ex-input__suffix').exists()).toBe(false);
+  });
+
+  it('配置 formatter 时按解析后的原始值执行 maxlength 与字数统计', async () => {
+    const model = ref('');
+    wrapper = mount(
+      {
+        render: () =>
+          h(ExInput, {
+            modelValue: model.value,
+            'onUpdate:modelValue': v => (model.value = String(v)),
+            maxlength: 5,
+            showWordLimit: true,
+            formatter: value => value.replace(/\B(?=(\d{3})+(?!\d))/g, ','),
+            parser: value => value.replaceAll(',', ''),
+          }),
+      },
+      { attachTo: document.body }
+    );
+    const input = wrapper.get('input');
+
+    expect(input.attributes('maxlength')).toBeUndefined();
+    await input.setValue('123456');
+    expect(model.value).toBe('12345');
+    expect((input.element as HTMLInputElement).value).toBe('12,345');
+    expect(wrapper.get('.ex-input__word-limit').text()).toBe('5/5');
+  });
+
+  it('lazy.trim 组合在提交、失焦校验与父级确认后保持校验口径一致', async () => {
+    const model = ref('');
+    wrapper = mount(
+      {
+        render: () =>
+          h(ExInput, {
+            modelValue: model.value,
+            'onUpdate:modelValue': v => (model.value = String(v)),
+            modelModifiers: { lazy: true, trim: true },
+            rules: [v => v.length >= 3 || '至少3个字符'],
+            validateTrigger: 'blur',
+          }),
+      },
+      { attachTo: document.body }
+    );
+    const input = wrapper.get('input');
+
+    (input.element as HTMLInputElement).value = '  hi  ';
+    await input.trigger('input');
+    await input.trigger('change');
+    await input.trigger('blur');
+    await nextTick();
+
+    expect(model.value).toBe('hi');
+    expect((input.element as HTMLInputElement).value).toBe('hi');
+    expect(wrapper.get('.ex-input').classes()).toContain('ex-input--error');
+    expect(wrapper.get('.ex-input__error').text()).toContain('至少3个字符');
+  });
+
+  it('默认 blur 触发校验报错后点击清空按钮会移除过期的本地错误提示', async () => {
+    const model = ref('');
+    wrapper = mount(
+      {
+        render: () =>
+          h(ExInput, {
+            modelValue: model.value,
+            'onUpdate:modelValue': v => (model.value = String(v)),
+            clearable: true,
+            rules: [v => v.length >= 3 || '至少3个字符'],
+            validateTrigger: 'blur',
+          }),
+      },
+      { attachTo: document.body }
+    );
+    const input = wrapper.get('input');
+
+    await input.setValue('a');
+    await input.trigger('blur');
+    expect(wrapper.get('.ex-input__error').text()).toContain('至少3个字符');
+
+    await wrapper.get('.ex-input__action--clear').trigger('click');
+    await nextTick();
+    expect(model.value).toBe('');
+    expect(wrapper.find('.ex-input__error').exists()).toBe(false);
+    expect(wrapper.get('.ex-input').classes()).not.toContain('ex-input--error');
   });
 });
