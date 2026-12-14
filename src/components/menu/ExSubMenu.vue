@@ -245,6 +245,7 @@ const titleButtonRef = ref<HTMLButtonElement | null>(null);
 const submenuListRef = ref<HTMLUListElement | null>(null);
 const internalOpen = ref(false);
 const collapsedPopupOpen = ref(false);
+const openedByHover = ref(false);
 const pendingFocus = ref<'first' | 'last' | null>(null);
 const submenuId = `ex-submenu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
@@ -262,6 +263,7 @@ const resolvedPopupPlacement = computed(
 
 watch(isCollapsedTop, () => {
   collapsedPopupOpen.value = false;
+  openedByHover.value = false;
 });
 
 const isOpen = computed(() => {
@@ -278,8 +280,12 @@ provide(
 provide(MENU_POPUP_CONTEXT_KEY, {
   insidePopup: computed(() => isPopupTrigger.value || Boolean(popupContext?.insidePopup.value)),
   closePopup: () => {
-    if (isPopupTrigger.value) requestOpen(false);
-    else popupContext?.closePopup();
+    if (isPopupTrigger.value) {
+      if (submenuListRef.value?.contains(document.activeElement)) closeAndRestoreFocus();
+      else requestOpen(false);
+    } else {
+      popupContext?.closePopup();
+    }
   },
 });
 const hasIcon = useRenderComputed(() => hasRenderableContent(slots.icon?.()));
@@ -363,6 +369,7 @@ watch(isOpen, open => {
 
 const requestOpen = (open: boolean): boolean => {
   if (open && props.disabled) return false;
+  if (!open) openedByHover.value = false;
   if (isOpen.value === open) return false;
 
   if (isCollapsedTop.value) collapsedPopupOpen.value = open;
@@ -373,12 +380,23 @@ const requestOpen = (open: boolean): boolean => {
 };
 
 const handleDropdownVisible = (visible: boolean): void => {
+  if (visible && !isOpen.value) {
+    openedByHover.value = true;
+  } else if (!visible) {
+    openedByHover.value = false;
+  }
   requestOpen(visible);
 };
 
 const handleTitleClick = (event: MouseEvent): void => {
   if (props.disabled) return;
   emit('title-click', props.itemKey, event);
+  // 鼠标移入触发 hover 展开后紧接的点击视为确认固定弹层，避免点击瞬间把刚悬停展开的菜单关闭。
+  if (isPopupTrigger.value && isOpen.value && openedByHover.value) {
+    openedByHover.value = false;
+    return;
+  }
+  openedByHover.value = false;
   requestOpen(!isOpen.value);
 };
 
@@ -444,6 +462,14 @@ const handleTitleKeydown = (event: KeyboardEvent): void => {
   if (!isHorizontal.value && ['ArrowRight', 'Right'].includes(event.key)) {
     event.preventDefault();
     openAndFocus('first');
+    return;
+  }
+  if (!isHorizontal.value && ['ArrowLeft', 'Left'].includes(event.key)) {
+    if (isOpen.value) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeAndRestoreFocus();
+    }
     return;
   }
   if (['Escape', 'Esc'].includes(event.key) && isOpen.value) {

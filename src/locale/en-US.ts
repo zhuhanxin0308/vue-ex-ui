@@ -501,6 +501,7 @@ const enUS = {
     submenu: 'Submenu',
     menuItem: 'Menu Item',
     search: 'Search menu',
+    empty: 'No matching items',
   },
 
   // Notification

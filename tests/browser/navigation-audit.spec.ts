@@ -88,9 +88,15 @@ test('嵌套锚点的指示球对齐标题的实际中心', async ({ page }) => 
     .toBeLessThan(1);
 });
 
-test('独立堆叠上下文中的侧栏按钮实际命中并触发', async ({ page }) => {
+test('独立堆叠上下文中的侧栏按钮实际命中并触发，且断点收起态不遮挡主内容', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
   await open(page, 'sider');
+  const sider = page.locator('.ex-sider');
+  const content = page.locator('.ex-content');
+  const collapsedSiderBox = await bounds(sider);
+  const contentBox = await bounds(content);
+  expect(collapsedSiderBox.right).toBeLessThanOrEqual(contentBox.x + 1);
+
   const trigger = page.locator('.ex-sider__trigger');
   await trigger.focus();
   await trigger.press('Enter');
@@ -100,6 +106,38 @@ test('独立堆叠上下文中的侧栏按钮实际命中并触发', async ({ pa
   await page.keyboard.press('Escape');
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   await expect(trigger).toBeFocused();
+});
+
+test('侧栏与内嵌菜单无横向溢出、展开子菜单双主题可见且折叠支持右浮弹出选择', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, 'sidebar-nav');
+  const siderContent = page.locator('.ex-sider__content');
+  const overflow = await siderContent.evaluate(el => el.scrollWidth - el.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+
+  // 嵌套子项焦点环不被 collapse-inner 裁切
+  const activeItem = page.locator('[data-menu-key="projects"]');
+  const innerWrap = page.locator('.ex-submenu__collapse-inner').first();
+  const itemBox = await bounds(activeItem);
+  const wrapBox = await bounds(innerWrap);
+  expect(wrapBox.right - itemBox.right).toBeGreaterThanOrEqual(3);
+
+  // 折叠侧栏自动同步收缩菜单，点击子菜单弹出 right-start 浮层并可在选择后自动收起
+  await page.locator('.ex-sider__trigger').click();
+  await expect(page.locator('.ex-menu')).toHaveClass(/ex-menu--collapsed/);
+  const collapsedOverflow = await siderContent.evaluate(el => el.scrollWidth - el.clientWidth);
+  expect(collapsedOverflow).toBeLessThanOrEqual(0);
+
+  await page.locator('.ex-submenu__title').first().click();
+  const popup = page.locator('.ex-dropdown__menu');
+  await expect(popup).toBeVisible();
+  await expect(popup).toHaveAttribute('data-placement', 'right-start');
+  await popup.locator('[data-menu-key="projects"]').click();
+  await expect(popup).not.toBeVisible();
+
+  // 折叠态叶节点悬停弹出文字 Tooltip
+  await page.locator('[data-menu-key="overview"]').hover();
+  await expect(page.getByRole('tooltip')).toHaveText('概览');
 });
 
 for (const size of ['small', 'medium', 'large']) {

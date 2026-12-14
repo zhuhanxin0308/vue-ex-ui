@@ -7,10 +7,13 @@ import {
   ExCarousel,
   ExCarouselItem,
   ExConfigProvider,
+  ExContent,
   ExGrid,
   ExGridItem,
+  ExHeader,
   ExLayout,
   ExList,
+  ExMenu,
   ExSider,
   ExStep,
   ExSteps,
@@ -29,6 +32,24 @@ const lastClosed = ref(0);
 const clicks = ref(0);
 const size = params.get('size') as 'small' | 'medium' | 'large' | null;
 const theme = ref<'light' | 'neon-blue'>('neon-blue');
+const sidebarActive = ref('projects');
+const sidebarOpen = ref(['workspace']);
+const sidebarItems = [
+  { key: 'overview', label: '概览', icon: 'dashboard-line' },
+  {
+    key: 'workspace',
+    label: '工作台',
+    icon: 'folder-line',
+    children: [
+      { key: 'projects', label: '项目管理' },
+      {
+        key: 'resources',
+        label: '资源中心',
+        children: [{ key: 'docs', label: '规范文档' }],
+      },
+    ],
+  },
+];
 </script>
 
 <template>
@@ -105,6 +126,33 @@ const theme = ref<'light' | 'neon-blue'>('neon-blue');
             侧栏操作
           </button>
         </ExSider>
+        <ExLayout>
+          <ExHeader>顶部栏</ExHeader>
+          <ExContent>主内容区</ExContent>
+        </ExLayout>
+      </ExLayout>
+    </div>
+    <div
+      v-if="scene === 'sidebar-nav'"
+      class="ex-app"
+      :data-theme="theme"
+    >
+      <button
+        id="sidebar-theme-switch"
+        @click="theme = theme === 'light' ? 'neon-blue' : 'light'"
+      >
+        切换主题
+      </button>
+      <ExLayout style="height: 460px">
+        <ExSider collapsible>
+          <ExMenu
+            v-model:active-key="sidebarActive"
+            v-model:open-keys="sidebarOpen"
+            :items="sidebarItems"
+            mode="inline"
+          />
+        </ExSider>
+        <ExContent>当前激活：{{ sidebarActive }}</ExContent>
       </ExLayout>
     </div>
     <div

@@ -33,12 +33,21 @@
       data-ex-menu-list
     >
       <slot v-if="$slots.default"></slot>
-      <ExMenuNode
-        v-for="item in displayItems"
-        v-else
-        :key="item.key"
-        :item="item"
-      />
+      <template v-else>
+        <ExMenuNode
+          v-for="item in displayItems"
+          :key="item.key"
+          :item="item"
+        />
+        <li
+          v-if="displayItems.length === 0 && normalizedSearchQuery"
+          class="ex-menu__empty"
+          role="status"
+          aria-live="polite"
+        >
+          {{ t('empty') }}
+        </li>
+      </template>
     </ul>
   </nav>
 </template>
@@ -56,6 +65,7 @@ import { MENU_INJECTION_KEY } from './context';
 import ExMenuNode from './ExMenuNode.vue';
 import {
   buildMenuItemMap,
+  collectSearchExpandedKeys,
   filterMenuItems,
   findMenuAncestorKeys,
   normalizeMenuKeys,
@@ -123,8 +133,23 @@ const itemMap = computed(() => buildMenuItemMap(validatedItems.value));
 const activeAncestorKeys = computed<ReadonlySet<string>>(() =>
   activeKey.value ? findMenuAncestorKeys(validatedItems.value, activeKey.value) : new Set()
 );
+const normalizedSearchQuery = computed(() =>
+  props.searchable && !isCollapsed.value ? searchQuery.value.trim() : ''
+);
 const displayItems = computed(() =>
-  props.searchable ? filterMenuItems(validatedItems.value, searchQuery.value) : validatedItems.value
+  normalizedSearchQuery.value
+    ? filterMenuItems(validatedItems.value, searchQuery.value)
+    : validatedItems.value
+);
+const searchExpandedKeys = computed(() =>
+  normalizedSearchQuery.value
+    ? collectSearchExpandedKeys(validatedItems.value, normalizedSearchQuery.value)
+    : []
+);
+const effectiveOpenKeys = computed(() =>
+  searchExpandedKeys.value.length > 0
+    ? Array.from(new Set([...openKeys.value, ...searchExpandedKeys.value]))
+    : openKeys.value
 );
 
 const menuClasses = computed(() => [
@@ -154,10 +179,12 @@ const resolvedAriaLabel = computed(() => {
 const focusables = new Map<string, Readonly<Ref<boolean>>>();
 const tabStopKey = ref<string | null>(activeKey.value || null);
 let menuMounted = false;
+let manualTabStop = false;
 
-const ensureTabStop = (): void => {
+const ensureTabStop = (preferActive = false): void => {
+  if (preferActive) manualTabStop = false;
   const activeRecord = activeKey.value ? focusables.get(activeKey.value) : undefined;
-  if (activeRecord && !activeRecord.value) {
+  if (!manualTabStop && activeRecord && !activeRecord.value) {
     tabStopKey.value = activeKey.value;
     return;
   }
@@ -166,13 +193,18 @@ const ensureTabStop = (): void => {
   if (currentRecord && !currentRecord.value) return;
   if (!currentRecord && tabStopKey.value === activeKey.value && !menuMounted) return;
 
+  manualTabStop = false;
+  if (activeRecord && !activeRecord.value) {
+    tabStopKey.value = activeKey.value;
+    return;
+  }
   tabStopKey.value =
     Array.from(focusables.entries()).find(([, disabled]) => !disabled.value)?.[0] ?? null;
 };
 
 const registerFocusable = (key: string, disabled: Readonly<Ref<boolean>>): (() => void) => {
   focusables.set(key, disabled);
-  const stop = watch(disabled, ensureTabStop);
+  const stop = watch(disabled, () => ensureTabStop());
   ensureTabStop();
 
   return () => {
@@ -182,7 +214,7 @@ const registerFocusable = (key: string, disabled: Readonly<Ref<boolean>>): (() =
   };
 };
 
-watch(activeKey, ensureTabStop);
+watch(activeKey, () => ensureTabStop(true));
 onMounted(() => {
   menuMounted = true;
   ensureTabStop();
@@ -190,14 +222,15 @@ onMounted(() => {
 
 const getTabIndex = (key: string, disabled: boolean): 0 | -1 => {
   if (disabled) return -1;
-  const activeRecord = activeKey.value ? focusables.get(activeKey.value) : undefined;
-  if (activeRecord && !activeRecord.value) return activeKey.value === key ? 0 : -1;
   return tabStopKey.value === key ? 0 : -1;
 };
 
 const setTabStop = (key: string): void => {
   const record = focusables.get(key);
-  if (record && !record.value) tabStopKey.value = key;
+  if (record && !record.value) {
+    manualTabStop = key !== activeKey.value;
+    tabStopKey.value = key;
+  }
 };
 
 const handleItemClick = (key: string, event: MouseEvent): MenuSelectInfo => {
@@ -234,7 +267,7 @@ provide(MENU_INJECTION_KEY, {
   collapsed: isCollapsed,
   activeKey,
   activeAncestorKeys,
-  openKeys,
+  openKeys: effectiveOpenKeys,
   tabStopKey,
   registerFocusable,
   getTabIndex,

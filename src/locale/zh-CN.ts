@@ -503,6 +503,7 @@ const zhCN = {
     submenu: '子菜单',
     menuItem: '菜单项',
     search: '搜索菜单',
+    empty: '暂无匹配菜单项',
   },
 
   // 通知

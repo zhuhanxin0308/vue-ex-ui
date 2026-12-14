@@ -39,9 +39,6 @@ export function validateMenuItems(value: unknown): MenuItem[] {
       if (typeof item.key !== 'string' || item.key.trim() === '') {
         throw new TypeError('Menu item key 必须是非空字符串');
       }
-      if (typeof item.label !== 'string' || item.label.trim() === '') {
-        throw new TypeError(`Menu item "${item.key}" 的 label 必须是非空字符串`);
-      }
       if (ancestors.has(item)) {
         throw new TypeError(`Menu item "${item.key}" 存在循环 children 引用`);
       }
@@ -50,6 +47,24 @@ export function validateMenuItems(value: unknown): MenuItem[] {
       }
 
       keys.add(item.key);
+      if (item.type !== undefined && !['item', 'group', 'divider'].includes(item.type)) {
+        throw new TypeError(`Menu item "${item.key}" 的 type 无效`);
+      }
+      if (item.type === 'divider') {
+        if (item.children?.length) {
+          throw new TypeError(`Menu divider "${item.key}" 不能包含 children`);
+        }
+        continue;
+      }
+      if (typeof item.label !== 'string' || item.label.trim() === '') {
+        throw new TypeError(`Menu item "${item.key}" 的 label 必须是非空字符串`);
+      }
+      if (
+        item.type === 'group' &&
+        (item.href !== undefined || item.target !== undefined || item.rel !== undefined)
+      ) {
+        throw new TypeError(`Menu group "${item.key}" 不能声明链接属性`);
+      }
       if (item.children === undefined) continue;
       if (!Array.isArray(item.children)) {
         throw new TypeError(`Menu item "${item.key}" 的 children 必须是数组`);
@@ -114,7 +129,9 @@ export function filterMenuItems(items: MenuItem[], query: string): MenuItem[] {
 
   const result: MenuItem[] = [];
   for (const item of items) {
-    if (item.label.toLocaleLowerCase().includes(normalizedQuery)) {
+    if (item.type === 'divider') continue;
+    const labelMatches = (item.label ?? '').toLocaleLowerCase().includes(normalizedQuery);
+    if (item.type !== 'group' && labelMatches) {
       result.push(item);
       continue;
     }
@@ -125,17 +142,49 @@ export function filterMenuItems(items: MenuItem[], query: string): MenuItem[] {
   return result;
 }
 
-const findDirectAction = (child: Element): HTMLElement | null => {
+/** 收集搜索期间因后代命中而需要临时展开的子菜单 key，避免匹配结果藏在未展开分支中。 */
+export function collectSearchExpandedKeys(items: MenuItem[], query: string): string[] {
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  if (!normalizedQuery) return [];
+
+  const expanded = new Set<string>();
+  const hasDescendantMatch = (nodes: MenuItem[]): boolean => {
+    let anyMatch = false;
+    for (const node of nodes) {
+      if (node.type === 'divider') continue;
+      const selfMatches =
+        node.type !== 'group' && (node.label ?? '').toLocaleLowerCase().includes(normalizedQuery);
+      const childMatches = node.children?.length ? hasDescendantMatch(node.children) : false;
+      if (node.type !== 'group' && node.children?.length && childMatches) {
+        expanded.add(node.key);
+      }
+      if (selfMatches || childMatches) anyMatch = true;
+    }
+    return anyMatch;
+  };
+
+  hasDescendantMatch(items);
+  return Array.from(expanded);
+}
+
+const findDirectAction = (child: Element): HTMLElement[] => {
   if (child.classList.contains('ex-menu-item')) {
-    return child.querySelector<HTMLElement>(
+    const action = child.querySelector<HTMLElement>(
       ':scope > .ex-menu-item__action, :scope > .ex-tooltip > .ex-menu-item__action'
     );
+    return action ? [action] : [];
   }
-  if (!child.classList.contains('ex-submenu')) return null;
-
-  return child.querySelector<HTMLElement>(
-    ':scope > .ex-submenu__title, :scope > .ex-dropdown > .ex-dropdown__trigger > .ex-submenu__title'
-  );
+  if (child.classList.contains('ex-submenu')) {
+    const title = child.querySelector<HTMLElement>(
+      ':scope > .ex-submenu__title, :scope > .ex-dropdown > .ex-dropdown__trigger > .ex-submenu__title'
+    );
+    return title ? [title] : [];
+  }
+  if (child.classList.contains('ex-menu__group')) {
+    const groupList = child.querySelector<HTMLElement>(':scope > .ex-menu__group-list');
+    return groupList ? Array.from(groupList.children).flatMap(findDirectAction) : [];
+  }
+  return [];
 };
 
 /** 递归提取默认插槽中的纯文本，用于折叠态 Tooltip 与无图标缩略徽标。 */
@@ -165,15 +214,13 @@ export function getMenuMonogram(label: string): string {
   return Array.from(trimmed)[0] ?? '';
 }
 
-/** 获取当前 ul 的直接交互子项，不会误收集后代子菜单。 */
+/** 获取当前 ul 的直接交互子项（含分组列表），不会误收集后代子菜单。 */
 export function getDirectMenuActions(list: HTMLElement): HTMLElement[] {
   return Array.from(list.children)
-    .map(findDirectAction)
+    .flatMap(findDirectAction)
     .filter(
       (action): action is HTMLElement =>
-        action !== null &&
-        !action.hasAttribute('disabled') &&
-        action.getAttribute('aria-disabled') !== 'true'
+        !action.hasAttribute('disabled') && action.getAttribute('aria-disabled') !== 'true'
     );
 }
 
