@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { h, nextTick, ref } from 'vue';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { defineComponent, h, inject, nextTick, ref } from 'vue';
 import { mount } from '@vue/test-utils';
+import { siderContextKey } from '../../src/components/layout/context';
 import ExLayout from '../../src/components/layout/ExLayout.vue';
 import ExHeader from '../../src/components/layout/ExHeader.vue';
 import ExSider from '../../src/components/layout/ExSider.vue';
@@ -579,6 +582,84 @@ describe('Layout v2', () => {
       });
       expect(window.matchMedia).not.toHaveBeenCalled();
       expect(wrapper.get('aside').classes()).not.toContain('ex-sider--broken');
+    });
+
+    it('窄屏收起态留在流内不挂 overlay/zIndex，展开浮层才启用固定定位', async () => {
+      initialMediaMatches = false;
+      const wrapper = mount(ExSider, {
+        attachTo: document.body,
+        props: { breakpoint: 'md', collapsible: true },
+      });
+      await nextTick();
+      const collapsedAside = wrapper.get('aside');
+      expect(collapsedAside.classes()).toContain('ex-sider--broken');
+      expect(collapsedAside.classes()).toContain('ex-sider--collapsed');
+      expect(collapsedAside.classes()).not.toContain('ex-sider--overlay');
+      expect((collapsedAside.element as HTMLElement).style.zIndex).toBe('');
+
+      await wrapper.get('.ex-sider__trigger').trigger('click');
+      await nextTick();
+      const overlayAside = document.querySelector<HTMLElement>('aside.ex-sider')!;
+      expect(overlayAside.classList.contains('ex-sider--overlay')).toBe(true);
+      expect(overlayAside.style.zIndex).toBe('1040');
+      expect(document.querySelector('.ex-sider__mask')?.getAttribute('tabindex')).toBe('-1');
+      wrapper.unmount();
+    });
+
+    it('视口由窄变宽自动退出浮层时不跨模式抢回旧开启器焦点', async () => {
+      initialMediaMatches = false;
+      const opener = document.createElement('button');
+      const other = document.createElement('button');
+      document.body.append(opener, other);
+      opener.focus();
+
+      const wrapper = mount(ExSider, {
+        attachTo: document.body,
+        props: { breakpoint: 'md', collapsed: false, collapsible: true },
+      });
+      await nextTick();
+      other.focus();
+      expect(document.activeElement).toBe(other);
+
+      mediaQueries[0]?.dispatch(true);
+      await nextTick();
+      await nextTick();
+      expect(document.activeElement).toBe(other);
+
+      wrapper.unmount();
+      opener.remove();
+      other.remove();
+    });
+
+    it('向侧栏子组件共享收起状态并包含 forced-colors、触控热区与 Teleport 继承兜底', async () => {
+      let injectedCollapsed: boolean | undefined;
+      const ChildProbe = defineComponent({
+        setup() {
+          const sider = inject(siderContextKey, null);
+          return () => {
+            injectedCollapsed = sider?.collapsed.value;
+            return h('span', String(injectedCollapsed));
+          };
+        },
+      });
+      const wrapper = mount(ExSider, {
+        props: { defaultCollapsed: false, collapsible: true },
+        slots: { default: () => h(ChildProbe) },
+      });
+      expect(injectedCollapsed).toBe(false);
+      await wrapper.get('.ex-sider__trigger').trigger('click');
+      expect(injectedCollapsed).toBe(true);
+
+      const source = readFileSync(
+        resolve(process.cwd(), 'src/components/layout/ExSider.vue'),
+        'utf8'
+      );
+      expect(source).toContain('font-family: var(--ex-font-secondary);');
+      expect(source).toContain('color: var(--ex-color-text-primary);');
+      expect(source).toContain('var(--ex-color-border-focus)');
+      expect(source).toContain('@media (pointer: coarse)');
+      expect(source).toContain('@media (forced-colors: active)');
+      expect(source).not.toMatch(/&--broken\s*\{\s*position:\s*fixed/);
     });
   });
 

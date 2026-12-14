@@ -6,6 +6,7 @@
     <button
       v-if="isOverlayVisible"
       type="button"
+      tabindex="-1"
       class="ex-sider__mask"
       :data-theme="configTheme"
       :class="{ 'is-no-animation': !globalAnimation }"
@@ -28,7 +29,7 @@
       <div
         :id="contentId"
         class="ex-sider__content"
-        :hidden="isZeroWidth"
+        :hidden="isContentHidden"
         :inert="isZeroWidth ? true : undefined"
       >
         <slot></slot>
@@ -77,7 +78,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, onMounted, onUpdated, ref, watch } from 'vue';
+import {
+  computed,
+  inject,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  onUpdated,
+  provide,
+  ref,
+  watch,
+} from 'vue';
 import { useOverlay } from '../../composables/useOverlay';
 import { useControllableState } from '../../composables/useControllableState';
 import { useLocale } from '../../locale';
@@ -89,7 +100,7 @@ import {
   useZIndexLayer,
   useThemeOverrides,
 } from '../config-provider/composables';
-import { layoutContextKey } from './context';
+import { layoutContextKey, siderContextKey } from './context';
 import {
   getSiderBreakpointQuery,
   isZeroLayoutLength,
@@ -136,6 +147,7 @@ const collapsedState = useControllableState<boolean>({
   onChange: value => emit('update:collapsed', value),
 });
 const collapsed = collapsedState.value;
+provide(siderContextKey, { collapsed });
 const isOverlayOpen = computed(() => isBroken.value && !collapsed.value);
 
 const locale = computed(() => ({
@@ -151,6 +163,50 @@ const activeWidth = computed(() =>
   )
 );
 const isZeroWidth = computed(() => collapsed.value && isZeroLayoutLength(activeWidth.value));
+const isContentHidden = ref(isZeroWidth.value);
+let contentHideTimer: number | undefined;
+let contentTransitionListener: ((event: TransitionEvent) => void) | null = null;
+
+const clearContentHideWaiters = (): void => {
+  if (contentHideTimer !== undefined && typeof window !== 'undefined') {
+    window.clearTimeout(contentHideTimer);
+  }
+  contentHideTimer = undefined;
+  if (siderRef.value && contentTransitionListener) {
+    siderRef.value.removeEventListener('transitionend', contentTransitionListener);
+  }
+  contentTransitionListener = null;
+};
+
+watch(isZeroWidth, zero => {
+  clearContentHideWaiters();
+  if (!zero) {
+    isContentHidden.value = false;
+    return;
+  }
+  const duration = globalAnimation.value
+    ? normalizeTransitionDuration(props.transitionDuration, 300)
+    : 0;
+  const reducedMotion =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!mounted || duration === 0 || reducedMotion || typeof window === 'undefined') {
+    isContentHidden.value = true;
+    return;
+  }
+  const finishHide = () => {
+    clearContentHideWaiters();
+    if (isZeroWidth.value) isContentHidden.value = true;
+  };
+  if (siderRef.value) {
+    contentTransitionListener = (event: TransitionEvent) => {
+      if (event.target === siderRef.value && event.propertyName === 'width') finishHide();
+    };
+    siderRef.value.addEventListener('transitionend', contentTransitionListener);
+  }
+  contentHideTimer = window.setTimeout(finishHide, duration + 40);
+});
 
 const siderClasses = computed(() => [
   'ex-sider',
@@ -158,6 +214,7 @@ const siderClasses = computed(() => [
   {
     'ex-sider--collapsed': collapsed.value,
     'ex-sider--broken': isBroken.value,
+    'ex-sider--overlay': isOverlayVisible.value,
     'ex-sider--zero-width': isZeroWidth.value,
     'ex-sider--neon-border': props.neonBorder ?? globalNeonEffect.value,
     'ex-sider--blur': props.blur,
@@ -174,7 +231,7 @@ const siderStyles = computed<Record<string, string>>(() => {
     '--ex-sider-transition-duration':
       normalizeTransitionDuration(props.transitionDuration, 300) + 'ms',
   };
-  if (isBroken.value) styles.zIndex = String(overlay.zIndex.value);
+  if (isOverlayVisible.value) styles.zIndex = String(overlay.zIndex.value);
   return styles;
 });
 const maskStyles = computed<Record<string, string>>(() => ({
@@ -190,13 +247,14 @@ const requestCollapsed = (value: boolean, source: SiderCollapseSource): void => 
 };
 
 const toggle = (): void => requestCollapsed(!collapsed.value, 'trigger');
+let suppressBreakpointRestore = false;
 const overlay = useOverlay({
   active: () => isOverlayOpen.value,
   scopeActive: () => !isBroken.value || !collapsed.value,
   container: siderRef,
   zIndex: () => overlayZIndex.value,
   onEscape: () => requestCollapsed(true, 'mask'),
-  restoreFocus: true,
+  restoreFocus: () => !suppressBreakpointRestore,
 });
 const isOverlayVisible = overlay.active;
 let internalOpener: HTMLElement | null = null;
@@ -208,8 +266,9 @@ watch(isOverlayVisible, opened => {
     internalOpener =
       focused instanceof HTMLElement && siderRef.value?.contains(focused) ? focused : null;
   } else {
-    // 只保留浮层栈实际还焦的打开器，避免子抽屉或其他浮层抢走焦点。
-    restoredBeforeMove = focused === internalOpener ? internalOpener : null;
+    // 窗口放宽自动退出浮层时不跨模式抢焦点，仅在用户主动闭合且打开器来自侧栏内部时恢复。
+    restoredBeforeMove =
+      !suppressBreakpointRestore && focused === internalOpener ? internalOpener : null;
     internalOpener = null;
   }
 });
@@ -245,7 +304,17 @@ const applyBreakpointMatches = (matches: boolean): void => {
   const broken = !matches;
   if (breakpointInitialized && broken === isBroken.value) return;
   breakpointInitialized = true;
+  const exitingOverlay = !broken && isOverlayVisible.value;
+  if (exitingOverlay) {
+    // 窗口由窄变宽离开浮层模式时禁止把焦点拉回旧开启器，并在本次响应式冲洗完成后复位标记。
+    suppressBreakpointRestore = true;
+  }
   isBroken.value = broken;
+  if (exitingOverlay) {
+    void nextTick(() => {
+      suppressBreakpointRestore = false;
+    });
+  }
   emit('breakpoint', broken);
   if (broken && !collapsed.value) {
     collapsedByResponsive = true;
@@ -299,6 +368,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   mounted = false;
+  clearContentHideWaiters();
   detachMediaQuery();
   unregisterSider?.();
   unregisterSider = null;
@@ -323,6 +393,8 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
   max-width: var(--ex-sider-width);
   min-height: 0;
   overflow: visible;
+  color: var(--ex-color-text-primary);
+  font-family: var(--ex-font-secondary);
   background: var(--ex-color-bg-secondary);
   transition:
     width var(--ex-sider-transition-duration) var(--ex-motion-ease-out),
@@ -332,7 +404,7 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
     transform var(--ex-sider-transition-duration) var(--ex-motion-ease-out);
 
   &--left {
-    order: 0;
+    order: -1;
     border-right: 1px solid var(--ex-color-border-primary);
   }
 
@@ -384,7 +456,7 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
     }
 
     &:focus-visible {
-      outline: 2px solid var(--ex-color-primary);
+      outline: 2px solid var(--ex-color-border-focus);
       outline-offset: -3px;
     }
 
@@ -449,7 +521,7 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
     @include optimized-backdrop-blur(12px);
   }
 
-  &--broken {
+  &--overlay {
     position: fixed;
     top: 0;
     bottom: 0;
@@ -457,11 +529,11 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
     box-shadow: var(--ex-shadow-lg);
   }
 
-  &--broken.ex-sider--left {
+  &--overlay.ex-sider--left {
     left: 0;
   }
 
-  &--broken.ex-sider--right {
+  &--overlay.ex-sider--right {
     right: 0;
   }
 
@@ -503,8 +575,23 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
   }
 
   &:focus-visible {
-    outline: 2px solid var(--ex-color-primary);
+    outline: 2px solid var(--ex-color-border-focus);
     outline-offset: -2px;
+  }
+}
+
+@media (pointer: coarse) {
+  .ex-sider--zero-width .ex-sider__trigger {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ex-sider--zero-width.ex-sider--left .ex-sider__trigger {
+    right: -44px;
+  }
+
+  .ex-sider--zero-width.ex-sider--right .ex-sider__trigger {
+    left: -44px;
   }
 }
 
@@ -523,6 +610,46 @@ defineExpose<ExSiderExposed>({ getElement, toggle });
   .ex-sider__mask {
     transition: none;
     animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .ex-sider {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+
+    &--blur {
+      background: Canvas;
+      backdrop-filter: none;
+    }
+
+    &--neon-border.ex-sider--left,
+    &--neon-border.ex-sider--right {
+      border-color: Highlight;
+      box-shadow: none;
+    }
+
+    &--overlay {
+      box-shadow: none;
+    }
+  }
+
+  .ex-sider__trigger {
+    color: CanvasText;
+    background: Canvas;
+    border-color: CanvasText;
+
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+
+  .ex-sider__mask {
+    forced-color-adjust: none;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: none;
   }
 }
 </style>
