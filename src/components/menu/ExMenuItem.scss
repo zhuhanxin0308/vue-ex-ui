@@ -15,6 +15,11 @@
     content: none;
   }
 
+  > :deep(.ex-tooltip) {
+    display: block;
+    width: 100%;
+  }
+
   &__action {
     box-sizing: border-box;
     display: block;
@@ -101,12 +106,27 @@
     opacity: 0.6;
   }
 
+  &__monogram {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--ex-text-xs);
+    font-weight: var(--ex-font-semibold);
+    line-height: 1;
+    color: currentColor;
+    border: 1px solid var(--ex-color-border-secondary);
+    border-radius: var(--ex-radius-md);
+  }
+
   &--collapsed &__content {
     justify-content: center;
     padding-inline: var(--ex-spacing-2);
   }
 
-  &--collapsed.ex-menu-item--has-icon &__label {
+  &--collapsed &__label {
     position: absolute;
     width: 1px;
     height: 1px;

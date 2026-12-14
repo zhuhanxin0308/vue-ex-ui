@@ -6,6 +6,7 @@ import { resolve } from 'node:path';
 import ExMenu from '../../../src/components/menu/ExMenu.vue';
 import ExMenuItem from '../../../src/components/menu/ExMenuItem.vue';
 import ExSubMenu from '../../../src/components/menu/ExSubMenu.vue';
+import ExSider from '../../../src/components/layout/ExSider.vue';
 import { setLocale } from '../../../src/locale';
 import type { MenuItem, MenuSelectInfo } from '../../../src/components/menu/types';
 
@@ -349,5 +350,97 @@ describe('ExMenu', () => {
     await wrapper.get('.ex-submenu__title').trigger('click');
     expect(wrapper.classes()).toContain('ex-menu--vertical');
     expect(wrapper.get('.ex-submenu').classes()).toContain('ex-submenu--open');
+  });
+
+  it('默认 vertical 模式同样支持 collapsed，且嵌入 ExSider 自动去框并同步收起状态', async () => {
+    const wrapped = mount(ExSider, {
+      props: { defaultCollapsed: false, collapsible: true },
+      slots: {
+        default: () =>
+          h(ExMenu, {
+            items: [{ key: 'home', label: '首页', icon: 'home-line' }],
+          }),
+      },
+    });
+    wrappers.push(wrapped);
+    const menu = wrapped.get('.ex-menu');
+    expect(menu.classes()).toContain('ex-menu--embedded');
+    expect(menu.classes()).toContain('ex-menu--borderless');
+    expect(menu.classes()).not.toContain('ex-menu--collapsed');
+
+    await wrapped.get('.ex-sider__trigger').trigger('click');
+    expect(menu.classes()).toContain('ex-menu--collapsed');
+
+    const explicit = mount(ExSider, {
+      props: { defaultCollapsed: true },
+      slots: {
+        default: () =>
+          h(ExMenu, {
+            collapsed: false,
+            bordered: true,
+            items: [{ key: 'home', label: '首页' }],
+          }),
+      },
+    });
+    wrappers.push(explicit);
+    expect(explicit.get('.ex-menu').classes()).not.toContain('ex-menu--collapsed');
+    expect(explicit.get('.ex-menu').classes()).not.toContain('ex-menu--borderless');
+  });
+
+  it('折叠态叶节点呈现无图标缩略字与 Tooltip 提示，且隐藏搜索框', async () => {
+    const wrapper = mountMenu({
+      attachTo: document.body,
+      props: {
+        collapsed: true,
+        searchable: true,
+        items: [{ key: 'dashboard', label: '控制台' }],
+      },
+    });
+
+    expect(wrapper.classes()).toContain('ex-menu--collapsed');
+    expect(wrapper.find('.ex-menu__search').exists()).toBe(false);
+    expect(wrapper.get('.ex-menu-item__monogram').text()).toBe('控');
+
+    await wrapper.get('.ex-tooltip').trigger('mouseenter');
+    await nextTick();
+    expect(document.querySelector('.ex-tooltip__popper')?.textContent).toContain('控制台');
+  });
+
+  it('折叠态子菜单切换为右向弹出层，不残留内联展开并在弹出层保留子项完整标签', async () => {
+    const wrapper = mountMenu({
+      attachTo: document.body,
+      props: {
+        mode: 'inline',
+        collapsed: true,
+        defaultOpenKeys: ['workspace'],
+        items: [
+          {
+            key: 'workspace',
+            label: '工作台',
+            icon: 'folder-line',
+            children: [
+              {
+                key: 'resources',
+                label: '资源中心',
+                children: [{ key: 'docs', label: '文档' }],
+              },
+            ],
+          },
+        ],
+      },
+    });
+
+    expect(wrapper.find('.ex-submenu__collapse').exists()).toBe(false);
+    expect(document.querySelector('.ex-submenu__list--popup')).not.toBeNull();
+    expect(document.querySelector<HTMLElement>('.ex-dropdown__menu')?.style.display).toBe('none');
+
+    await wrapper.get('.ex-submenu__title').trigger('click');
+    await nextTick();
+    const popup = document.querySelector<HTMLElement>('.ex-dropdown__menu')!;
+    expect(popup.style.display).not.toBe('none');
+    expect(popup.dataset.placement).toBe('right-start');
+    expect(popup.querySelector('.ex-submenu__popup-header')?.textContent?.trim()).toBe('工作台');
+    const nestedChild = popup.querySelector('.ex-submenu')!;
+    expect(nestedChild.classList.contains('ex-submenu--collapsed')).toBe(false);
   });
 });
