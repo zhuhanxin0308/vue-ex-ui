@@ -54,7 +54,7 @@
   height: var(--ex-input-control-height);
   flex: 1 1 auto;
   align-items: center;
-  border: var(--ex-input-border-width, 1px) solid var(--ex-input-border-color);
+  border: 1px solid var(--ex-input-border-color);
   border-radius: var(--ex-radius-none);
   background: var(--ex-input-background);
   @include chamfer(var(--ex-chamfer-sm));
@@ -65,11 +65,7 @@
 
   // 补齐切角输入框在左上与右下 45° 斜切面处的边框描边。
   &::after {
-    @include chamfer-bevel(
-      var(--ex-chamfer-sm),
-      var(--ex-input-border-color),
-      var(--ex-input-border-width, 1px)
-    );
+    @include chamfer-bevel(var(--ex-chamfer-sm), var(--ex-input-border-color), 1px);
   }
 }
 
@@ -184,7 +180,7 @@
   flex: none;
   align-items: center;
   padding: 0 var(--ex-spacing-4);
-  border: var(--ex-input-border-width, 1px) solid var(--ex-input-border-color);
+  border: 1px solid var(--ex-input-border-color);
   border-radius: var(--ex-radius-none);
   background: var(--ex-color-bg-tertiary);
   color: var(--ex-color-text-secondary);
@@ -296,9 +292,64 @@
     filter: drop-shadow(0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
   }
 
+  // 组合前后置保持物理边框 1px 不跳动，用连续内嵌描边统一高亮外圈而不出现台阶或裁切。
   &.ex-input--with-prepend .ex-input__inner,
   &.ex-input--with-append .ex-input__inner {
-    box-shadow: inset 0 0 0 1px var(--ex-color-border-focus);
+    box-shadow:
+      inset 0 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus);
+  }
+
+  &.ex-input--with-prepend:not(.ex-input--with-append) .ex-input__inner {
+    box-shadow:
+      inset 0 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus),
+      inset -1px 0 0 0 var(--ex-color-border-focus);
+  }
+
+  &.ex-input--with-append:not(.ex-input--with-prepend) .ex-input__inner {
+    box-shadow:
+      inset 0 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus),
+      inset 1px 0 0 0 var(--ex-color-border-focus);
+  }
+
+  &.ex-input--with-prepend .ex-input__prepend {
+    box-shadow:
+      inset 1px 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus);
+  }
+
+  &.ex-input--with-append .ex-input__append {
+    box-shadow:
+      inset -1px 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus);
+  }
+
+  &:dir(rtl).ex-input--with-prepend:not(.ex-input--with-append) .ex-input__inner {
+    box-shadow:
+      inset 0 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus),
+      inset 1px 0 0 0 var(--ex-color-border-focus);
+  }
+
+  &:dir(rtl).ex-input--with-append:not(.ex-input--with-prepend) .ex-input__inner {
+    box-shadow:
+      inset 0 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus),
+      inset -1px 0 0 0 var(--ex-color-border-focus);
+  }
+
+  &:dir(rtl).ex-input--with-prepend .ex-input__prepend {
+    box-shadow:
+      inset -1px 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus);
+  }
+
+  &:dir(rtl).ex-input--with-append .ex-input__append {
+    box-shadow:
+      inset 1px 1px 0 0 var(--ex-color-border-focus),
+      inset 0 -1px 0 0 var(--ex-color-border-focus);
   }
 }
 
@@ -349,6 +400,10 @@
     color: var(--ex-color-text-disabled);
   }
 
+  .ex-input__wrapper {
+    opacity: 0.7;
+  }
+
   .ex-input__inner,
   .ex-input__prepend,
   .ex-input__append {
@@ -356,7 +411,6 @@
     background: var(--ex-color-bg-tertiary);
     color: var(--ex-color-text-disabled);
     box-shadow: none;
-    opacity: 0.7;
   }
 }
 
@@ -368,24 +422,39 @@
   .ex-input__inner {
     height: auto;
     min-height: var(--ex-input-control-height);
+    flex-wrap: wrap;
     align-items: flex-start;
   }
 
+  .ex-input__prompt,
+  .ex-input__prefix {
+    padding-block-start: var(--ex-input-padding-y, var(--ex-spacing-3));
+  }
+
   .ex-input__control {
+    width: auto;
     height: auto;
     min-height: var(--ex-input-control-height);
+    flex: 1 1 0%;
     padding-block: var(--ex-input-padding-y, var(--ex-spacing-3));
     line-height: 1.5;
     resize: vertical;
   }
 
-  .ex-input__prefix,
   .ex-input__suffix {
-    padding-block-start: var(--ex-spacing-2);
+    box-sizing: border-box;
+    flex: 0 0 100%;
+    justify-content: flex-end;
+    align-items: center;
+    gap: var(--ex-spacing-2);
+    padding-block: 0 var(--ex-spacing-2);
+    padding-inline: var(--ex-input-control-padding)
+      calc(var(--ex-input-control-padding) + var(--ex-chamfer-sm, 6px));
   }
 
   .ex-input__action {
-    height: var(--ex-input-control-height);
+    width: 24px;
+    height: 24px;
   }
 
   .ex-input__prepend,
@@ -440,6 +509,7 @@
 @media (hover: hover) {
   .ex-input:not(
       .ex-input--disabled,
+      .ex-input--readonly,
       .ex-input--focused,
       .ex-input--success,
       .ex-input--warning,
@@ -532,6 +602,16 @@
 }
 
 @media (forced-colors: active) {
+  .ex-input__inner,
+  .ex-input--with-prepend .ex-input__wrapper,
+  .ex-input--with-append .ex-input__wrapper {
+    clip-path: none;
+
+    &::after {
+      display: none;
+    }
+  }
+
   .ex-input__inner,
   .ex-input__prepend,
   .ex-input__append {

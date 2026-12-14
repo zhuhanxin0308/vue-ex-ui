@@ -1,5 +1,6 @@
 import { createApp, h, nextTick, ref } from 'vue';
 import ExColorPicker from '../../src/components/color-picker/ExColorPicker.vue';
+import ExInput from '../../src/components/input/ExInput.vue';
 import ExRate from '../../src/components/rate/ExRate.vue';
 import ExSlider from '../../src/components/slider/ExSlider.vue';
 import '../../src/styles/index.scss';
@@ -12,6 +13,8 @@ const direction = params.get('direction') === 'vertical' ? 'vertical' : 'horizon
 const sliderValue = ref<number | [number, number]>(range ? [0, 25] : 0);
 const rateValue = ref(0.5);
 const colorValue = ref('#ff0000');
+const inputAddonValue = ref('site');
+const inputTextareaValue = ref('Line 1\nLine 2');
 const confirmations = ref(0);
 const SWATCH_COUNT = 64;
 const predefine = Array.from(
@@ -64,32 +67,66 @@ createApp({
               )
             ),
           ])
-        : scene === 'rate'
-          ? h('section', { id: 'rate-host', dir: params.get('dir') ?? 'ltr' }, [
-              h(ExRate, {
-                modelValue: rateValue.value,
+        : scene === 'input'
+          ? h('section', { style: { display: 'grid', gap: '20px' } }, [
+              h(ExInput, {
+                id: 'input-textarea',
+                type: 'textarea',
+                modelValue: inputTextareaValue.value,
                 'onUpdate:modelValue': value => {
-                  rateValue.value = value;
+                  inputTextareaValue.value = String(value);
                 },
-                allowHalf: true,
-                showScore: true,
+                clearable: true,
+                maxlength: 100,
+                showWordLimit: true,
               }),
-              h(ExRate, { id: 'readonly-rate', modelValue: 0.5, allowHalf: true, readonly: true }),
+              h(ExInput, {
+                id: 'input-addon',
+                modelValue: inputAddonValue.value,
+                'onUpdate:modelValue': value => {
+                  inputAddonValue.value = String(value);
+                },
+                prepend: 'https://',
+                append: '.com',
+              }),
+              h(ExInput, {
+                id: 'input-readonly',
+                modelValue: '只读内容',
+                readonly: true,
+                variant: 'filled',
+              }),
             ])
-          : h('section', [
-              h(ExColorPicker, {
-                modelValue: colorValue.value,
-                'onUpdate:modelValue': value => {
-                  colorValue.value = value;
-                },
-                predefine: params.get('long') === 'false' ? predefine.slice(0, 4) : predefine,
-                showAlpha: true,
-                onChange: () => {
-                  confirmations.value += 1;
-                },
-              }),
-              h('output', { id: 'confirmations' }, String(confirmations.value)),
-            ]),
+          : scene === 'rate'
+            ? h('section', { id: 'rate-host', dir: params.get('dir') ?? 'ltr' }, [
+                h(ExRate, {
+                  modelValue: rateValue.value,
+                  'onUpdate:modelValue': value => {
+                    rateValue.value = value;
+                  },
+                  allowHalf: true,
+                  showScore: true,
+                }),
+                h(ExRate, {
+                  id: 'readonly-rate',
+                  modelValue: 0.5,
+                  allowHalf: true,
+                  readonly: true,
+                }),
+              ])
+            : h('section', [
+                h(ExColorPicker, {
+                  modelValue: colorValue.value,
+                  'onUpdate:modelValue': value => {
+                    colorValue.value = value;
+                  },
+                  predefine: params.get('long') === 'false' ? predefine.slice(0, 4) : predefine,
+                  showAlpha: true,
+                  onChange: () => {
+                    confirmations.value += 1;
+                  },
+                }),
+                h('output', { id: 'confirmations' }, String(confirmations.value)),
+              ]),
     ]),
 }).mount('#app');
 
