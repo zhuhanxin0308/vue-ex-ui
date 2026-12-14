@@ -6,10 +6,10 @@
     role="none"
   >
     <ExDropdown
-      v-if="isHorizontal"
+      v-if="isPopupTrigger"
       :visible="isOpen"
       trigger="hover"
-      :placement="props.popupPlacement"
+      :placement="resolvedPopupPlacement"
       :offset="6"
       @update:visible="handleDropdownVisible"
     >
@@ -37,6 +37,13 @@
               class="ex-submenu__icon"
             >
               <slot name="icon"></slot>
+            </span>
+            <span
+              v-else-if="isCollapsedTop && monogramLabel"
+              class="ex-submenu__monogram"
+              aria-hidden="true"
+            >
+              {{ monogramLabel }}
             </span>
             <span class="ex-submenu__label">
               <slot name="title">{{ props.title }}</slot>
@@ -74,6 +81,13 @@
           data-ex-menu-list
           @keydown="handleListKeydown"
         >
+          <li
+            v-if="isCollapsedTop"
+            class="ex-submenu__popup-header"
+            role="presentation"
+          >
+            <slot name="title">{{ props.title }}</slot>
+          </li>
           <slot></slot>
         </ul>
       </template>
@@ -133,9 +147,9 @@
 
       <div
         class="ex-submenu__collapse"
-        :class="{ 'ex-submenu__collapse--open': isOpen }"
-        :aria-hidden="isOpen ? undefined : 'true'"
-        :inert="isOpen ? undefined : true"
+        :class="{ 'ex-submenu__collapse--open': inlineOpen }"
+        :aria-hidden="inlineOpen ? undefined : 'true'"
+        :inert="inlineOpen ? undefined : true"
       >
         <ul
           :id="submenuId"
@@ -170,10 +184,15 @@ import {
 import ExDropdown from '../dropdown/ExDropdown.vue';
 import { hasRenderableContent } from '../../utils/vnode';
 import { useRenderComputed } from '../../composables/useRenderComputed';
-import { MENU_INJECTION_KEY, MENU_BRANCH_VISIBLE_KEY } from './context';
+import { MENU_BRANCH_VISIBLE_KEY, MENU_INJECTION_KEY, MENU_POPUP_CONTEXT_KEY } from './context';
 import { registerOverlayEscapeBoundary } from '../../composables/overlay-manager';
 import { isComposingKeyboardEvent } from '../../utils/keyboard';
-import { getDirectMenuActions, moveMenuFocus } from './menu-utils';
+import {
+  extractMenuLabelText,
+  getDirectMenuActions,
+  getMenuMonogram,
+  moveMenuFocus,
+} from './menu-utils';
 import type { ExSubMenuEmits, ExSubMenuExposed, ExSubMenuProps, ExSubMenuSlots } from './types';
 
 defineOptions({
@@ -185,29 +204,61 @@ const slots = defineSlots<ExSubMenuSlots>();
 
 const props = withDefaults(defineProps<ExSubMenuProps>(), {
   disabled: false,
-  popupPlacement: 'bottom-start',
+  popupPlacement: undefined,
 });
 const emit = defineEmits<ExSubMenuEmits>();
 const attrs = useAttrs();
 const menuContext = inject(MENU_INJECTION_KEY, null);
 const parentBranch = inject(MENU_BRANCH_VISIBLE_KEY, null);
+const popupContext = inject(MENU_POPUP_CONTEXT_KEY, null);
 const ancestorVisible = computed(() => parentBranch?.value ?? true);
 const subMenuRef = ref<HTMLLIElement | null>(null);
 const titleButtonRef = ref<HTMLButtonElement | null>(null);
 const submenuListRef = ref<HTMLUListElement | null>(null);
 const internalOpen = ref(false);
+const collapsedPopupOpen = ref(false);
 const pendingFocus = ref<'first' | 'last' | null>(null);
 const submenuId = `ex-submenu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
 
-const isHorizontal = computed(() => !parentBranch && menuContext?.mode.value === 'horizontal');
-const isOpen = computed(() =>
-  menuContext ? menuContext.openKeys.value.includes(props.itemKey) : internalOpen.value
+const isHorizontal = computed(
+  () =>
+    !parentBranch && !popupContext?.insidePopup.value && menuContext?.mode.value === 'horizontal'
+);
+const isCollapsedTop = computed(() =>
+  Boolean(!parentBranch && !popupContext?.insidePopup.value && menuContext?.collapsed.value)
+);
+const isPopupTrigger = computed(() => isHorizontal.value || isCollapsedTop.value);
+const resolvedPopupPlacement = computed(
+  () => props.popupPlacement ?? (isCollapsedTop.value ? 'right-start' : 'bottom-start')
+);
+
+watch(isCollapsedTop, () => {
+  collapsedPopupOpen.value = false;
+});
+
+const isOpen = computed(() => {
+  if (isCollapsedTop.value) return collapsedPopupOpen.value;
+  return menuContext ? menuContext.openKeys.value.includes(props.itemKey) : internalOpen.value;
+});
+const inlineOpen = computed(
+  () => isOpen.value && (!menuContext?.collapsed.value || Boolean(popupContext?.insidePopup.value))
 );
 provide(
   MENU_BRANCH_VISIBLE_KEY,
-  computed(() => ancestorVisible.value && isOpen.value && !menuContext?.collapsed.value)
+  computed(() => ancestorVisible.value && (isPopupTrigger.value ? isOpen.value : inlineOpen.value))
 );
+provide(MENU_POPUP_CONTEXT_KEY, {
+  insidePopup: computed(() => isPopupTrigger.value || Boolean(popupContext?.insidePopup.value)),
+  closePopup: () => {
+    if (isPopupTrigger.value) requestOpen(false);
+    else popupContext?.closePopup();
+  },
+});
 const hasIcon = useRenderComputed(() => hasRenderableContent(slots.icon?.()));
+const monogramLabel = computed(() => {
+  const slotText = extractMenuLabelText(slots.title?.()).trim();
+  return getMenuMonogram(slotText || props.title);
+});
 const tabIndex = computed(() =>
   menuContext ? menuContext.getTabIndex(props.itemKey, disabled.value) : disabled.value ? -1 : 0
 );
@@ -216,7 +267,8 @@ const subMenuClasses = computed(() => [
   {
     'ex-submenu--open': isOpen.value,
     'ex-submenu--disabled': props.disabled,
-    'ex-submenu--collapsed': menuContext?.collapsed.value === true,
+    'ex-submenu--collapsed': isCollapsedTop.value,
+    'ex-submenu--popup': isPopupTrigger.value,
     'ex-submenu--has-icon': hasIcon.value,
     'ex-submenu--horizontal': isHorizontal.value,
   },
@@ -256,7 +308,7 @@ onMounted(() => {
   if (subMenuRef.value)
     unregisterEscape = registerOverlayEscapeBoundary(
       subMenuRef.value,
-      () => !isHorizontal.value && isOpen.value && ancestorVisible.value,
+      () => !isPopupTrigger.value && isOpen.value && ancestorVisible.value,
       closeAndRestoreFocus
     );
 });
@@ -284,7 +336,8 @@ const requestOpen = (open: boolean): boolean => {
   if (open && props.disabled) return false;
   if (isOpen.value === open) return false;
 
-  if (menuContext) menuContext.handleOpenChange(props.itemKey, open);
+  if (isCollapsedTop.value) collapsedPopupOpen.value = open;
+  else if (menuContext) menuContext.handleOpenChange(props.itemKey, open);
   else internalOpen.value = open;
   emit('open-change', open);
   return true;
@@ -330,7 +383,7 @@ const closeAndRestoreFocus = (): void => {
 const handleTitleKeydown = (event: KeyboardEvent): void => {
   if (props.disabled || event.defaultPrevented || isComposingKeyboardEvent(event)) return;
 
-  if (isHorizontal.value && (event.key === 'Enter' || event.key === ' ')) {
+  if (isPopupTrigger.value && (event.key === 'Enter' || event.key === ' ')) {
     // 取消按钮的合成点击，Dropdown 同样会尊重 defaultPrevented。
     event.preventDefault();
     if (isOpen.value) closeAndRestoreFocus();

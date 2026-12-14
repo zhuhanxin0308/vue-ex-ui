@@ -15,6 +15,13 @@ export interface MenuContext {
   handleOpenChange: (key: string, open: boolean) => void;
 }
 
+export interface MenuPopupContext {
+  insidePopup: ComputedRef<boolean>;
+  closePopup: () => void;
+}
+
 export const MENU_INJECTION_KEY: InjectionKey<MenuContext> = createSharedInjectionKey('menu');
 export const MENU_BRANCH_VISIBLE_KEY: InjectionKey<Readonly<Ref<boolean>>> =
   createSharedInjectionKey('menu-branch-visible');
+export const MENU_POPUP_CONTEXT_KEY: InjectionKey<MenuPopupContext> =
+  createSharedInjectionKey('menu-popup-context');
