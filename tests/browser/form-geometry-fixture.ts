@@ -127,6 +127,11 @@ createApp({
                 modelValue: 'invalid',
                 errorMessage: '仅错误文案触发错误态',
               }),
+              h(ExInput, {
+                id: 'input-prompt-icon',
+                showPrompt: true,
+                placeholder: '开启终端矢量图标',
+              }),
               h(ExForm, { model: formAriaModel.value }, () =>
                 h(ExFormItem, { label: '表单外层标签', prop: 'field' }, () =>
                   h(ExInput, {

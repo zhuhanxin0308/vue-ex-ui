@@ -12,8 +12,8 @@ const variantFilled = ref('')
 const statusSuccess = ref('')
 const statusWarning = ref('')
 const statusError = ref('')
+const promptIcon = ref('')
 const promptCustom = ref('')
-const promptHidden = ref('')
 const clearable = ref('可清空内容')
 const disabledValue = ref('禁用内容')
 const readonlyValue = ref('只读内容')
@@ -92,21 +92,21 @@ const emailRules = [
 
 ## 终端提示符控制
 
-霓虹输入框默认显示 `>` 提示符。可以通过 `prompt` 修改提示符文本，或通过 `show-prompt` 隐藏提示符；`prefix` 插槽存在时会优先使用插槽内容。
+输入框默认不显示前置提示符或图标。需要命令行/终端提示氛围时，可在 `neon` 变体下设置 `show-prompt` 展示内置 `terminal-line` 终端矢量图标，或继续配合 `prompt` 自定义提示文本；传入 `prefix` 插槽时会优先显示插槽内容。
 
 ::: raw
 
 <div class="vp-raw demo-container">
-  <ex-input v-model="promptCustom" prompt="$" placeholder="自定义提示符" />
-  <ex-input v-model="promptHidden" :show-prompt="false" placeholder="隐藏提示符" />
+  <ex-input v-model="promptIcon" show-prompt placeholder="显示终端图标" />
+  <ex-input v-model="promptCustom" show-prompt prompt="$" placeholder="自定义提示符文本" />
 </div>
 :::
 
 ::: details 查看示例代码
 
 ```vue
-<ex-input v-model="promptCustom" prompt="$" placeholder="自定义提示符" />
-<ex-input v-model="promptHidden" :show-prompt="false" placeholder="隐藏提示符" />
+<ex-input v-model="promptIcon" show-prompt placeholder="显示终端图标" />
+<ex-input v-model="promptCustom" show-prompt prompt="$" placeholder="自定义提示符文本" />
 ```
 
 :::
@@ -256,39 +256,39 @@ const emailRules = [
 
 ## Props
 
-| 参数                  | 类型                                                                    | 默认值     |
-| --------------------- | ----------------------------------------------------------------------- | ---------- |
-| model-value / v-model | string \| number                                                        | —          |
-| v-model 修饰符        | trim \| number \| lazy                                                  | —          |
-| id                    | string                                                                  | 自动生成   |
-| type                  | text \| password \| email \| number \| tel \| url \| search \| textarea | text       |
-| size                  | small \| medium \| large                                                | medium     |
-| variant               | neon \| ghost \| filled                                                 | neon       |
-| status                | default \| success \| warning \| error                                  | default    |
-| prompt                | string                                                                  | >          |
-| show-prompt           | boolean                                                                 | true       |
-| placeholder           | string                                                                  | —          |
-| disabled              | boolean                                                                 | false      |
-| readonly              | boolean                                                                 | false      |
-| clearable             | boolean                                                                 | false      |
-| show-password         | boolean                                                                 | false      |
-| minlength             | number                                                                  | —          |
-| maxlength             | number                                                                  | —          |
-| show-word-limit       | boolean                                                                 | false      |
-| prepend               | string                                                                  | —          |
-| append                | string                                                                  | —          |
-| autofocus             | boolean                                                                 | false      |
-| autocomplete          | string                                                                  | 浏览器默认 |
-| label                 | string                                                                  | —          |
-| required              | boolean                                                                 | false      |
-| help-text             | string                                                                  | —          |
-| error-message         | string                                                                  | —          |
-| rules                 | ValidationRule[]                                                        | —          |
-| validate-trigger      | input \| change \| blur \| manual \| Array                              | blur       |
-| rows                  | number                                                                  | 3          |
-| autosize              | boolean \| { minRows?: number; maxRows?: number }                       | false      |
-| formatter             | (value: string) => string                                               | —          |
-| parser                | (value: string) => string                                               | —          |
+| 参数                  | 类型                                                                    | 默认值                                                  |
+| --------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+| model-value / v-model | string \| number                                                        | —                                                       |
+| v-model 修饰符        | trim \| number \| lazy                                                  | —                                                       |
+| id                    | string                                                                  | 自动生成                                                |
+| type                  | text \| password \| email \| number \| tel \| url \| search \| textarea | text                                                    |
+| size                  | small \| medium \| large                                                | medium                                                  |
+| variant               | neon \| ghost \| filled                                                 | neon                                                    |
+| status                | default \| success \| warning \| error                                  | default                                                 |
+| prompt                | string                                                                  | —（未传时配合 `show-prompt` 显示 `terminal-line` 图标） |
+| show-prompt           | boolean                                                                 | false                                                   |
+| placeholder           | string                                                                  | —                                                       |
+| disabled              | boolean                                                                 | false                                                   |
+| readonly              | boolean                                                                 | false                                                   |
+| clearable             | boolean                                                                 | false                                                   |
+| show-password         | boolean                                                                 | false                                                   |
+| minlength             | number                                                                  | —                                                       |
+| maxlength             | number                                                                  | —                                                       |
+| show-word-limit       | boolean                                                                 | false                                                   |
+| prepend               | string                                                                  | —                                                       |
+| append                | string                                                                  | —                                                       |
+| autofocus             | boolean                                                                 | false                                                   |
+| autocomplete          | string                                                                  | 浏览器默认                                              |
+| label                 | string                                                                  | —                                                       |
+| required              | boolean                                                                 | false                                                   |
+| help-text             | string                                                                  | —                                                       |
+| error-message         | string                                                                  | —                                                       |
+| rules                 | ValidationRule[]                                                        | —                                                       |
+| validate-trigger      | input \| change \| blur \| manual \| Array                              | blur                                                    |
+| rows                  | number                                                                  | 3                                                       |
+| autosize              | boolean \| { minRows?: number; maxRows?: number }                       | false                                                   |
+| formatter             | (value: string) => string                                               | —                                                       |
+| parser                | (value: string) => string                                               | —                                                       |
 
 <code>class</code> 和 <code>style</code> 应用于组件根节点；其余未声明的原生属性与监听器转发到真实的 <code>input</code> 或 <code>textarea</code>。
 

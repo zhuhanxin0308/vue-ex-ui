@@ -153,6 +153,9 @@ const iconDefinitions = {
   'node-tree': s(
     '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M12 12H6v4M12 12h6v4"/>'
   ),
+  'terminal-line': s(
+    '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4"/>'
+  ),
 
   // ---- 常用场景图标（演示中常用，避免依赖外部 iconify CDN）----
   'dashboard-line': s(

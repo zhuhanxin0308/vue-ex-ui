@@ -34,7 +34,13 @@
           class="ex-input__prompt"
           aria-hidden="true"
         >
-          {{ prompt }}
+          <template v-if="hasCustomPrompt">{{ prompt }}</template>
+          <ExIcon
+            v-else
+            icon="terminal-line"
+            :size="16"
+            aria-hidden="true"
+          />
         </span>
 
         <div
@@ -270,8 +276,8 @@ const props = withDefaults(defineProps<ExInputProps>(), {
   size: undefined,
   status: 'default',
   variant: 'neon',
-  prompt: '>',
-  showPrompt: true,
+  prompt: undefined,
+  showPrompt: false,
   disabled: false,
   readonly: false,
   clearable: false,
@@ -338,12 +344,16 @@ const hasHelpSlot = useRenderComputed(() => hasRenderableContent(slots.help?.({}
 const hasErrorSlot = useRenderComputed(() => hasRenderableContent(slots.error?.({})));
 
 const hasLabel = computed(() => Boolean(props.label) || hasLabelSlot.value);
+const hasCustomPrompt = computed(() => props.prompt !== undefined);
+const hasEffectivePrompt = computed(() =>
+  props.prompt === undefined ? true : props.prompt.length > 0
+);
 const shouldShowPrompt = computed(
   () =>
     !isTextarea.value &&
     props.variant === 'neon' &&
     props.showPrompt &&
-    props.prompt.length > 0 &&
+    hasEffectivePrompt.value &&
     !hasPrefix.value
 );
 const hasPrepend = computed(() => Boolean(props.prepend) || hasPrependSlot.value);

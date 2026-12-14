@@ -275,6 +275,7 @@ test('输入框格式化中途键入不倒退光标、maxlength 按原始值计�
   const fmtControl = page.locator('#input-formatter');
   await fmtControl.click();
   const fmtRoot = fmtControl.locator('xpath=ancestor::div[contains(@class,"ex-input")]').first();
+  await expect(fmtRoot.locator('.ex-input__prompt')).toHaveCount(0);
   await expect(fmtRoot.locator('.ex-input__wrapper')).toHaveCSS('outline-style', 'none');
   const fmtInnerShadow = await fmtRoot
     .locator('.ex-input__inner')
@@ -284,6 +285,12 @@ test('输入框格式化中途键入不倒退光标、maxlength 按原始值计�
   await page.keyboard.type('98');
   await expect(fmtControl).toHaveValue('129,834,567');
   expect(await fmtControl.evaluate(el => (el as HTMLInputElement).selectionStart)).toBe(5);
+
+  const promptIconRoot = page
+    .locator('#input-prompt-icon')
+    .locator('xpath=ancestor::div[contains(@class,"ex-input")]')
+    .first();
+  await expect(promptIconRoot.locator('.ex-input__prompt svg')).toHaveCount(1);
 
   const fmtLimitControl = page.locator('#input-fmt-limit');
   const fmtLimitRoot = fmtLimitControl
