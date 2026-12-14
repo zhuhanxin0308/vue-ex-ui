@@ -949,4 +949,59 @@ describe('ExInput', () => {
     expect(stylesheet).toContain('.ex-input--readonly,');
     expect(stylesheet).toMatch(/@media \(forced-colors: active\)\s*\{[\s\S]*?clip-path:\s*none;/);
   });
+
+  it('在 FormItem 内显式传入 aria-label 时不被 aria-labelledby 覆盖', () => {
+    const inputWrapper = mountInput({
+      attrs: {
+        'aria-label': '显式输入标签',
+      },
+      global: {
+        provide: {
+          [FORM_ITEM_INJECTION_KEY as symbol]: {
+            labelId: ref('form-item-label-id'),
+            describedBy: ref(undefined),
+            onFieldBlur: vi.fn(),
+            onFieldChange: vi.fn(),
+          },
+        },
+      },
+    });
+    const input = inputWrapper.get('input');
+    expect(input.attributes('aria-label')).toBe('显式输入标签');
+    expect(input.attributes('aria-labelledby')).toBeUndefined();
+  });
+
+  it('单独传入 errorMessage 或 #error 插槽即自动进入 error 状态，status=success 不吞掉 helpText', async () => {
+    const msgWrapper = mountInput({
+      props: {
+        errorMessage: '用户名已存在',
+      },
+    });
+    expect(msgWrapper.get('.ex-input').classes()).toContain('ex-input--error');
+    expect(msgWrapper.get('input').attributes('aria-invalid')).toBe('true');
+    expect(msgWrapper.get('.ex-input__message').attributes('role')).toBe('alert');
+    expect(msgWrapper.get('.ex-input__error').text()).toContain('用户名已存在');
+
+    const slotWrapper = mount(ExInput, {
+      slots: {
+        error: '<span>插槽错误信息</span>',
+      },
+      attachTo: document.body,
+    });
+    expect(slotWrapper.get('.ex-input').classes()).toContain('ex-input--error');
+    expect(slotWrapper.get('.ex-input__error').text()).toContain('插槽错误信息');
+    slotWrapper.unmount();
+
+    const successHelpWrapper = mount(ExInput, {
+      props: {
+        status: 'success',
+        helpText: '密码强度：高',
+      },
+      attachTo: document.body,
+    });
+    expect(successHelpWrapper.get('.ex-input').classes()).toContain('ex-input--success');
+    expect(successHelpWrapper.get('.ex-input__help-text').text()).toBe('密码强度：高');
+    expect(successHelpWrapper.find('.ex-input__success-text').exists()).toBe(false);
+    successHelpWrapper.unmount();
+  });
 });

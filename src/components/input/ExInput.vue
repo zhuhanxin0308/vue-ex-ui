@@ -379,9 +379,13 @@ const inheritedStatus = computed(() => {
   const status = formItem?.status?.value;
   return status === 'success' || status === 'warning' || status === 'error' ? status : undefined;
 });
+const hasExplicitErrorContent = computed(
+  () => Boolean(props.errorMessage?.trim()) || hasErrorSlot.value
+);
 const actualStatus = computed(() => {
   if (validationError.value !== null) return 'error';
   if (props.status !== 'default') return props.status;
+  if (hasExplicitErrorContent.value) return 'error';
   return inheritedStatus.value ?? 'default';
 });
 const actualErrorMessage = computed(
@@ -391,10 +395,10 @@ const showErrorMessage = computed(
   () =>
     actualStatus.value === 'error' && (actualErrorMessage.value.length > 0 || hasErrorSlot.value)
 );
-const showSuccessMessage = computed(
-  () => actualStatus.value === 'success' && props.status === 'success'
-);
 const showHelpMessage = computed(() => Boolean(props.helpText) || hasHelpSlot.value);
+const showSuccessMessage = computed(
+  () => actualStatus.value === 'success' && props.status === 'success' && !showHelpMessage.value
+);
 const showMessage = computed(
   () => showErrorMessage.value || showSuccessMessage.value || showHelpMessage.value
 );
@@ -409,6 +413,10 @@ const messageAriaLive = computed(() => {
   return undefined;
 });
 
+const externalAriaLabel = computed(() => {
+  const value = attrs['aria-label'];
+  return typeof value === 'string' && value.trim().length > 0 ? value : undefined;
+});
 const externalAriaLabelledby = computed(() => {
   const value = attrs['aria-labelledby'];
   return typeof value === 'string' ? value : undefined;
@@ -432,7 +440,7 @@ const externalAriaInvalid = computed<AriaAttributes['aria-invalid']>(() => {
 const controlAriaLabelledby = computed(() =>
   mergeAriaTokens(
     externalAriaLabelledby.value,
-    !hasLabel.value ? formItem?.labelId?.value : undefined
+    !hasLabel.value && !externalAriaLabel.value ? formItem?.labelId?.value : undefined
   )
 );
 const controlAriaDescribedby = computed(() =>
