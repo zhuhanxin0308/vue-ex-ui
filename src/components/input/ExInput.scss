@@ -6,6 +6,7 @@
   --ex-input-control-font-size: var(--ex-text-base);
   --ex-input-action-width: var(--ex-input-action-width-md, 36px);
   --ex-input-border-color: var(--ex-color-border-control);
+  --ex-input-physical-border-width: 1px;
   --ex-input-background: var(--ex-color-bg-secondary);
 
   box-sizing: border-box;
@@ -54,18 +55,24 @@
   height: var(--ex-input-control-height);
   flex: 1 1 auto;
   align-items: center;
-  border: 1px solid var(--ex-input-border-color);
+  border: var(--ex-input-physical-border-width, 1px) solid var(--ex-input-border-color);
   border-radius: var(--ex-radius-none);
   background: var(--ex-input-background);
   @include chamfer(var(--ex-chamfer-sm));
   transition:
     border-color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
     background-color var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
+    box-shadow var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out),
     filter var(--ex-motion-duration-fast) var(--ex-motion-ease-in-out);
 
-  // 补齐切角输入框在左上与右下 45° 斜切面处的边框描边。
+  // 补齐切角输入框在左上与右下 45° 斜切面处的边框描边；inset 始终对齐物理外框，斜边宽度跟随聚焦态变量同步加粗。
   &::after {
-    @include chamfer-bevel(var(--ex-chamfer-sm), var(--ex-input-border-color), 1px);
+    @include chamfer-bevel(
+      var(--ex-chamfer-sm),
+      var(--ex-input-border-color),
+      var(--ex-input-border-width, 1px)
+    );
+    inset: calc(-1 * var(--ex-input-physical-border-width, 1px));
   }
 }
 
@@ -180,7 +187,7 @@
   flex: none;
   align-items: center;
   padding: 0 var(--ex-spacing-4);
-  border: 1px solid var(--ex-input-border-color);
+  border: var(--ex-input-physical-border-width, 1px) solid var(--ex-input-border-color);
   border-radius: var(--ex-radius-none);
   background: var(--ex-color-bg-tertiary);
   color: var(--ex-color-text-secondary);
@@ -285,10 +292,13 @@
     border-color: var(--ex-color-primary);
   }
 
-  // 外层未裁切容器承载聚焦外框与投影，确保默认 neon 变体也具备明确可见的焦点指示（WCAG 2.4.7）。
+  // 仅高亮并向内贴合加粗切角主框与柔光，避免外层直角 outline 与内层切角框叠成两层边框。
+  &:not(.ex-input--with-prepend):not(.ex-input--with-append) .ex-input__inner {
+    box-shadow: inset 0 0 0 1px var(--ex-input-border-color);
+  }
+
   &:not(.ex-input--with-prepend):not(.ex-input--with-append) .ex-input__wrapper {
-    outline: var(--ex-input-focus-ring-width, 2px) solid var(--ex-color-border-focus);
-    outline-offset: 2px;
+    outline: none;
     filter: drop-shadow(0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-30)));
   }
 
@@ -589,6 +599,10 @@
 }
 
 @media (prefers-contrast: more), (forced-colors: active) {
+  .ex-input {
+    --ex-input-physical-border-width: 2px;
+  }
+
   .ex-input__inner,
   .ex-input__prepend,
   .ex-input__append {
@@ -619,5 +633,10 @@
     background: Canvas;
     color: CanvasText;
     filter: none;
+  }
+
+  .ex-input--focused .ex-input__wrapper {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }

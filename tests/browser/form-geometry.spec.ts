@@ -274,6 +274,12 @@ test('输入框格式化中途键入不倒退光标、maxlength 按原始值计�
 
   const fmtControl = page.locator('#input-formatter');
   await fmtControl.click();
+  const fmtRoot = fmtControl.locator('xpath=ancestor::div[contains(@class,"ex-input")]').first();
+  await expect(fmtRoot.locator('.ex-input__wrapper')).toHaveCSS('outline-style', 'none');
+  const fmtInnerShadow = await fmtRoot
+    .locator('.ex-input__inner')
+    .evaluate(el => getComputedStyle(el).boxShadow);
+  expect(fmtInnerShadow).not.toBe('none');
   await fmtControl.evaluate(el => (el as HTMLInputElement).setSelectionRange(3, 3));
   await page.keyboard.type('98');
   await expect(fmtControl).toHaveValue('129,834,567');
