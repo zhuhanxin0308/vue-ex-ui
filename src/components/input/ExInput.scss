@@ -76,13 +76,18 @@
   }
 }
 
-// Neon 输入框默认采用终端提示符，显示逻辑由组件根据 prompt/show-prompt 控制。
+// Neon 输入框按需开启前置终端提示时，对齐 prefix 的左间距并在未自定义文本时渲染矢量终端图标。
 .ex-input__prompt {
+  display: inline-flex;
   flex: none;
-  margin-inline-start: var(--ex-spacing-3);
+  align-items: center;
+  justify-content: center;
+  padding-inline-start: var(--ex-input-control-padding);
   color: var(--ex-color-primary);
   font-family: var(--ex-font-mono);
+  font-size: var(--ex-input-control-font-size);
   font-weight: var(--ex-font-bold);
+  line-height: 1;
   text-shadow: 0 0 6px var(--ex-glow-color, var(--ex-color-primary-alpha-30));
 }
 
@@ -405,9 +410,11 @@
   --ex-input-border-color: var(--ex-color-border-secondary);
 
   .ex-input__label,
+  .ex-input__prompt,
   .ex-input__prefix,
   .ex-input__suffix {
     color: var(--ex-color-text-disabled);
+    text-shadow: none;
   }
 
   .ex-input__wrapper {

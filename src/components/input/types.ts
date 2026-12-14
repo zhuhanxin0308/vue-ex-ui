@@ -31,9 +31,9 @@ export interface ExInputProps {
   size?: InputSize;
   status?: InputStatus;
   variant?: InputVariant;
-  /** neon 变体的终端提示符文本。 */
+  /** neon 变体在开启 showPrompt 时的自定义提示符文本；未传入时默认使用 terminal-line 矢量图标。 */
   prompt?: string;
-  /** 是否显示 neon 变体的终端提示符；存在 prefix 插槽时不重复显示。 */
+  /** 是否在 neon 变体中显示前置终端图标或自定义提示符，默认 false；存在 prefix 插槽时不重复显示。 */
   showPrompt?: boolean;
   /** 支持字符串或数字初值；未使用 number 修饰符时编辑模型仍返回字符串。 */
   modelValue?: InputModelValue;

@@ -52,7 +52,7 @@ describe('ExInput', () => {
     );
     expect(inputWrapper.attributes('style')).toContain('max-width: 20rem');
     expect(inputWrapper.get('input').attributes('type')).toBe('text');
-    expect(inputWrapper.get('.ex-input__prompt').text()).toBe('>');
+    expect(inputWrapper.find('.ex-input__prompt').exists()).toBe(false);
   });
 
   it('把原生输入属性和事件转发给真实控件，而不是错误地落到外层容器', async () => {
@@ -400,25 +400,40 @@ describe('ExInput', () => {
     );
   });
 
-  it('支持控制终端提示符的内容与显隐，并由 prefix 插槽优先', async () => {
+  it('默认隐藏前置提示，开启 showPrompt 后渲染矢量 terminal-line 图标并支持自定义文本与 prefix 优先', async () => {
+    const defaultWrapper = mountInput();
+    expect(defaultWrapper.find('.ex-input__prompt').exists()).toBe(false);
+
+    const iconPromptWrapper = mountInput({
+      props: {
+        showPrompt: true,
+      },
+    });
+    expect(iconPromptWrapper.find('.ex-input__prompt svg').exists()).toBe(true);
+
     const inputWrapper = mountInput({
       props: {
+        showPrompt: true,
         prompt: '$',
       },
     });
 
     expect(inputWrapper.get('.ex-input__prompt').text()).toBe('$');
+    expect(inputWrapper.find('.ex-input__prompt svg').exists()).toBe(false);
 
     await inputWrapper.setProps({ showPrompt: false });
     expect(inputWrapper.find('.ex-input__prompt').exists()).toBe(false);
 
-    const emptyPromptWrapper = mountInput({ props: { prompt: '' } });
+    const emptyPromptWrapper = mountInput({ props: { showPrompt: true, prompt: '' } });
     expect(emptyPromptWrapper.find('.ex-input__prompt').exists()).toBe(false);
 
-    const ghostWrapper = mountInput({ props: { prompt: '$', variant: 'ghost' } });
+    const ghostWrapper = mountInput({ props: { showPrompt: true, prompt: '$', variant: 'ghost' } });
     expect(ghostWrapper.find('.ex-input__prompt').exists()).toBe(false);
 
     const prefixWrapper = mountInput({
+      props: {
+        showPrompt: true,
+      },
       slots: {
         prefix: '<span class="custom-prefix">$</span>',
       },

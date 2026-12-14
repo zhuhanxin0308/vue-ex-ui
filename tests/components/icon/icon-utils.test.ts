@@ -40,9 +40,11 @@ describe('icon utilities', () => {
   it('内置注册表不可变且只识别自身注册键', () => {
     expect(Object.isFrozen(ICONS)).toBe(true);
     expect(isBuiltinIcon('search-line')).toBe(true);
+    expect(isBuiltinIcon('terminal-line')).toBe(true);
     expect(isBuiltinIcon('toString')).toBe(false);
     expect(isBuiltinIcon('__proto__')).toBe(false);
     expect(getBuiltinIcon('search-line')).toContain('<circle');
+    expect(getBuiltinIcon('terminal-line')).toContain('<rect');
     expect(getBuiltinIcon('toString')).toBe('');
     expect(getBuiltinIcon('missing-icon')).toBe('');
   });
