@@ -67,6 +67,7 @@
     flex: none;
     align-items: center;
     justify-content: center;
+    color: currentColor;
   }
 
   &__icon :deep(.ex-icon),
@@ -119,11 +120,18 @@
     transition-delay: 0s;
   }
 
-  &__list {
+  &__collapse-inner {
     min-height: 0;
-    margin: 0;
-    padding: 0 0 0 var(--ex-spacing-5);
     overflow: hidden;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ex-spacing-1);
+    margin: 0;
+    padding-block: 4px;
+    padding-inline: var(--ex-spacing-5) 4px;
     list-style: none;
 
     // 子菜单列表同样需要隔离 .ex-app 的页面级蓝色圆点装饰。
@@ -149,13 +157,18 @@
     list-style: none;
   }
 
-  &__title.is-open {
-    color: var(--ex-color-primary);
+  &__title.is-open,
+  &__title.is-active-child {
+    color: var(--ex-color-primary-hover);
     background: var(--ex-color-primary-alpha-10);
   }
 
+  &__arrow.is-active-child {
+    color: var(--ex-color-primary-hover);
+  }
+
   &__arrow.is-open {
-    color: var(--ex-color-primary);
+    color: var(--ex-color-primary-hover);
     transform: translateY(-50%) rotate(180deg);
   }
 
@@ -222,6 +235,12 @@
     color: var(--ex-color-text-primary);
     background: var(--ex-color-bg-hover);
   }
+
+  .ex-submenu__title.is-open:not(:disabled):hover,
+  .ex-submenu__title.is-active-child:not(:disabled):hover {
+    color: var(--ex-color-primary-hover);
+    background: var(--ex-color-primary-alpha-15);
+  }
 }
 
 @include desktop-first(md) {
@@ -240,7 +259,8 @@
 }
 
 @media (forced-colors: active) {
-  .ex-submenu__title.is-open {
+  .ex-submenu__title.is-open,
+  .ex-submenu__title.is-active-child {
     color: HighlightText;
     background: Highlight;
   }

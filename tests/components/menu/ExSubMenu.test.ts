@@ -371,4 +371,67 @@ describe('ExSubMenu', () => {
     expect(wrapper.attributes('data-track-id')).toBe('group');
     expect(wrapper.get('.ex-submenu__title').attributes('aria-label')).toBe('更多选项');
   });
+
+  it('后代激活态同步点亮各级祖先标题且样式隔离 focus 裁切与 RTL 物理缩进', async () => {
+    const wrapper = track(
+      mount(ExMenu, {
+        props: {
+          mode: 'inline',
+          defaultActiveKey: 'leaf',
+          items: [
+            {
+              key: 'root',
+              label: '根组',
+              children: [
+                {
+                  key: 'child',
+                  label: '子组',
+                  children: [{ key: 'leaf', label: '叶子' }],
+                },
+                { key: 'other', label: '其他' },
+              ],
+            },
+          ],
+        },
+      })
+    );
+
+    const titles = wrapper.findAll('.ex-submenu__title');
+    expect(titles[0].classes()).toContain('is-active-child');
+    expect(titles[1].classes()).toContain('is-active-child');
+
+    await wrapper.get('[data-menu-key="other"]').trigger('click');
+    await nextTick();
+    expect(titles[0].classes()).toContain('is-active-child');
+    expect(titles[1].classes()).not.toContain('is-active-child');
+
+    const slotMenu = track(
+      mount(ExMenu, {
+        props: { defaultActiveKey: 'slot-leaf' },
+        slots: {
+          default: () =>
+            h(ExSubMenu, { itemKey: 'slot-group', title: '插槽分组' }, () =>
+              h(ExMenuItem, { itemKey: 'slot-leaf' }, () => '插槽子项')
+            ),
+        },
+      })
+    );
+    await nextTick();
+    expect(slotMenu.get('.ex-submenu__title').classes()).toContain('is-active-child');
+
+    const subMenuScss = readFileSync(
+      resolve(process.cwd(), 'src/components/menu/ExSubMenu.scss'),
+      'utf8'
+    );
+    const itemScss = readFileSync(
+      resolve(process.cwd(), 'src/components/menu/ExMenuItem.scss'),
+      'utf8'
+    );
+    expect(subMenuScss).toContain('&__collapse-inner');
+    expect(subMenuScss).toContain('padding-inline: var(--ex-spacing-5) 4px;');
+    expect(subMenuScss).not.toContain('padding: 0 0 0 var(--ex-spacing-5);');
+    expect(subMenuScss).toContain('.ex-submenu__title.is-open:not(:disabled):hover');
+    expect(subMenuScss).toContain('var(--ex-color-primary-hover)');
+    expect(itemScss).toContain('border-start-end-radius: var(--ex-radius-full);');
+  });
 });

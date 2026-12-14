@@ -69,6 +69,32 @@ export function validateMenuItems(value: unknown): MenuItem[] {
   return value as MenuItem[];
 }
 
+/** 沿数据树向上收集目标键的全部祖先 key，供祖先激活指示与搜索自动展开复用。 */
+export function findMenuAncestorKeys(
+  items: MenuItem[],
+  targetKeys: string | ReadonlySet<string>
+): Set<string> {
+  const targets = typeof targetKeys === 'string' ? new Set([targetKeys]) : targetKeys;
+  const result = new Set<string>();
+  if (targets.size === 0) return result;
+
+  const visit = (nodes: MenuItem[], chain: string[]): void => {
+    for (const item of nodes) {
+      if (targets.has(item.key)) {
+        for (const ancestorKey of chain) result.add(ancestorKey);
+      }
+      if (item.children?.length) {
+        chain.push(item.key);
+        visit(item.children, chain);
+        chain.pop();
+      }
+    }
+  };
+
+  visit(items, []);
+  return result;
+}
+
 export function buildMenuItemMap(items: MenuItem[]): Map<string, MenuItem> {
   const result = new Map<string, MenuItem>();
   const visit = (nodes: MenuItem[]): void => {

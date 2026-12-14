@@ -57,6 +57,7 @@ import ExMenuNode from './ExMenuNode.vue';
 import {
   buildMenuItemMap,
   filterMenuItems,
+  findMenuAncestorKeys,
   normalizeMenuKeys,
   normalizeMenuMode,
   validateMenuItems,
@@ -119,6 +120,9 @@ const openKeys = computed(() => normalizeMenuKeys(openState.value.value));
 
 const validatedItems = computed(() => validateMenuItems(props.items));
 const itemMap = computed(() => buildMenuItemMap(validatedItems.value));
+const activeAncestorKeys = computed<ReadonlySet<string>>(() =>
+  activeKey.value ? findMenuAncestorKeys(validatedItems.value, activeKey.value) : new Set()
+);
 const displayItems = computed(() =>
   props.searchable ? filterMenuItems(validatedItems.value, searchQuery.value) : validatedItems.value
 );
@@ -229,6 +233,7 @@ provide(MENU_INJECTION_KEY, {
   mode: normalizedMode,
   collapsed: isCollapsed,
   activeKey,
+  activeAncestorKeys,
   openKeys,
   tabStopKey,
   registerFocusable,
