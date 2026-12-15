@@ -543,4 +543,33 @@ describe('ExSubMenu', () => {
     await nextTick();
     expect(title.attributes('aria-expanded')).toBe('false');
   });
+
+  it('手风琴模式下通过 ArrowRight 展开另一同级子菜单会收起旧兄弟并聚焦新首项', async () => {
+    const wrapper = track(
+      mount(ExMenu, {
+        attachTo: document.body,
+        props: {
+          mode: 'inline',
+          accordion: true,
+          defaultOpenKeys: ['first'],
+          items: [
+            { key: 'first', label: '第一组', children: [{ key: 'f1', label: '首项一' }] },
+            { key: 'second', label: '第二组', children: [{ key: 's1', label: '首项二' }] },
+          ],
+        },
+      })
+    );
+
+    const firstTitle = wrapper.get('[data-menu-key="first"]');
+    const secondTitle = wrapper.get('[data-menu-key="second"]');
+    expect(firstTitle.attributes('aria-expanded')).toBe('true');
+
+    (secondTitle.element as HTMLElement).focus();
+    await secondTitle.trigger('keydown', { key: 'ArrowRight' });
+    await nextTick();
+
+    expect(firstTitle.attributes('aria-expanded')).toBe('false');
+    expect(secondTitle.attributes('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(wrapper.get('[data-menu-key="s1"]').element);
+  });
 });

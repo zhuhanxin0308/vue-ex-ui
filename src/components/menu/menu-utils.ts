@@ -122,6 +122,84 @@ export function buildMenuItemMap(items: MenuItem[]): Map<string, MenuItem> {
   return result;
 }
 
+/**
+ * 构建数据驱动菜单中每个子菜单到最近祖先子菜单的父级映射（顶层为 null）。
+ * group 仅承担视觉分组职责，不作为可折叠父级参与层级计算。
+ */
+export function buildMenuSubMenuParentMap(items: MenuItem[]): Map<string, string | null> {
+  const result = new Map<string, string | null>();
+  const visit = (nodes: MenuItem[], parentSubMenuKey: string | null): void => {
+    for (const item of nodes) {
+      if (item.type === 'divider') continue;
+      if (item.type === 'group') {
+        if (item.children?.length) visit(item.children, parentSubMenuKey);
+        continue;
+      }
+      if (item.children?.length) {
+        result.set(item.key, parentSubMenuKey);
+        visit(item.children, item.key);
+      }
+    }
+  };
+  visit(items, null);
+  return result;
+}
+
+/**
+ * 手风琴模式下收敛展开键：按父层级仅保留唯一展开分支，并级联清理失活兄弟的子树键。
+ * 传入 preferredKey 时优先保留其所在整条祖先路径；未注册节点按原样保留以避免过早误裁。
+ */
+export function normalizeAccordionKeys(
+  keys: readonly string[],
+  parentMap: ReadonlyMap<string, string | null>,
+  preferredKey?: string
+): string[] {
+  const normalized = normalizeMenuKeys(keys);
+  if (normalized.length <= 1) return normalized;
+
+  const buildChain = (targetKey: string): Array<{ parent: string | null; key: string }> | null => {
+    if (!parentMap.has(targetKey)) return null;
+    const steps: Array<{ parent: string | null; key: string }> = [];
+    const visited = new Set<string>();
+    let current: string | null = targetKey;
+    while (current && !visited.has(current)) {
+      if (!parentMap.has(current)) break;
+      visited.add(current);
+      const parent: string | null = parentMap.get(current) ?? null;
+      steps.push({ parent, key: current });
+      current = parent;
+    }
+    if (current && visited.has(current)) {
+      return [{ parent: null, key: targetKey }];
+    }
+    return steps.reverse();
+  };
+
+  const chosenByParent = new Map<string | null, string>();
+  if (preferredKey) {
+    const preferredChain = buildChain(preferredKey);
+    if (preferredChain) {
+      for (const step of preferredChain) {
+        chosenByParent.set(step.parent, step.key);
+      }
+    }
+  }
+
+  return normalized.filter(key => {
+    const chain = buildChain(key);
+    if (!chain) return true;
+    for (const step of chain) {
+      if (chosenByParent.has(step.parent) && chosenByParent.get(step.parent) !== step.key) {
+        return false;
+      }
+    }
+    for (const step of chain) {
+      chosenByParent.set(step.parent, step.key);
+    }
+    return true;
+  });
+}
+
 /** 搜索命中后保留完整节点，后代命中时只保留对应祖先链。 */
 export function filterMenuItems(items: MenuItem[], query: string): MenuItem[] {
   const normalizedQuery = query.trim().toLocaleLowerCase();

@@ -140,6 +140,42 @@ test('侧栏与内嵌菜单无横向溢出、展开子菜单双主题可见且�
   await expect(page.getByRole('tooltip')).toHaveText('概览');
 });
 
+test('侧栏手风琴菜单仅保持同级唯一展开并保留祖先链路，点击叶节点不误展开兄弟', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, 'sidebar-accordion');
+
+  const workspace = page.locator('[data-menu-key="workspace"]');
+  const resources = page.locator('[data-menu-key="resources"]');
+  const settings = page.locator('[data-menu-key="settings"]');
+  const customers = page.locator('[data-menu-key="customers"]');
+
+  await expect(workspace).toHaveAttribute('aria-expanded', 'true');
+  await expect(customers).toHaveAttribute('aria-expanded', 'false');
+
+  // 展开二级子菜单应保留一级祖先 workspace，并互斥同级 settings
+  await resources.click();
+  await expect(workspace).toHaveAttribute('aria-expanded', 'true');
+  await expect(resources).toHaveAttribute('aria-expanded', 'true');
+  await settings.click();
+  await expect(workspace).toHaveAttribute('aria-expanded', 'true');
+  await expect(resources).toHaveAttribute('aria-expanded', 'false');
+  await expect(settings).toHaveAttribute('aria-expanded', 'true');
+
+  // 切换到同级顶层菜单 customers 应自动折叠 workspace 及其已展开后代
+  await customers.click();
+  await expect(customers).toHaveAttribute('aria-expanded', 'true');
+  await expect(workspace).toHaveAttribute('aria-expanded', 'false');
+  await expect(settings).toHaveAttribute('aria-expanded', 'false');
+
+  // 手动收起后点击无子菜单节点，所有同级子菜单仍保持折叠（高度为 0）
+  await customers.click();
+  await expect(customers).toHaveAttribute('aria-expanded', 'false');
+  await page.locator('[data-menu-key="overview"]').click();
+  for (const collapse of await page.locator('.ex-submenu__collapse').all()) {
+    await expect.poll(async () => (await bounds(collapse)).height).toBeLessThanOrEqual(1);
+  }
+});
+
 for (const size of ['small', 'medium', 'large']) {
   test(`${size} 标签切换与关闭命中区域分离，溢出可翻页并跟随受控切换`, async ({ page }) => {
     await open(page, 'tabs&size=' + size);

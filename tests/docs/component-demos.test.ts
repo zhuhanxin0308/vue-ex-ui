@@ -649,8 +649,12 @@ describe('组件文档实时演示', () => {
     });
   });
 
-  it('Menu 文档包含可折叠菜单的实际挂载演示', () => {
-    expect(readLiveMarkup('menu')).toMatch(/<ex-menu\b[^>]*:collapsed=/i);
+  it('Menu 文档包含可折叠菜单和手风琴模式的实际挂载演示', () => {
+    const document = readDocument('menu');
+    const markup = readLiveMarkup('menu');
+    expect(markup).toMatch(/<ex-menu\b[^>]*:collapsed=/i);
+    expect(markup).toMatch(/<ex-menu\b[^>]*\baccordion\b/i);
+    expect(document).toContain('`accordion`');
   });
 
   it('Dropdown 的十二个方位均由实际组件展示', () => {
