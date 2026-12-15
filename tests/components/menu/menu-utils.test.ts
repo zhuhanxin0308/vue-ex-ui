@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { h } from 'vue';
 import {
   buildMenuItemMap,
+  buildMenuSubMenuParentMap,
   collectSearchExpandedKeys,
   extractMenuLabelText,
   filterMenuItems,
   getDirectMenuActions,
   getMenuMonogram,
   moveMenuFocus,
+  normalizeAccordionKeys,
   normalizeMenuKeys,
   normalizeMenuMode,
   validateMenuItems,
@@ -172,5 +174,57 @@ describe('Menu 工具函数', () => {
     expect(moveMenuFocus(document.createElement('button'), 'next')).toBeNull();
 
     list.remove();
+  });
+
+  it('构建子菜单父级映射时跳过 group 并在手风琴收敛中保留祖先链与未知过渡键', () => {
+    const items: MenuItem[] = [
+      {
+        key: 'grp',
+        type: 'group',
+        label: '分组',
+        children: [
+          {
+            key: 'g1',
+            label: '一级1',
+            children: [
+              { key: 'g1-1', label: '二级1', children: [{ key: 'g1-1-a', label: '三级' }] },
+              { key: 'g1-2', label: '二级2', children: [{ key: 'g1-2-a', label: '三级2' }] },
+            ],
+          },
+          {
+            key: 'g2',
+            label: '一级2',
+            children: [{ key: 'g2-1', label: '二级B', children: [{ key: 'leaf', label: '叶' }] }],
+          },
+        ],
+      },
+      { key: 'div', type: 'divider' },
+    ];
+    const parentMap = buildMenuSubMenuParentMap(items);
+    expect(parentMap.has('grp')).toBe(false);
+    expect(parentMap.get('g1')).toBeNull();
+    expect(parentMap.get('g1-1')).toBe('g1');
+    expect(parentMap.get('g2')).toBeNull();
+    expect(parentMap.get('g2-1')).toBe('g2');
+
+    expect(normalizeAccordionKeys([], parentMap)).toEqual([]);
+    expect(normalizeAccordionKeys(['g1'], parentMap)).toEqual(['g1']);
+    expect(normalizeAccordionKeys(['g1', 'g1-1', 'g2', 'g2-1'], parentMap)).toEqual(['g1', 'g1-1']);
+    expect(normalizeAccordionKeys(['g1', 'g1-1', 'g2', 'g1-2'], parentMap, 'g1-2')).toEqual([
+      'g1',
+      'g1-2',
+    ]);
+    expect(normalizeAccordionKeys(['g1', 'g1-1', 'g2'], parentMap, 'g2')).toEqual(['g2']);
+    expect(normalizeAccordionKeys(['g1-1', 'g1', 'g2'], parentMap)).toEqual(['g1-1', 'g1']);
+    expect(normalizeAccordionKeys(['pending-slot', 'g1', 'g2'], parentMap)).toEqual([
+      'pending-slot',
+      'g1',
+    ]);
+
+    const cyclic = new Map<string, string | null>([
+      ['a', 'b'],
+      ['b', 'a'],
+    ]);
+    expect(normalizeAccordionKeys(['a', 'b'], cyclic, 'b')).toEqual(['b']);
   });
 });

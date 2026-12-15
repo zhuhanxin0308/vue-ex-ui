@@ -34,6 +34,8 @@ const size = params.get('size') as 'small' | 'medium' | 'large' | null;
 const theme = ref<'light' | 'neon-blue'>('neon-blue');
 const sidebarActive = ref('projects');
 const sidebarOpen = ref(['workspace']);
+const accordionActive = ref('overview');
+const accordionOpen = ref<string[]>(['workspace']);
 const sidebarItems = [
   { key: 'overview', label: '概览', icon: 'dashboard-line' },
   {
@@ -48,6 +50,33 @@ const sidebarItems = [
         children: [{ key: 'docs', label: '规范文档' }],
       },
     ],
+  },
+];
+const accordionItems = [
+  { key: 'overview', label: '概览', icon: 'dashboard-line' },
+  {
+    key: 'workspace',
+    label: '工作台',
+    icon: 'folder-line',
+    children: [
+      { key: 'projects', label: '项目管理' },
+      {
+        key: 'resources',
+        label: '资源中心',
+        children: [{ key: 'docs', label: '规范文档' }],
+      },
+      {
+        key: 'settings',
+        label: '环境配置',
+        children: [{ key: 'tokens', label: '密钥管理' }],
+      },
+    ],
+  },
+  {
+    key: 'customers',
+    label: '客户管理',
+    icon: 'user-line',
+    children: [{ key: 'accounts', label: '客户档案' }],
   },
 ];
 </script>
@@ -153,6 +182,23 @@ const sidebarItems = [
           />
         </ExSider>
         <ExContent>当前激活：{{ sidebarActive }}</ExContent>
+      </ExLayout>
+    </div>
+    <div
+      v-if="scene === 'sidebar-accordion'"
+      class="ex-app"
+    >
+      <ExLayout style="height: 460px">
+        <ExSider collapsible>
+          <ExMenu
+            v-model:active-key="accordionActive"
+            v-model:open-keys="accordionOpen"
+            :items="accordionItems"
+            mode="inline"
+            accordion
+          />
+        </ExSider>
+        <ExContent>当前展开：{{ accordionOpen.join(',') || '无' }}</ExContent>
       </ExLayout>
     </div>
     <div

@@ -512,4 +512,179 @@ describe('ExMenu', () => {
     expect(wrapper.find('.ex-menu__divider').exists()).toBe(true);
     expect(wrapper.find('.ex-menu__group-title').text()).toBe('系统设置');
   });
+
+  it('未开启 accordion 时不透传 DOM 属性；开启后支持数据与分组手风琴并保留祖先链', async () => {
+    const plain = mountMenu({ props: { items: [{ key: 'home', label: '首页' }] } });
+    expect(plain.attributes('accordion')).toBeUndefined();
+
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const items: MenuItem[] = [
+      { key: 'overview', label: '概览' },
+      {
+        key: 'grp-main',
+        type: 'group',
+        label: '核心模块',
+        children: [
+          {
+            key: 'workspace',
+            label: '工作台',
+            children: [
+              {
+                key: 'projects',
+                label: '项目中心',
+                children: [{ key: 'proj-list', label: '项目列表' }],
+              },
+              {
+                key: 'resources',
+                label: '资源中心',
+                children: [{ key: 'docs', label: '企业文档' }],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        key: 'customers',
+        label: '客户管理',
+        children: [
+          {
+            key: 'crm',
+            label: '跟进记录',
+            children: [{ key: 'leads', label: '线索池' }],
+          },
+        ],
+      },
+    ];
+
+    const wrapper = mountMenu({
+      props: { mode: 'inline', accordion: true, items },
+    });
+    const exposed = wrapper.vm as unknown as { getOpenKeys: () => string[] };
+
+    await wrapper.get('[data-menu-key="overview"]').trigger('click');
+    expect(exposed.getOpenKeys()).toEqual([]);
+
+    await wrapper.get('[data-menu-key="workspace"]').trigger('click');
+    expect(exposed.getOpenKeys()).toEqual(['workspace']);
+
+    await wrapper.get('[data-menu-key="projects"]').trigger('click');
+    expect(exposed.getOpenKeys()).toEqual(['workspace', 'projects']);
+
+    await wrapper.get('[data-menu-key="resources"]').trigger('click');
+    expect(exposed.getOpenKeys()).toEqual(['workspace', 'resources']);
+    expect(wrapper.get('[data-menu-key="projects"]').attributes('aria-expanded')).toBe('false');
+    expect(wrapper.get('[data-menu-key="resources"]').attributes('aria-expanded')).toBe('true');
+
+    await wrapper.get('[data-menu-key="customers"]').trigger('click');
+    expect(exposed.getOpenKeys()).toEqual(['customers']);
+    expect(wrapper.get('[data-menu-key="workspace"]').attributes('aria-expanded')).toBe('false');
+    expect(wrapper.get('[data-menu-key="resources"]').attributes('aria-expanded')).toBe('false');
+
+    await wrapper.get('[data-menu-key="customers"]').trigger('click');
+    expect(exposed.getOpenKeys()).toEqual([]);
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('accordion 在插槽递归、受控/非受控切换、搜索及折叠弹出态下均保持正确语义', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    // 1. 插槽模式多级嵌套手风琴
+    const slotMenu = mountMenu({
+      props: { mode: 'inline', accordion: true },
+      slots: {
+        default: () => [
+          h(ExMenuItem, { itemKey: 'leaf' }, () => '独立叶节点'),
+          h(ExSubMenu, { itemKey: 's1', title: '一级一' }, () => [
+            h(ExSubMenu, { itemKey: 's1-1', title: '二级一' }, () =>
+              h(ExMenuItem, { itemKey: 'l1' }, () => '项1')
+            ),
+            h(ExSubMenu, { itemKey: 's1-2', title: '二级二' }, () =>
+              h(ExMenuItem, { itemKey: 'l2' }, () => '项2')
+            ),
+          ]),
+          h(ExSubMenu, { itemKey: 's2', title: '一级二' }, () =>
+            h(ExMenuItem, { itemKey: 'l3' }, () => '项3')
+          ),
+        ],
+      },
+    });
+    const slotExposed = slotMenu.vm as unknown as { getOpenKeys: () => string[] };
+
+    await slotMenu.get('[data-menu-key="s1"]').trigger('click');
+    await slotMenu.get('[data-menu-key="s1-1"]').trigger('click');
+    expect(slotExposed.getOpenKeys()).toEqual(['s1', 's1-1']);
+    await slotMenu.get('[data-menu-key="s1-2"]').trigger('click');
+    expect(slotExposed.getOpenKeys()).toEqual(['s1', 's1-2']);
+    await slotMenu.get('[data-menu-key="s2"]').trigger('click');
+    expect(slotExposed.getOpenKeys()).toEqual(['s2']);
+    await slotMenu.get('[data-menu-key="leaf"]').trigger('click');
+    expect(slotExposed.getOpenKeys()).toEqual(['s2']);
+
+    // 2. 受控模式遵守外部单一事实来源，且动态开启 accordion 自动收拢非受控冗余键
+    const controlled = mountMenu({
+      props: {
+        mode: 'inline',
+        accordion: true,
+        openKeys: ['a', 'b'],
+        items: [
+          { key: 'a', label: 'A', children: [{ key: 'a1', label: 'A1' }] },
+          { key: 'b', label: 'B', children: [{ key: 'b1', label: 'B1' }] },
+        ],
+      },
+    });
+    expect(controlled.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+    expect(controlled.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('false');
+    await controlled.get('[data-menu-key="b"]').trigger('click');
+    expect(controlled.emitted('update:openKeys')?.at(-1)).toEqual([['b']]);
+    expect(controlled.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+    await controlled.setProps({ openKeys: ['b'] });
+    expect(controlled.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('true');
+
+    const dynamic = mountMenu({
+      props: {
+        mode: 'inline',
+        searchable: true,
+        defaultOpenKeys: ['a', 'b'],
+        items: [
+          { key: 'a', label: '甲分支', children: [{ key: 'a1', label: '命中A' }] },
+          { key: 'b', label: '乙分支', children: [{ key: 'b1', label: '命中B' }] },
+        ],
+      },
+    });
+    await dynamic.setProps({ accordion: true });
+    await nextTick();
+    expect(dynamic.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+    expect(dynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('false');
+
+    await dynamic.get('input').setValue('命中');
+    await nextTick();
+    expect(dynamic.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+    expect(dynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('true');
+
+    await dynamic.get('input').setValue('');
+    await nextTick();
+    expect(dynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('false');
+
+    // 3. 折叠态开启 accordion 后打开另一顶层浮层会收起先前浮层
+    const collapsed = mountMenu({
+      attachTo: document.body,
+      props: {
+        collapsed: true,
+        accordion: true,
+        items: [
+          { key: 'a', label: 'A', icon: 'folder-line', children: [{ key: 'a1', label: 'A1' }] },
+          { key: 'b', label: 'B', icon: 'user-line', children: [{ key: 'b1', label: 'B1' }] },
+        ],
+      },
+    });
+    await collapsed.get('[data-menu-key="a"]').trigger('click');
+    await nextTick();
+    expect(collapsed.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+    await collapsed.get('[data-menu-key="b"]').trigger('click');
+    await nextTick();
+    expect(collapsed.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('false');
+    expect(collapsed.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('true');
+
+    expect(warn).not.toHaveBeenCalled();
+  });
 });

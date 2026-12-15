@@ -40,6 +40,8 @@ export interface ExMenuProps {
   /** 受控展开键；undefined 时组件自行管理。 */
   openKeys?: string[];
   defaultOpenKeys?: string[];
+  /** 是否开启手风琴模式；开启后同一层级同时仅保留一个展开的子菜单。 */
+  accordion?: boolean;
   /** 是否折叠侧边菜单（非 horizontal 模式生效）；置于 ExSider 内未显式传值时自动同步侧栏状态。 */
   collapsed?: boolean;
   /** 是否显示外边框与卡片阴影；置于 ExSider 内未显式传值时默认 false。 */

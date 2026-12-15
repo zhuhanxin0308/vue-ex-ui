@@ -191,6 +191,7 @@ import {
   MENU_BRANCH_VISIBLE_KEY,
   MENU_INJECTION_KEY,
   MENU_POPUP_CONTEXT_KEY,
+  MENU_SUBMENU_PARENT_KEY,
 } from './context';
 import { registerOverlayEscapeBoundary } from '../../composables/overlay-manager';
 import { isComposingKeyboardEvent } from '../../utils/keyboard';
@@ -219,6 +220,10 @@ const menuContext = inject(MENU_INJECTION_KEY, null);
 const parentBranch = inject(MENU_BRANCH_VISIBLE_KEY, null);
 const popupContext = inject(MENU_POPUP_CONTEXT_KEY, null);
 const parentReportActive = inject(MENU_ACTIVE_ANCESTOR_KEY, null);
+const parentSubMenuKey = inject(MENU_SUBMENU_PARENT_KEY, null);
+const currentItemKey = computed(() => props.itemKey);
+const resolvedParentSubMenuKey = computed(() => parentSubMenuKey?.value ?? null);
+provide(MENU_SUBMENU_PARENT_KEY, currentItemKey);
 const activeDescendants = new Set<symbol>();
 const activeDescendantCount = ref(0);
 const hasActiveDescendant = computed(
@@ -261,10 +266,27 @@ const resolvedPopupPlacement = computed(
   () => props.popupPlacement ?? (isCollapsedTop.value ? 'right-start' : 'bottom-start')
 );
 
-watch(isCollapsedTop, () => {
+watch(isCollapsedTop, collapsed => {
+  if (!collapsed) menuContext?.notifyCollapsedPopupOpen(props.itemKey, false);
   collapsedPopupOpen.value = false;
   openedByHover.value = false;
 });
+
+watch(
+  () => menuContext?.activeCollapsedPopupKey.value,
+  activeKey => {
+    if (
+      isCollapsedTop.value &&
+      menuContext?.accordion.value &&
+      collapsedPopupOpen.value &&
+      activeKey !== props.itemKey
+    ) {
+      collapsedPopupOpen.value = false;
+      openedByHover.value = false;
+      emit('open-change', false);
+    }
+  }
+);
 
 const isOpen = computed(() => {
   if (isCollapsedTop.value) return collapsedPopupOpen.value;
@@ -326,11 +348,16 @@ const rootAttrs = computed(() =>
 );
 
 let unregisterFocusable: (() => void) | undefined;
+let unregisterSubMenu: (() => void) | undefined;
 const disabled = computed(() => props.disabled || !ancestorVisible.value);
 onBeforeMount(() => {
   unregisterFocusable = menuContext?.registerFocusable(props.itemKey, disabled);
+  unregisterSubMenu = menuContext?.registerSubMenu(currentItemKey, resolvedParentSubMenuKey);
 });
-onBeforeUnmount(() => unregisterFocusable?.());
+onBeforeUnmount(() => {
+  unregisterFocusable?.();
+  unregisterSubMenu?.();
+});
 watch(
   () => props.itemKey,
   () => {
@@ -372,9 +399,14 @@ const requestOpen = (open: boolean): boolean => {
   if (!open) openedByHover.value = false;
   if (isOpen.value === open) return false;
 
-  if (isCollapsedTop.value) collapsedPopupOpen.value = open;
-  else if (menuContext) menuContext.handleOpenChange(props.itemKey, open);
-  else internalOpen.value = open;
+  if (isCollapsedTop.value) {
+    collapsedPopupOpen.value = open;
+    menuContext?.notifyCollapsedPopupOpen(props.itemKey, open);
+  } else if (menuContext) {
+    menuContext.handleOpenChange(props.itemKey, open);
+  } else {
+    internalOpen.value = open;
+  }
   emit('open-change', open);
   return true;
 };

@@ -14,6 +14,8 @@ const composedOpen = ref(['workspace'])
 const collapsed = ref(false)
 const collapsedActive = ref('overview')
 const collapsedOpen = ref(['workspace'])
+const accordionActive = ref('overview')
+const accordionOpen = ref(['workspace'])
 
 const items = [
   { key: 'overview', label: '经营概览', icon: 'dashboard-line' },
@@ -321,6 +323,76 @@ const items = [
 
 :::
 
+## 手风琴模式
+
+开启 `accordion` 后，同一层级同时仅保留一个展开的子菜单，并自动保留当前分支的祖先路径。
+
+::: raw
+<div class="vp-raw demo-container menu-vertical-stage">
+  <ex-menu
+    v-model:active-key="accordionActive"
+    v-model:open-keys="accordionOpen"
+    mode="inline"
+    accordion
+    :items="items"
+  />
+</div>
+:::
+
+::: details 查看示例代码
+
+```vue
+<template>
+  <ex-menu
+    v-model:active-key="accordionActive"
+    v-model:open-keys="accordionOpen"
+    mode="inline"
+    accordion
+    :items="items"
+  />
+</template>
+
+<script setup>
+import { ref } from 'vue';
+
+const accordionActive = ref('overview');
+const accordionOpen = ref(['workspace']);
+const items = [
+  { key: 'overview', label: '经营概览', icon: 'dashboard-line' },
+  {
+    key: 'workspace',
+    label: '业务工作台',
+    icon: 'folder-line',
+    children: [
+      { key: 'projects', label: '项目管理', icon: 'file-text-line' },
+      {
+        key: 'resources',
+        label: '资源中心',
+        icon: 'grid-line',
+        children: [
+          { key: 'documents', label: '企业文档' },
+          { key: 'assets', label: '品牌资产' },
+        ],
+      },
+    ],
+  },
+  {
+    key: 'customers',
+    label: '客户管理',
+    icon: 'user-line',
+    children: [
+      { key: 'accounts', label: '客户档案' },
+      { key: 'opportunities', label: '销售机会' },
+    ],
+  },
+  { key: 'reports', label: '数据报表', icon: 'table-line' },
+  { key: 'disabled', label: '权限配置', disabled: true },
+];
+</script>
+```
+
+:::
+
 ## 搜索
 
 ::: raw
@@ -398,6 +470,7 @@ const items = [
 | `defaultActiveKey` | 非受控初始激活键                                       | `string`                           | —          |
 | `openKeys`         | 受控展开键，支持 `v-model`                             | `string[]`                         | —          |
 | `defaultOpenKeys`  | 非受控初始展开键                                       | `string[]`                         | `[]`       |
+| `accordion`        | 是否开启手风琴模式（同级仅保留一个展开的子菜单）       | `boolean`                          | `false`    |
 | `collapsed`        | 是否折叠菜单（非 horizontal 生效，ExSider 内默认同步） | `boolean`                          | `false`    |
 | `bordered`         | 是否显示外边框与阴影（ExSider 内默认 `false`）         | `boolean`                          | `true`     |
 | `selectable`       | 是否更新激活项并触发 `select`                          | `boolean`                          | `true`     |
