@@ -2,6 +2,19 @@
 
 本项目遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [3.0.6] - 2026-12-15
+
+### 新增与交互调整 (Added and Changed)
+
+- **内置终端图标与 `ExInput` 默认前置提示收口（#284 / #285）**：新增 `terminal-line` 矢量终端图标；`ExInput` 的 `showPrompt` 默认调整为 `false`（普通输入框默认不显示前置提示符或图标），开启 `show-prompt` 且未自定义 `prompt` 时渲染 `terminal-line` 矢量图标。
+
+### 修复 (Fixed)
+
+- **侧边栏与菜单导航（#267–#270 / #271, #273–#275）**：限定 `ExSider` 断点定位仅 overlay 生效并补齐 `forced-colors` 与 Teleport 样式继承，向内嵌 `ExMenu` 同步折叠与去框上下文；`ExMenu` 支持折叠态子菜单右向 `ExDropdown` 浮层、无图标首字徽标与 Tooltip 提示、解除嵌套子菜单焦点环裁切、对齐 RTL 逻辑缩进、修复 roving `tabindex` / 嵌套 `ArrowLeft` / 搜索临时展开 / `group` 与 `divider` 递归渲染及弹出层悬停点击确认。
+- **输入框逻辑、样式与可访问性（#276–#278, #282 / #279–#281, #283）**：修复 `formatter` 中途编辑光标倒退与 `maxlength` 计数口径冲突、`v-model.lazy` + `.trim`/`.number` 校验不一致、清空操作清理过期校验错误与 IME 组合态复位；修复文本域误显提示符错位与横向后缀挤压正文宽度、`readonly` 悬停高亮、聚焦态外层分离直角 `outline` 导致的双边框与高度跳动，改为单一贴合加粗的 `2px` 高亮斜切边框并完善 `forced-colors` 闭合边界；修复 `ExFormItem` 内显式 `aria-label` 被 `aria-labelledby` 覆盖、单独 `errorMessage`/`#error` 未自动进入错误态、`status="success"` 吞掉 `helpText` 及文档示例状态耦合问题。
+
+---
+
 ## [3.0.5] - 2026-12-08
 
 ### 修复 (Fixed)
