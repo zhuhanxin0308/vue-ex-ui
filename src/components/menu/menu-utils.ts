@@ -176,7 +176,7 @@ export function normalizeAccordionKeys(
   };
 
   const chosenByParent = new Map<string | null, string>();
-  if (preferredKey) {
+  if (preferredKey && normalized.includes(preferredKey)) {
     const preferredChain = buildChain(preferredKey);
     if (preferredChain) {
       for (const step of preferredChain) {
@@ -185,19 +185,27 @@ export function normalizeAccordionKeys(
     }
   }
 
-  return normalized.filter(key => {
+  const result: string[] = [];
+  for (const key of normalized) {
     const chain = buildChain(key);
-    if (!chain) return true;
+    if (!chain) {
+      result.push(key);
+      continue;
+    }
+    let hasConflict = false;
     for (const step of chain) {
       if (chosenByParent.has(step.parent) && chosenByParent.get(step.parent) !== step.key) {
-        return false;
+        hasConflict = true;
+        break;
       }
     }
+    if (hasConflict) continue;
     for (const step of chain) {
       chosenByParent.set(step.parent, step.key);
     }
-    return true;
-  });
+    result.push(key);
+  }
+  return result;
 }
 
 /** 搜索命中后保留完整节点，后代命中时只保留对应祖先链。 */

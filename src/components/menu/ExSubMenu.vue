@@ -224,6 +224,7 @@ const parentSubMenuKey = inject(MENU_SUBMENU_PARENT_KEY, null);
 const currentItemKey = computed(() => props.itemKey);
 const resolvedParentSubMenuKey = computed(() => parentSubMenuKey?.value ?? null);
 provide(MENU_SUBMENU_PARENT_KEY, currentItemKey);
+const unregisterSubMenu = menuContext?.registerSubMenu(currentItemKey, resolvedParentSubMenuKey);
 const activeDescendants = new Set<symbol>();
 const activeDescendantCount = ref(0);
 const hasActiveDescendant = computed(
@@ -249,7 +250,6 @@ const subMenuRef = ref<HTMLLIElement | null>(null);
 const titleButtonRef = ref<HTMLButtonElement | null>(null);
 const submenuListRef = ref<HTMLUListElement | null>(null);
 const internalOpen = ref(false);
-const collapsedPopupOpen = ref(false);
 const openedByHover = ref(false);
 const pendingFocus = ref<'first' | 'last' | null>(null);
 const submenuId = `ex-submenu-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
@@ -267,30 +267,16 @@ const resolvedPopupPlacement = computed(
 );
 
 watch(isCollapsedTop, collapsed => {
-  if (!collapsed) menuContext?.notifyCollapsedPopupOpen(props.itemKey, false);
-  collapsedPopupOpen.value = false;
+  if (!collapsed) menuContext?.handleCollapsedPopupChange(props.itemKey, false);
   openedByHover.value = false;
 });
 
-watch(
-  () => menuContext?.activeCollapsedPopupKey.value,
-  activeKey => {
-    if (
-      isCollapsedTop.value &&
-      menuContext?.accordion.value &&
-      collapsedPopupOpen.value &&
-      activeKey !== props.itemKey
-    ) {
-      collapsedPopupOpen.value = false;
-      openedByHover.value = false;
-      emit('open-change', false);
-    }
-  }
-);
-
 const isOpen = computed(() => {
-  if (isCollapsedTop.value) return collapsedPopupOpen.value;
-  return menuContext ? menuContext.openKeys.value.includes(props.itemKey) : internalOpen.value;
+  if (!menuContext) return internalOpen.value;
+  const activeKeys = isCollapsedTop.value
+    ? menuContext.collapsedOpenKeys.value
+    : menuContext.openKeys.value;
+  return activeKeys.includes(props.itemKey);
 });
 const inlineOpen = computed(
   () => isOpen.value && (!menuContext?.collapsed.value || Boolean(popupContext?.insidePopup.value))
@@ -348,21 +334,25 @@ const rootAttrs = computed(() =>
 );
 
 let unregisterFocusable: (() => void) | undefined;
-let unregisterSubMenu: (() => void) | undefined;
 const disabled = computed(() => props.disabled || !ancestorVisible.value);
 onBeforeMount(() => {
   unregisterFocusable = menuContext?.registerFocusable(props.itemKey, disabled);
-  unregisterSubMenu = menuContext?.registerSubMenu(currentItemKey, resolvedParentSubMenuKey);
 });
 onBeforeUnmount(() => {
   unregisterFocusable?.();
   unregisterSubMenu?.();
+  if (isCollapsedTop.value) {
+    menuContext?.handleCollapsedPopupChange(props.itemKey, false);
+  }
 });
 watch(
   () => props.itemKey,
-  () => {
+  (nextKey, prevKey) => {
+    if (isCollapsedTop.value && prevKey && prevKey !== nextKey) {
+      menuContext?.handleCollapsedPopupChange(prevKey, false);
+    }
     unregisterFocusable?.();
-    unregisterFocusable = menuContext?.registerFocusable(props.itemKey, disabled);
+    unregisterFocusable = menuContext?.registerFocusable(nextKey, disabled);
   }
 );
 let unregisterEscape: (() => void) | undefined;
@@ -399,9 +389,8 @@ const requestOpen = (open: boolean): boolean => {
   if (!open) openedByHover.value = false;
   if (isOpen.value === open) return false;
 
-  if (isCollapsedTop.value) {
-    collapsedPopupOpen.value = open;
-    menuContext?.notifyCollapsedPopupOpen(props.itemKey, open);
+  if (isCollapsedTop.value && menuContext) {
+    menuContext.handleCollapsedPopupChange(props.itemKey, open);
   } else if (menuContext) {
     menuContext.handleOpenChange(props.itemKey, open);
   } else {
