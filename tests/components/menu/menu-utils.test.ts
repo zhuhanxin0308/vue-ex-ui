@@ -220,6 +220,8 @@ describe('Menu 工具函数', () => {
       'pending-slot',
       'g1',
     ]);
+    // preferredKey 不在候选 keys 中时，不得误将合法候选键全部裁空
+    expect(normalizeAccordionKeys(['g1', 'g2'], parentMap, 'g2-1')).toEqual(['g1']);
 
     const cyclic = new Map<string, string | null>([
       ['a', 'b'],

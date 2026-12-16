@@ -5,11 +5,10 @@ import { createSharedInjectionKey } from '../../utils/shared-runtime';
 export interface MenuContext {
   mode: ComputedRef<MenuMode>;
   collapsed: ComputedRef<boolean>;
-  accordion: ComputedRef<boolean>;
   activeKey: ComputedRef<string>;
   activeAncestorKeys?: ComputedRef<ReadonlySet<string>>;
   openKeys: ComputedRef<readonly string[]>;
-  activeCollapsedPopupKey: Readonly<Ref<string | null>>;
+  collapsedOpenKeys: Readonly<Ref<readonly string[]>>;
   tabStopKey: Readonly<Ref<string | null>>;
   registerFocusable: (key: string, disabled: Readonly<Ref<boolean>>) => () => void;
   registerSubMenu: (
@@ -20,7 +19,7 @@ export interface MenuContext {
   setTabStop: (key: string) => void;
   handleItemClick: (key: string, event: MouseEvent) => MenuSelectInfo;
   handleOpenChange: (key: string, open: boolean) => void;
-  notifyCollapsedPopupOpen: (key: string, open: boolean) => void;
+  handleCollapsedPopupChange: (key: string, open: boolean) => void;
 }
 
 export interface MenuPopupContext {

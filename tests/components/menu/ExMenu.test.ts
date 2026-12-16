@@ -1,5 +1,6 @@
 import { mount, type VueWrapper } from '@vue/test-utils';
-import { h, nextTick } from 'vue';
+import { createSSRApp, h, nextTick, ref } from 'vue';
+import { renderToString } from 'vue/server-renderer';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -684,6 +685,193 @@ describe('ExMenu', () => {
     await nextTick();
     expect(collapsed.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('false');
     expect(collapsed.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('true');
+
+    expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('修复 #288：setOpenKeys 正确收敛受控脏数组，插槽模式 SSR 一致且不复活旧键，折叠态动态切 accordion 与卸载清理生效', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    // 1. 受控 openKeys 含互斥多键时，setOpenKeys(['a']) 仍必须发出收敛更新
+    const controlled = mountMenu({
+      props: {
+        mode: 'inline',
+        accordion: true,
+        openKeys: ['a', 'b'],
+        items: [
+          { key: 'a', label: 'A', children: [{ key: 'a1', label: 'A1' }] },
+          { key: 'b', label: 'B', children: [{ key: 'b1', label: 'B1' }] },
+        ],
+      },
+    });
+    const controlledVm = controlled.vm as unknown as { setOpenKeys: (keys: string[]) => void };
+    controlledVm.setOpenKeys(['a']);
+    await nextTick();
+    expect(controlled.emitted('update:openKeys')).toEqual([[['a']]]);
+    expect(controlled.emitted('open-change')).toEqual([[['a']]]);
+
+    // 2. 插槽非受控模式初始传 defaultOpenKeys 多键 + accordion=true，关闭 accordion 后不复活多余旧键，且不被多余 props.items 遮蔽
+    const slotDefault = mountMenu({
+      props: {
+        mode: 'inline',
+        accordion: true,
+        defaultOpenKeys: ['s1', 's2'],
+        // 故意传入把 s2 挂在 s1 下的冲突 items，验证插槽模式下以真实插槽树为准
+        items: [
+          {
+            key: 's1',
+            label: 'S1',
+            children: [{ key: 's2', label: 'S2', children: [{ key: 'x', label: 'X' }] }],
+          },
+        ],
+      },
+      slots: {
+        default: () => [
+          h(ExSubMenu, { itemKey: 's1', title: 'S1' }, () =>
+            h(ExMenuItem, { itemKey: 'l1' }, () => 'L1')
+          ),
+          h(ExSubMenu, { itemKey: 's2', title: 'S2' }, () =>
+            h(ExMenuItem, { itemKey: 'l2' }, () => 'L2')
+          ),
+        ],
+      },
+    });
+    await nextTick();
+    expect(slotDefault.get('[data-menu-key="s1"]').attributes('aria-expanded')).toBe('true');
+    expect(slotDefault.get('[data-menu-key="s2"]').attributes('aria-expanded')).toBe('false');
+    expect(slotDefault.emitted('update:openKeys')).toBeUndefined();
+
+    await slotDefault.setProps({ accordion: false });
+    await nextTick();
+    expect(slotDefault.get('[data-menu-key="s1"]').attributes('aria-expanded')).toBe('true');
+    expect(slotDefault.get('[data-menu-key="s2"]').attributes('aria-expanded')).toBe('false');
+
+    // 3. 插槽模式 SSR 渲染与客户端手风琴展开态一致（含嵌套层级）
+    const ssrHtml = await renderToString(
+      createSSRApp({
+        render: () =>
+          h(
+            ExMenu,
+            { mode: 'inline', accordion: true, defaultOpenKeys: ['s1', 's1-1', 's2', 's2-1'] },
+            {
+              default: () => [
+                h(ExSubMenu, { itemKey: 's1', title: 'S1' }, () =>
+                  h(ExSubMenu, { itemKey: 's1-1', title: 'S1-1' }, () =>
+                    h(ExMenuItem, { itemKey: 'leaf1' }, () => 'Leaf1')
+                  )
+                ),
+                h(ExSubMenu, { itemKey: 's2', title: 'S2' }, () =>
+                  h(ExSubMenu, { itemKey: 's2-1', title: 'S2-1' }, () =>
+                    h(ExMenuItem, { itemKey: 'leaf2' }, () => 'Leaf2')
+                  )
+                ),
+              ],
+            }
+          ),
+      })
+    );
+    const ssrContainer = document.createElement('div');
+    ssrContainer.innerHTML = ssrHtml;
+    expect(ssrContainer.querySelector('[data-menu-key="s1"]')?.getAttribute('aria-expanded')).toBe(
+      'true'
+    );
+    expect(
+      ssrContainer.querySelector('[data-menu-key="s1-1"]')?.getAttribute('aria-expanded')
+    ).toBe('true');
+    expect(ssrContainer.querySelector('[data-menu-key="s2"]')?.getAttribute('aria-expanded')).toBe(
+      'false'
+    );
+    expect(
+      ssrContainer.querySelector('[data-menu-key="s2-1"]')?.getAttribute('aria-expanded')
+    ).toBe('false');
+
+    // 4. 折叠态动态开启 accordion 收拢多余浮层、仅单浮层时保持打开、卸载/改键/取消折叠清理且被动收起不误发 open-change
+    const showA = ref(true);
+    const aKey = ref('a');
+    const aOpenChanges: boolean[] = [];
+    const accordionRef = ref(false);
+    const collapsedRef = ref(true);
+    const collapsedDynamic = mount({
+      render: () =>
+        h(
+          ExMenu,
+          { collapsed: collapsedRef.value, accordion: accordionRef.value },
+          {
+            default: () => [
+              showA.value
+                ? h(
+                    ExSubMenu,
+                    {
+                      itemKey: aKey.value,
+                      title: 'A',
+                      'onOpen-change': (open: boolean) => aOpenChanges.push(open),
+                    },
+                    () => h(ExMenuItem, { itemKey: 'a1' }, () => 'A1')
+                  )
+                : null,
+              h(ExSubMenu, { itemKey: 'b', title: 'B' }, () =>
+                h(ExMenuItem, { itemKey: 'b1' }, () => 'B1')
+              ),
+            ],
+          }
+        ),
+    });
+    wrappers.push(collapsedDynamic);
+
+    await collapsedDynamic.get('[data-menu-key="a"]').trigger('click');
+    await collapsedDynamic.get('[data-menu-key="b"]').trigger('click');
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+    expect(collapsedDynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('true');
+
+    accordionRef.value = true;
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('false');
+    expect(collapsedDynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('true');
+    expect(aOpenChanges).toEqual([true]);
+
+    // 仅打开 a 后动态切 false -> true 仍保持唯一打开的 a
+    await collapsedDynamic.get('[data-menu-key="a"]').trigger('click');
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+    expect(collapsedDynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('false');
+
+    accordionRef.value = false;
+    await nextTick();
+    accordionRef.value = true;
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="a"]').attributes('aria-expanded')).toBe('true');
+
+    // 动态变更 itemKey 会清理旧折叠键并更新插槽父级映射
+    aKey.value = 'a-renamed';
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="a-renamed"]').attributes('aria-expanded')).toBe(
+      'false'
+    );
+    await collapsedDynamic.get('[data-menu-key="a-renamed"]').trigger('click');
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="a-renamed"]').attributes('aria-expanded')).toBe(
+      'true'
+    );
+
+    // 卸载打开中的节点后重新挂载，不应残留打开态
+    showA.value = false;
+    await nextTick();
+    showA.value = true;
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="a-renamed"]').attributes('aria-expanded')).toBe(
+      'false'
+    );
+
+    // 退出折叠再重进折叠时清空先前打开的折叠浮层键
+    await collapsedDynamic.get('[data-menu-key="b"]').trigger('click');
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('true');
+    collapsedRef.value = false;
+    await nextTick();
+    collapsedRef.value = true;
+    await nextTick();
+    expect(collapsedDynamic.get('[data-menu-key="b"]').attributes('aria-expanded')).toBe('false');
 
     expect(warn).not.toHaveBeenCalled();
   });
